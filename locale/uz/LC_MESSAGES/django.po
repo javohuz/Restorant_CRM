@@ -1696,3 +1696,15 @@ msgstr "Joriy parol"
 
 msgid "Confirm new password"
 msgstr "Yangi parolni tasdiqlang"
+
+msgid "Restaurant employee"
+msgstr "Restoran xodimi"
+
+msgid "Create employee profile"
+msgstr "Xodim profilini yaratish"
+
+msgid "Edit employee profile"
+msgstr "Xodim profilini tahrirlash"
+
+msgid "Administrator account credentials are managed in Django Admin."
+msgstr "Administrator hisobining kirish ma’lumotlari Django Admin orqali boshqariladi."

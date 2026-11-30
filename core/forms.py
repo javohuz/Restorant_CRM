@@ -71,9 +71,14 @@ class EmployeeForm(forms.ModelForm):
         if account:
             self.fields['username'].initial = account.username
             self.fields['email'].initial = account.email
-        self.fields['password'].help_text = (
-            _('Leave blank to keep the current password.') if account else _('At least 8 characters. No other rules.')
-        )
+            if account.is_staff:
+                for field_name in ('username', 'email', 'password'):
+                    self.fields[field_name].disabled = True
+                self.fields['password'].help_text = _('Administrator account credentials are managed in Django Admin.')
+        if not account or not account.is_staff:
+            self.fields['password'].help_text = (
+                _('Leave blank to keep the current password.') if account else _('At least 8 characters. No other rules.')
+            )
 
     def clean_username(self):
         username = self.cleaned_data['username'].strip()
@@ -110,8 +115,6 @@ class EmployeeForm(forms.ModelForm):
                 self.add_error('new_position', 'Enter the new position name.')
             else:
                 data['new_position'] = name
-        if self.instance.pk and self.instance.account and self.instance.account.is_staff:
-            raise ValidationError(_('An administrator account cannot be used as an employee login.'))
         if not self.instance._state.adding and data.get('branch') and data['branch'].pk != Employee.objects.get(pk=self.instance.pk).branch_id:
             if AttendanceRecord.objects.filter(employee=self.instance, clock_out__isnull=True).exists():
                 self.add_error('branch', 'Stop this employee’s open shift before moving branches.')
@@ -129,11 +132,10 @@ class EmployeeForm(forms.ModelForm):
             )
             employee.position = position.name
         account = employee.account or User()
-        account.username = self.cleaned_data['username']
-        account.email = self.cleaned_data['email']
-        account.is_active = employee.is_active
-        account.is_staff = False
-        account.is_superuser = False
+        if not account.is_staff:
+            account.username = self.cleaned_data['username']
+            account.email = self.cleaned_data['email']
+            account.is_active = employee.is_active
         if self.cleaned_data['password']:
             account.set_password(self.cleaned_data['password'])
             account.must_change_password = True

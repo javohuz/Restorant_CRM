@@ -11,7 +11,7 @@ from django.contrib import admin
 from django.contrib.auth.models import Group, Permission
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
-from django.test import Client, TestCase, override_settings
+from django.test import Client, RequestFactory, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from openpyxl import load_workbook
@@ -121,6 +121,63 @@ class EmployeePasswordChangeTests(TestCase):
         self.user.refresh_from_db()
         self.assertFalse(self.user.must_change_password)
         self.assertTrue(self.user.check_password('AnotherStrongPass2026!'))
+
+
+class DualRoleEmployeeTests(TestCase):
+    def test_superuser_can_link_an_employee_profile_without_losing_admin_access(self):
+        branch = Branch.objects.create(name='Boss Branch')
+        Position.objects.get_or_create(name='Manager')
+        boss = User.objects.create_superuser(username='restaurant-boss', password='BossPassword2026!')
+        boss.last_login = timezone.now()
+        boss.save(update_fields=['last_login'])
+        user_admin = admin.site._registry[User]
+        self.assertIn('Create employee profile', str(user_admin.employee_profile_link(boss)))
+
+        request = RequestFactory().get(reverse('admin:core_employee_add'))
+        request.user = boss
+        account_field = admin.site._registry[Employee].formfield_for_foreignkey(
+            Employee._meta.get_field('account'), request,
+        )
+        self.assertIn(boss, account_field.queryset)
+
+        employee = Employee(account=boss, branch=branch, name='Restaurant Boss', position='Manager')
+        admin.site._registry[Employee].save_model(request, employee, None, False)
+        boss.refresh_from_db()
+        self.assertTrue(boss.is_superuser)
+        self.assertTrue(boss.is_staff)
+        self.assertFalse(boss.must_change_password)
+        self.assertIn('Edit employee profile', str(user_admin.employee_profile_link(boss)))
+
+        form = EmployeeForm(data={
+            'name': 'Restaurant Boss', 'branch': str(branch.pk), 'position': 'Manager',
+            'username': 'changed-username', 'email': 'changed@example.com',
+            'password': 'ChangedPassword2026!', 'is_active': 'on',
+        }, instance=employee, branches=[branch])
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+        boss.refresh_from_db()
+        self.assertEqual(boss.username, 'restaurant-boss')
+        self.assertTrue(boss.check_password('BossPassword2026!'))
+        self.assertTrue(boss.is_superuser)
+        self.assertTrue(boss.is_staff)
+
+        next_branch = Branch.objects.create(name='Boss Next Branch')
+        shift = ShiftSchedule.objects.create(
+            employee=employee, branch=branch, date=timezone.localdate() + timedelta(days=1),
+            start_time=time(9), end_time=time(18),
+        )
+        employee.branch = next_branch
+        admin.site._registry[Employee].save_model(request, employee, None, True)
+        shift.refresh_from_db()
+        self.assertEqual(shift.branch, next_branch)
+
+        self.client.force_login(boss)
+        session = self.client.session
+        session['workspace_branch'] = 'all'
+        session.save()
+        self.assertContains(self.client.get(reverse('employee-list')), 'Restaurant Boss')
+        self.assertContains(self.client.get(reverse('dashboard')), 'My attendance')
+        self.assertContains(self.client.get(reverse('employee-home')), 'Restaurant Boss')
 
 
 @override_settings(TELEGRAM_BOT_TOKEN='test-bot-token', TELEGRAM_WEBHOOK_SECRET='test-secret')

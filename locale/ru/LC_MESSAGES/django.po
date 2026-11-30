@@ -1705,3 +1705,15 @@ msgstr "Текущий пароль"
 
 msgid "Confirm new password"
 msgstr "Подтвердите новый пароль"
+
+msgid "Restaurant employee"
+msgstr "Сотрудник ресторана"
+
+msgid "Create employee profile"
+msgstr "Создать профиль сотрудника"
+
+msgid "Edit employee profile"
+msgstr "Изменить профиль сотрудника"
+
+msgid "Administrator account credentials are managed in Django Admin."
+msgstr "Учётные данные администратора управляются в Django Admin."

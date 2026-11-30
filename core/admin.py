@@ -1,4 +1,5 @@
 import logging
+from urllib.parse import urlencode
 
 from django.conf import settings
 from django.contrib import admin
@@ -131,13 +132,25 @@ class UserAdminConfig(UserAdmin):
     fieldsets = (
         (None, {'fields': ('username', 'password')}),
         (_('Personal information'), {'fields': ('first_name', 'last_name', 'email')}),
+        (_('Restaurant employee'), {'fields': ('employee_profile_link',)}),
         (_('Telegram'), {'fields': ('telegram_id_display',)}),
         (_('Permissions'), {'fields': ('is_active', 'is_staff', 'is_superuser', 'must_change_password', 'allowed_branches', 'groups', 'user_permissions')}),
         (_('Important dates'), {'fields': ('last_login', 'date_joined')}),
     )
     add_fieldsets = ((None, {'classes': ('wide',), 'fields': ('username', 'email', 'password1', 'password2', 'is_staff', 'is_superuser', 'allowed_branches')}),)
     filter_horizontal = ['allowed_branches', 'groups', 'user_permissions']
-    readonly_fields = ['telegram_id_display']
+    readonly_fields = ['telegram_id_display', 'employee_profile_link']
+
+    @admin.display(description=_('Employee profile'))
+    def employee_profile_link(self, obj):
+        if not obj.pk:
+            return '—'
+        employee = Employee.objects.filter(account=obj).first()
+        if employee:
+            url = reverse('admin:core_employee_change', args=[employee.pk])
+            return format_html('<a href="{}">{}</a>', url, _('Edit employee profile'))
+        url = reverse('admin:core_employee_add') + '?' + urlencode({'account': str(obj.pk)})
+        return format_html('<a href="{}">{}</a>', url, _('Create employee profile'))
 
     @admin.display(description=_('Telegram ID'))
     def telegram_id_display(self, obj):
@@ -169,11 +182,8 @@ class UserAdminConfig(UserAdmin):
         return request.user.is_superuser
 
     def save_model(self, request, obj, form, change):
-        old_branch_id = Employee.objects.filter(pk=obj.pk).values_list('branch_id', flat=True).first() if change else None
         super().save_model(request, obj, form, change)
-        if old_branch_id and old_branch_id != obj.branch_id:
-            ShiftSchedule.objects.filter(employee=obj, date__gt=timezone.localdate()).update(branch=obj.branch)
-        if hasattr(obj, 'employee_profile'):
+        if not obj.is_staff and hasattr(obj, 'employee_profile'):
             employee = obj.employee_profile
             if employee.is_active != obj.is_active:
                 employee.is_active = obj.is_active
@@ -189,17 +199,22 @@ class EmployeeAdmin(BranchScopedAdmin, admin.ModelAdmin):
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == 'account':
-            accounts = User.objects.filter(is_staff=False)
+            accounts = User.objects.all()
             if not request.user.is_superuser:
-                accounts = accounts.filter(Q(employee_profile__branch__in=request.user.allowed_branches.all()) | Q(employee_profile__isnull=True))
+                accounts = accounts.filter(is_staff=False).filter(
+                    Q(employee_profile__branch__in=request.user.allowed_branches.all()) | Q(employee_profile__isnull=True)
+                )
             kwargs['queryset'] = accounts
         if db_field.name == 'branch' and not request.user.is_superuser:
             kwargs['queryset'] = request.user.allowed_branches.all()
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
     def save_model(self, request, obj, form, change):
+        old_branch_id = Employee.objects.filter(pk=obj.pk).values_list('branch_id', flat=True).first() if change else None
         super().save_model(request, obj, form, change)
-        if not change and obj.account_id:
+        if old_branch_id and old_branch_id != obj.branch_id:
+            ShiftSchedule.objects.filter(employee=obj, date__gt=timezone.localdate()).update(branch=obj.branch)
+        if not change and obj.account_id and obj.account.last_login is None:
             User.objects.filter(pk=obj.account_id).update(must_change_password=True)
         if obj.account and not obj.account.is_staff and obj.account.is_active != obj.is_active:
             obj.account.is_active = obj.is_active

@@ -1531,3 +1531,15 @@ msgstr "現在のパスワード"
 
 msgid "Confirm new password"
 msgstr "新しいパスワードを確認"
+
+msgid "Restaurant employee"
+msgstr "店舗スタッフ"
+
+msgid "Create employee profile"
+msgstr "従業員プロフィールを作成"
+
+msgid "Edit employee profile"
+msgstr "従業員プロフィールを編集"
+
+msgid "Administrator account credentials are managed in Django Admin."
+msgstr "管理者アカウントの認証情報は Django Admin で管理します。"
