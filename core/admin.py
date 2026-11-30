@@ -199,6 +199,8 @@ class EmployeeAdmin(BranchScopedAdmin, admin.ModelAdmin):
 
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)
+        if not change and obj.account_id:
+            User.objects.filter(pk=obj.account_id).update(must_change_password=True)
         if obj.account and not obj.account.is_staff and obj.account.is_active != obj.is_active:
             obj.account.is_active = obj.is_active
             obj.account.save(update_fields=['is_active'])

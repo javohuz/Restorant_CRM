@@ -62,6 +62,12 @@ class EmployeePasswordChangeTests(TestCase):
         self.user.save()
         self.assertTrue(User.objects.get(pk=self.user.pk).must_change_password)
 
+        admin_created_user = User.objects.create_user(username='admin-created-worker', password='AdminTempPass2026!')
+        admin.site._registry[Employee].save_model(
+            None, Employee(account=admin_created_user, branch=self.branch, name='Admin Created Worker'), None, False,
+        )
+        self.assertTrue(User.objects.get(pk=admin_created_user.pk).must_change_password)
+
     def test_profile_password_change_requires_old_password_and_unlocks_account(self):
         self.user.must_change_password = True
         self.user.save(update_fields=['must_change_password'])
