@@ -5,7 +5,7 @@
 {% block body %}
 <main class="telegram-entry">
   <div class="telegram-entry__loading" role="status">
-    <span class="brand-mark"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span>
+    <span class="brand-mark"><img src="{% static 'core/mee-checklist-clock-original.png' %}" alt=""></span>
     <p class="muted">{% trans "Opening your workspace…" %}</p>
   </div>
   <form id="telegram-bootstrap" hidden data-auth-url="{% url 'telegram-auth' %}" data-destination="{{ destination }}" data-fallback-url="{{ fallback_url }}">{% csrf_token %}</form>

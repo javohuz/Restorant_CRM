@@ -45,9 +45,9 @@ class NgrokAssetInliningMiddleware:
 
         html = response.content.decode(response.charset)
         html = self._asset_tag.sub(inline, html)
-        icon_url = '/static/core/mee-checklist-clock.png'
+        icon_url = '/static/core/mee-checklist-clock-original.png'
         if icon_url in html:
-            icon_data = base64.b64encode((asset_dir / 'mee-checklist-clock.png').read_bytes()).decode('ascii')
+            icon_data = base64.b64encode((asset_dir / 'mee-checklist-clock-original.png').read_bytes()).decode('ascii')
             html = html.replace(icon_url, f'data:image/png;base64,{icon_data}')
         response.content = html.encode(response.charset)
         if response.has_header('Content-Length'):

@@ -3,12 +3,12 @@
 {% block body %}
 <div class="admin-shell">
   <header class="workspace-mobile-header">
-    <a class="brand" href="{% url request.workspace_home %}"><span class="brand-mark light"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span> Jingiskan</a>
+    <a class="brand" href="{% url request.workspace_home %}"><span class="brand-mark light"><img src="{% static 'core/mee-checklist-clock-original.png' %}" alt=""></span> Jingiskan</a>
     <button type="button" class="workspace-menu-button" data-workspace-menu-open aria-controls="workspace-navigation" aria-expanded="false" aria-label="{% trans 'Open menu' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </header>
   <div class="workspace-menu-backdrop" data-workspace-menu-backdrop hidden></div>
   <aside id="workspace-navigation" class="sidebar" data-workspace-menu>
-    <div class="workspace-menu-heading"><a class="brand" href="{% url request.workspace_home %}"><span class="brand-mark light"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span> Jingiskan</a><button type="button" class="workspace-menu-close" data-workspace-menu-close aria-label="{% trans 'Close menu' %}">×</button></div>
+    <div class="workspace-menu-heading"><a class="brand" href="{% url request.workspace_home %}"><span class="brand-mark light"><img src="{% static 'core/mee-checklist-clock-original.png' %}" alt=""></span> Jingiskan</a><button type="button" class="workspace-menu-close" data-workspace-menu-close aria-label="{% trans 'Close menu' %}">×</button></div>
     <div class="subbrand">{% trans "Attendance workspace" %}</div>
     <form class="workspace-picker" method="post" action="{% url 'select-workspace' %}">{% csrf_token %}
       <label for="workspace-branch">{% trans "Current branch" %}</label>
