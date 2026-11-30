@@ -1,0 +1,42 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block head_scripts %}{% endblock %}
+  <title>{% block title %}Jingiskan {% trans 'Attendance' %}{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'core/mee-checklist-clock.png' %}">
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'core/app.css' %}?v=20261127-16">
+  <link rel="stylesheet" href="{% static 'core/theme.css' %}?v=20261130-5">
+  <style>
+    html[data-theme='dark'] .kpi--active .number,
+    html[data-theme='dark'] .kpi .foot strong { color: #9de9b7 !important; }
+    html[data-theme='dark'] .data-table td { color: #e9f0fc; }
+    html[data-theme='dark'] .data-table th { color: #c7d8ef; }
+    html[data-theme='dark'] .profile-link,
+    html[data-theme='dark'] .data-table .person { color: #b7d8ff !important; }
+    html[data-theme='dark'] .pill.green { color: #b5f0cc !important; }
+    html[data-theme='dark'] .pill.gold { color: #ffe0a1 !important; }
+  </style>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('jingiskan-theme')||'light'}catch(e){}</script>
+  <script src="{% static 'core/toasts.js' %}?v=20261130-1" defer></script>
+  <script src="{% static 'core/drawer.js' %}?v=20261130-1" defer></script>
+  <script src="{% static 'core/pagination.js' %}?v=20261127-1" defer></script>
+  <script src="{% static 'core/employee_form.js' %}?v=20261127-1" defer></script>
+  <script src="{% static 'core/password_toggle.js' %}?v=20261130-1" defer></script>
+  <script src="{% static 'core/location_clock.js' %}?v=20261129-4" defer></script>
+  <script src="{% static 'core/theme.js' %}?v=20261129-2" defer></script>
+</head>
+<body data-i18n-notifications="{% trans 'Notifications' %}"
+      data-i18n-dismiss-notification="{% trans 'Dismiss notification' %}"
+      data-i18n-show-password="{% trans 'Show password' %}"
+      data-i18n-hide-password="{% trans 'Hide password' %}"
+      data-i18n-loading="{% trans 'Loading…' %}"
+      data-i18n-add="{% trans 'Add' %}"
+      data-i18n-form-load-error="{% trans 'The form could not be loaded.' %}"
+      data-i18n-form-save-error="{% trans 'The form could not be saved.' %}"
+      data-i18n-refresh-error="{% trans 'Saved, but the page could not refresh. Reload to see the change.' %}"
+      data-i18n-saved="{% trans 'Saved.' %}">{% block body %}{% endblock %}</body>
+</html>

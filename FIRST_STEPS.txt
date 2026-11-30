@@ -1,0 +1,14 @@
+JINGISKAN ATTENDANCE — CURRENT DJANGO SETUP
+
+Implemented now:
+1. Django with SQLite for local development, migrations, Asia/Tashkent time, and username/password accounts.
+2. Three access areas: standard Django Admin, application admin workspace, and employee attendance/profile views.
+3. Admin creation and management of employee accounts, passwords, active status, planned shifts, attendance corrections, audit entries, and CSV export.
+4. Employee clock in/out, personal attendance history, monthly hours, graphs, and weekly schedule.
+5. Local demo users and data through `python manage.py seed_demo`; credentials are in the git-ignored `.demo-credentials` file.
+
+Next deployment decisions:
+- Choose certified restaurant computer access or employee phone/Telegram access; these conflict in the original and later requirements.
+- Add the selected device/phone access controls, production rate limiting, PostgreSQL, HTTPS, backups, and deployment configuration.
+
+See README.md for commands. `info.txt` is the original client document and has not been edited.

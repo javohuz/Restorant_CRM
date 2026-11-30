@@ -1,0 +1,1674 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Jingiskan Attendance\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 01:19+0500\n"
+"PO-Revision-Date: 2026-11-28 12:00+0500\n"
+"Last-Translator: Jingiskan team\n"
+"Language-Team: uz\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, fuzzy
+#| msgid "Restaurant attendance"
+msgid "Restaurant administration"
+msgstr "Restoran davomati"
+
+msgid "Workspace"
+msgstr "Boshqaruv"
+
+msgid "Time control"
+msgstr "Ish vaqtini boshqarish"
+
+#, fuzzy
+#| msgid "This page is for administrators."
+msgid "Jingiskan administration"
+msgstr "Bu sahifa administratorlar uchun."
+
+msgid "View workspace dashboard"
+msgstr ""
+
+#, fuzzy
+#| msgid "Time control"
+msgid "View time control"
+msgstr "Ish vaqtini boshqarish"
+
+msgid "Start, stop, and add work time"
+msgstr ""
+
+msgid "View employees and schedules"
+msgstr ""
+
+msgid "Manage employees and schedules"
+msgstr ""
+
+#, fuzzy
+#| msgid "Save attendance"
+msgid "View attendance"
+msgstr "Davomatni saqlash"
+
+msgid "Correct attendance"
+msgstr "Davomatni tuzatish"
+
+#, fuzzy
+#| msgid "Export attendance"
+msgid "Export attendance CSV"
+msgstr "Davomatni eksport qilish"
+
+#, fuzzy
+#| msgid "Save branch"
+msgid "Manage branches"
+msgstr "Filialni saqlash"
+
+#, python-format
+msgid "Can add %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Can change %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Can delete %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Can view %(name)s"
+msgstr ""
+
+msgid "Employees"
+msgstr "Xodimlar"
+
+msgid "Personal information"
+msgstr ""
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "Permissions"
+msgstr ""
+
+#, fuzzy
+#| msgid "Start date"
+msgid "Important dates"
+msgstr "Boshlanish sanasi"
+
+msgid "Telegram ID"
+msgstr ""
+
+#, fuzzy
+#| msgid "Export attendance"
+msgid "Export selected attendance as CSV"
+msgstr "Davomatni eksport qilish"
+
+msgid "Username"
+msgstr "Foydalanuvchi nomi"
+
+msgid "Password"
+msgstr "Parol"
+
+msgid "Login username"
+msgstr "Kirish nomi"
+
+msgid "Email (optional)"
+msgstr "Email (ixtiyoriy)"
+
+msgid "Position"
+msgstr "Lavozim"
+
+msgid "New position"
+msgstr "Yangi lavozim"
+
+msgid "Name"
+msgstr "Ism"
+
+msgid "Branch"
+msgstr "Filial"
+
+msgid "Active"
+msgstr "Faol"
+
+msgid "Select a position"
+msgstr "Lavozimni tanlang"
+
+msgid "+ Add new position"
+msgstr "+ Yangi lavozim qo‘shish"
+
+msgid "Leave blank to keep the current password."
+msgstr "Joriy parolni saqlash uchun bo‘sh qoldiring."
+
+msgid "At least 8 characters. No other rules."
+msgstr "Kamida 8 belgi. Boshqa talab yo‘q."
+
+msgid "This username is already in use."
+msgstr "Bu foydalanuvchi nomi band."
+
+msgid "This email is already in use."
+msgstr "Bu email allaqachon ishlatilmoqda."
+
+msgid "Set a password for the employee."
+msgstr "Xodim uchun parol kiriting."
+
+msgid "Use at least 8 characters."
+msgstr "Kamida 8 ta belgi kiriting."
+
+msgid "An administrator account cannot be used as an employee login."
+msgstr "Administrator hisobidan xodim kirishi uchun foydalanib bo‘lmaydi."
+
+msgid "Employee"
+msgstr "Xodim"
+
+msgid "Start date"
+msgstr "Boshlanish sanasi"
+
+msgid "End date"
+msgstr "Tugash sanasi"
+
+msgid "End date must be on or after start date."
+msgstr "Tugash sanasi boshlanish sanasidan oldin bo‘lmasligi kerak."
+
+msgid "Clock in"
+msgstr "Ishni boshlash"
+
+msgid "Clock out"
+msgstr "Ishni tugatish"
+
+msgid "Info (optional)"
+msgstr "Izoh (ixtiyoriy)"
+
+msgid "Address"
+msgstr "Manzil"
+
+msgid "Latitude"
+msgstr "Kenglik"
+
+msgid "Longitude"
+msgstr "Uzunlik"
+
+msgid "Allowed radius (metres)"
+msgstr "Ruxsat etilgan radius (metr)"
+
+msgid "Default start time"
+msgstr "Standart boshlanish vaqti"
+
+msgid "Latitude must be between -90 and 90."
+msgstr "Kenglik -90 va 90 oralig‘ida bo‘lishi kerak."
+
+msgid "Longitude must be between -180 and 180."
+msgstr "Uzunlik -180 va 180 oralig‘ida bo‘lishi kerak."
+
+msgid "Enter both latitude and longitude to enable location checks."
+msgstr "Joylashuv tekshiruvi uchun kenglik va uzunlikni birga kiriting."
+
+msgid "Move employees to another branch before deactivating this one."
+msgstr "Filialni o‘chirishdan oldin xodimlarni boshqa filialga o‘tkazing."
+
+msgid "Date"
+msgstr "Sana"
+
+msgid "Start time"
+msgstr "Boshlanish vaqti"
+
+msgid "End time"
+msgstr "Tugash vaqti"
+
+msgid "Leave blank only if the shift is still in progress."
+msgstr "Smena hali davom etayotgan bo‘lsa, bo‘sh qoldiring."
+
+msgid "Add a note if it helps explain this entry."
+msgstr "Kerak bo‘lsa, ushbu yozuvga izoh qo‘shing."
+
+#, fuzzy
+#| msgid "All branches"
+msgid "Allowed branches"
+msgstr "Barcha filiallar"
+
+msgid ""
+"Branches this user may access in the workspace. Superusers can access all "
+"branches."
+msgstr ""
+
+msgid "Current linked user"
+msgstr "Joriy ulangan foydalanuvchi"
+
+msgid ""
+"This account opens from the Telegram ID. Change it here or use Switch "
+"account in the Mini App."
+msgstr "Ushbu Telegram ID orqali ochiladigan veb-sayt hisobi. Uni shu yerda o‘zgartiring yoki mini-ilovadagi «Hisobni almashtirish» tugmasidan foydalaning."
+
+msgid "Last signed in as"
+msgstr "Oxirgi kirgan foydalanuvchi"
+
+msgid "Last Telegram sign-in"
+msgstr "Telegram orqali oxirgi kirish"
+
+#, fuzzy
+#| msgid "Edit {name}"
+msgid "First name"
+msgstr "{name}ni tahrirlash"
+
+#, fuzzy
+#| msgid "Edit {name}"
+msgid "Last name"
+msgstr "{name}ni tahrirlash"
+
+msgid "Created at"
+msgstr ""
+
+msgid "Last seen at"
+msgstr ""
+
+msgid "Telegram identity"
+msgstr ""
+
+msgid "Telegram identities"
+msgstr ""
+
+#, fuzzy
+#| msgid "Encoding"
+msgid "Pending"
+msgstr "Kodlash"
+
+msgid "Restaurant latitude, for example 41.311081."
+msgstr ""
+
+msgid "Restaurant longitude, for example 69.240562."
+msgstr ""
+
+msgid ""
+"Maximum distance from the restaurant in metres for employee clock actions."
+msgstr ""
+
+msgid "Branches"
+msgstr "Filiallar"
+
+#, fuzzy
+#| msgid "Position"
+msgid "Positions"
+msgstr "Lavozim"
+
+msgid "Account"
+msgstr "Hisob"
+
+msgid "Stop this employee’s open shift before moving branches."
+msgstr ""
+
+#, fuzzy
+#| msgid "Schedule"
+msgid "Shift schedule"
+msgstr "Jadval"
+
+#, fuzzy
+#| msgid "Schedule"
+msgid "Shift schedules"
+msgstr "Jadval"
+
+msgid "Work date"
+msgstr "Ish sanasi"
+
+msgid "Merged segments"
+msgstr ""
+
+msgid "Updated at"
+msgstr ""
+
+#, fuzzy
+#| msgid "Attendance rate"
+msgid "Attendance record"
+msgstr "Davomat foizi"
+
+#, fuzzy
+#| msgid "Choose attendance records"
+msgid "Attendance records"
+msgstr "Davomat yozuvlarini tanlang"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+#, fuzzy
+#| msgid "Previous"
+msgid "Previous values"
+msgstr "Oldingi"
+
+msgid "New values"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Changed at"
+msgstr ""
+
+#, fuzzy
+#| msgid "Attendance rate"
+msgid "Attendance audit log"
+msgstr "Davomat foizi"
+
+#, fuzzy
+#| msgid "Attendance rate"
+msgid "Attendance audit logs"
+msgstr "Davomat foizi"
+
+msgid "Manager"
+msgstr ""
+
+msgid "Cashier"
+msgstr ""
+
+msgid "Chef"
+msgstr ""
+
+#, fuzzy
+#| msgid "Clear"
+msgid "Cleaner"
+msgstr "Tozalash"
+
+msgid "Waiter"
+msgstr ""
+
+msgid "Complete"
+msgstr "Yakunlangan"
+
+msgid "On shift"
+msgstr "Smenada"
+
+msgid "Missing clock-out"
+msgstr "Ish tugashi qayd etilmagan"
+
+msgid "Off"
+msgstr "Dam olish"
+
+msgid "Attended"
+msgstr "Qatnashgan"
+
+msgid "Missed"
+msgstr "O‘tkazib yuborilgan"
+
+msgid "Today"
+msgstr "Bugun"
+
+msgid "Planned"
+msgstr "Rejalashtirilgan"
+
+msgid "Missed shift"
+msgstr "O‘tkazib yuborilgan smena"
+
+#, fuzzy
+#| msgid "This page is for administrators."
+msgid "This account is inactive. Contact an administrator."
+msgstr "Bu sahifa administratorlar uchun."
+
+msgid "Telegram session expired. Reopen the Mini App from the bot."
+msgstr ""
+
+msgid "Too many attempts. Try again in 15 minutes."
+msgstr ""
+
+#, fuzzy
+#| msgid "This account cannot use the application admin workspace."
+msgid "This account cannot access the application. Ask an administrator."
+msgstr "Bu hisob boshqaruv bo‘limidan foydalana olmaydi."
+
+msgid "This Telegram account is already linked to another account."
+msgstr ""
+
+msgid "This account is already linked to another Telegram account."
+msgstr ""
+
+msgid "Account linking failed. Reopen the Mini App and try again."
+msgstr ""
+
+msgid "Open the Mini App from Telegram to switch accounts."
+msgstr "Hisobni almashtirish uchun mini-ilovani Telegram orqali oching."
+
+msgid "This Telegram account is no longer linked to your user."
+msgstr "Bu Telegram hisobi endi sizning foydalanuvchingizga ulanmagan."
+
+msgid "You do not have access to this page or action."
+msgstr "Sizda bu sahifa yoki amal uchun ruxsat yo‘q."
+
+msgid "Administrator access required."
+msgstr "Administrator ruxsati kerak."
+
+msgid ""
+"No branches are assigned to your workspace account. Ask an administrator to "
+"assign branches in Django Admin."
+msgstr ""
+"Hisobingizga filial biriktirilmagan. Administrator Django "
+"administratsiyasida filial biriktirishi kerak."
+
+msgid "Your employee account is inactive or not linked."
+msgstr "Xodim hisobingiz faol emas yoki bog‘lanmagan."
+
+msgid "No workspace role is assigned to this account."
+msgstr "Bu hisobga boshqaruv roli berilmagan."
+
+msgid "This page is for administrators."
+msgstr "Bu sahifa administratorlar uchun."
+
+msgid "This account cannot use the application admin workspace."
+msgstr "Bu hisob boshqaruv bo‘limidan foydalana olmaydi."
+
+msgid "This account has no active employee profile."
+msgstr "Bu hisobga faol xodim profili biriktirilmagan."
+
+msgid ""
+"This branch has no location set. Ask an administrator to configure it before "
+"clocking in or out."
+msgstr ""
+"Bu filialning joylashuvi kiritilmagan. Ishni boshlash yoki tugatishdan oldin "
+"administrator uni sozlashi kerak."
+
+msgid ""
+"We could not check your location. Try again. If the problem continues, "
+"contact your administrator."
+msgstr ""
+"Joylashuvingizni tekshirib bo‘lmadi. Qayta urinib ko‘ring. Muammo davom "
+"etsa, administratorga murojaat qiling."
+
+#, python-format
+msgid ""
+"Your reported location is outside %(branch)s. Please go to your restaurant "
+"or workspace and try again."
+msgstr ""
+"Ko‘rsatilgan joylashuvingiz %(branch)s hududidan tashqarida. Restoran yoki "
+"ish joyingizga boring va qayta urinib ko‘ring."
+
+msgid ""
+"Your location is not precise enough to confirm you are at the restaurant. "
+"Turn on precise location and try again."
+msgstr ""
+"Joylashuvingiz yetarlicha aniq emas. Restoranda ekaningizni tasdiqlab "
+"bo‘lmadi. Qurilmada aniq joylashuvni yoqing va qayta urinib ko‘ring."
+
+msgid "You are already clocked in."
+msgstr "Siz allaqachon ishni boshlagansiz."
+
+msgid "Clock-in recorded."
+msgstr "Ish boshlanishi qayd etildi."
+
+msgid "There is no active clock-in."
+msgstr "Faol ish boshlanishi qaydi yo‘q."
+
+msgid "Clock-out recorded."
+msgstr "Ish tugashi qayd etildi."
+
+msgid "All branches"
+msgstr "Barcha filiallar"
+
+#, python-brace-format
+msgid "{name} was added."
+msgstr "{name} qo‘shildi."
+
+msgid "Add employee"
+msgstr "Xodim qo‘shish"
+
+#, python-brace-format
+msgid "{name} moved to {branch}."
+msgstr "{name} {branch} filialiga o‘tkazildi."
+
+#, python-brace-format
+msgid "{name} was updated."
+msgstr "{name} yangilandi."
+
+#, python-brace-format
+msgid "Edit {name}"
+msgstr "{name}ni tahrirlash"
+
+msgid "A shift already exists on this date. Edit it instead."
+msgstr "Bu sanada smena mavjud. Uni tahrirlang."
+
+msgid "Shift added."
+msgstr "Smena qo‘shildi."
+
+msgid "Add planned shift"
+msgstr "Rejalashtirilgan smena qo‘shish"
+
+msgid "A shift already exists on this date."
+msgstr "Bu sanada smena mavjud."
+
+msgid "Shift updated."
+msgstr "Smena yangilandi."
+
+msgid "Edit planned shift"
+msgstr "Rejalashtirilgan smenani tahrirlash"
+
+msgid "Shift removed."
+msgstr "Smena o‘chirildi."
+
+msgid "Change at least one time before saving."
+msgstr "Saqlashdan oldin kamida bitta vaqtni o‘zgartiring."
+
+msgid "The correction conflicts with another open record."
+msgstr "Tuzatish boshqa ochiq yozuv bilan to‘qnashmoqda."
+
+msgid "Attendance corrected and audit entry saved."
+msgstr "Davomat tuzatildi va o‘zgarishlar tarixi saqlandi."
+
+msgid "Choose CSV or Excel format."
+msgstr "CSV yoki Excel formatini tanlang."
+
+msgid "Check the export filters and try again."
+msgstr "Eksport filtrlarini tekshirib, qayta urinib ko‘ring."
+
+msgid "Only a superuser can create a new branch."
+msgstr "Yangi filialni faqat superadministrator yarata oladi."
+
+#, python-brace-format
+msgid "{name} was created and selected."
+msgstr "{name} yaratildi va tanlandi."
+
+msgid "Add branch"
+msgstr "Filial qo‘shish"
+
+msgid "Choose a branch to use Time Control."
+msgstr "Ish vaqtini boshqarish uchun filial tanlang."
+
+msgid "Unknown time action."
+msgstr "Noma’lum vaqt amali."
+
+msgid "This branch is inactive."
+msgstr "Bu filial faol emas."
+
+#, python-brace-format
+msgid "{name} is inactive and cannot start a shift."
+msgstr "{name} faol emas, smena boshlay olmaydi."
+
+#, python-brace-format
+msgid "{name} is already working."
+msgstr "{name} allaqachon ishlayapti."
+
+#, python-brace-format
+msgid "Started work for {name}."
+msgstr "{name} uchun ish boshlandi."
+
+#, python-brace-format
+msgid "{name} has no open shift."
+msgstr "{name} uchun ochiq smena yo‘q."
+
+#, python-brace-format
+msgid "Stopped work for {name}."
+msgstr "{name} uchun ish tugatildi."
+
+msgid ""
+"That time action conflicted with another change. Please refresh and try "
+"again."
+msgstr ""
+"Vaqt amali boshqa o‘zgarish bilan to‘qnashdi. Sahifani yangilab qayta urinib "
+"ko‘ring."
+
+msgid "Choose a branch to add time."
+msgstr "Vaqt qo‘shish uchun filial tanlang."
+
+msgid "Select an active branch before adding time."
+msgstr "Vaqt qo‘shishdan oldin faol filialni tanlang."
+
+msgid "These times overlap another attendance record."
+msgstr "Bu vaqtlar boshqa davomat yozuvi bilan ustma-ust tushadi."
+
+msgid ""
+"This record conflicts with another open shift. Please refresh and try again."
+msgstr ""
+"Bu yozuv boshqa ochiq smena bilan to‘qnashmoqda. Sahifani yangilab qayta "
+"urinib ko‘ring."
+
+msgid "Attendance was added with an audit entry."
+msgstr "Davomat va o‘zgarishlar tarixi qo‘shildi."
+
+msgid "Open menu"
+msgstr "Menyuni ochish"
+
+msgid "Close menu"
+msgstr "Menyuni yopish"
+
+msgid "Attendance workspace"
+msgstr "Davomat boshqaruvi"
+
+msgid "Current branch"
+msgstr "Joriy filial"
+
+#, fuzzy
+#| msgid "Save branch"
+msgid "Choose branch"
+msgstr "Filialni saqlash"
+
+msgid "inactive"
+msgstr "nofaol"
+
+msgid "Switch branch"
+msgstr "Filialni almashtirish"
+
+#, fuzzy
+#| msgid "Attendance workspace"
+msgid "Admin workspace"
+msgstr "Davomat boshqaruvi"
+
+msgid "Overview"
+msgstr "Umumiy ko‘rinish"
+
+msgid "Attendance"
+msgstr "Davomat"
+
+msgid "Export"
+msgstr "Eksport"
+
+msgid "My attendance"
+msgstr "Mening davomatim"
+
+msgid "Django Admin"
+msgstr "Django administratsiyasi"
+
+msgid "Switch account"
+msgstr "Hisobni almashtirish"
+
+msgid "Sign out"
+msgstr "Chiqish"
+
+msgid "Workspace user"
+msgstr "Boshqaruv foydalanuvchisi"
+
+msgid "Add"
+msgstr "Qo‘shish"
+
+#, fuzzy
+#| msgid "Close menu"
+msgid "Close form"
+msgstr "Menyuni yopish"
+
+msgid "← All employees"
+msgstr "← Barcha xodimlar"
+
+msgid "Attendance history"
+msgstr "Davomat tarixi"
+
+#, fuzzy
+#| msgid "Attendance rate"
+msgid "Attendance pages"
+msgstr "Davomat foizi"
+
+msgid "Records"
+msgstr "Yozuvlar"
+
+msgid "+ Add missed time"
+msgstr "+ Unutilgan vaqtni qo‘shish"
+
+msgid "Download"
+msgstr "Yuklab olish"
+
+msgid "Download CSV"
+msgstr "CSV yuklab olish"
+
+msgid "Download Excel"
+msgstr "Excel yuklab olish"
+
+msgid "Review and correct recorded shifts. Times are shown in Asia/Tashkent."
+msgstr ""
+"Qayd etilgan smenalarni ko‘ring va tuzating. Vaqt Asia/Tashkent mintaqasida "
+"ko‘rsatiladi."
+
+msgid "Apply filters"
+msgstr "Filtrlarni qo‘llash"
+
+msgid "Clear"
+msgstr "Tozalash"
+
+msgid "Hours"
+msgstr "Soatlar"
+
+msgid "Status"
+msgstr "Holat"
+
+msgid "Action"
+msgstr "Amal"
+
+msgid "Working time"
+msgstr "Ish vaqti"
+
+msgid "Review"
+msgstr "Ko‘rib chiqish"
+
+msgid "No attendance records found."
+msgstr "Davomat yozuvlari topilmadi."
+
+#, fuzzy
+#| msgid "Quick actions"
+msgid "Notifications"
+msgstr "Tezkor amallar"
+
+msgid "Dismiss notification"
+msgstr ""
+
+#, fuzzy
+#| msgid "Password"
+msgid "Show password"
+msgstr "Parol"
+
+#, fuzzy
+#| msgid "Password"
+msgid "Hide password"
+msgstr "Parol"
+
+msgid "Loading…"
+msgstr ""
+
+msgid "The form could not be loaded."
+msgstr ""
+
+msgid "The form could not be saved."
+msgstr ""
+
+msgid "Saved, but the page could not refresh. Reload to see the change."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Workspaces"
+msgstr "Ish joylari"
+
+msgid ""
+"Employees must be within this distance of the branch, including location "
+"accuracy."
+msgstr ""
+"Xodimlar joylashuv aniqligini hisobga olgan holda filialdan shu masofa "
+"ichida bo‘lishi kerak."
+
+msgid "Prefills the manual time form. Start work still uses the actual time."
+msgstr ""
+"Qo‘lda vaqt kiritish shaklini oldindan to‘ldiradi. Ish boshlanishi haqiqiy "
+"vaqt bilan qayd etiladi."
+
+msgid "Active branch"
+msgstr "Faol filial"
+
+msgid "Save branch"
+msgstr "Filialni saqlash"
+
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#, fuzzy
+#| msgid "Branches"
+msgid "Branch pages"
+msgstr "Filiallar"
+
+msgid ""
+"Each workspace shows its own employees, schedules, attendance, and reports."
+msgstr ""
+"Har bir filialning xodimlari, jadvallari, davomati va hisobotlari alohida "
+"ko‘rsatiladi."
+
+msgid "+ Add branch"
+msgstr "+ Filial qo‘shish"
+
+msgid "Default start"
+msgstr "Standart boshlanish"
+
+msgid "Inactive"
+msgstr "Nofaol"
+
+msgid "Edit"
+msgstr "Tahrirlash"
+
+msgid "No branches yet."
+msgstr "Hali filiallar yo‘q."
+
+msgid "Correction"
+msgstr "Tuzatish"
+
+msgid "open"
+msgstr ""
+
+#, fuzzy
+#| msgid "Audit history"
+msgid "Audit history pages"
+msgstr "O‘zgarishlar tarixi"
+
+msgid "← Back"
+msgstr "← Orqaga"
+
+msgid ""
+"◇ &nbsp; Every correction saves the previous values, new values, and "
+"administrator. You can add optional info."
+msgstr ""
+"◇ &nbsp; Har bir tuzatishda eski va yangi qiymatlar hamda administrator "
+"saqlanadi. Qo‘shimcha izoh kiritish mumkin."
+
+msgid "Work date follows the clock-in date"
+msgstr "Ish sanasi ish boshlangan sanaga mos keladi"
+
+msgid "Leave empty for an open shift."
+msgstr "Ochiq smena uchun bo‘sh qoldiring."
+
+msgid "Save correction"
+msgstr "Tuzatishni saqlash"
+
+msgid "Audit history"
+msgstr "O‘zgarishlar tarixi"
+
+msgid "Before:"
+msgstr "Oldin:"
+
+msgid "After:"
+msgstr "Keyin:"
+
+msgid "No previous corrections."
+msgstr "Oldingi tuzatishlar yo‘q."
+
+msgid "Refresh the page"
+msgstr "Sahifani yangilang"
+
+msgid "Your browser session changed. The action was not saved."
+msgstr "Brauzer seansi o‘zgardi. Amal saqlanmadi."
+
+msgid "Return to sign in"
+msgstr "Kirish sahifasiga qaytish"
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Attendance overview"
+msgstr "Davomatning umumiy ko‘rinishi"
+
+#, python-format
+msgid "%(branch)s attendance at a glance · %(date)s"
+msgstr "%(branch)s davomati · %(date)s"
+
+msgid "Active employees"
+msgstr "Faol xodimlar"
+
+msgid "Team members who can sign in"
+msgstr "Kira oladigan xodimlar"
+
+msgid "Clocked in now"
+msgstr "Hozir ishlayotganlar"
+
+msgid "Open shifts"
+msgstr "Ochiq smenalar"
+
+msgid "Completed today"
+msgstr "Bugun yakunlangan"
+
+msgid "Clock-outs today"
+msgstr "Bugungi ish yakunlari"
+
+msgid "Hours worked this month"
+msgstr "Shu oy ishlangan soatlar"
+
+#, python-format
+msgid "%(month_label)s · completed attendance records"
+msgstr "%(month_label)s · yakunlangan davomat yozuvlari"
+
+msgid "Recorded hours"
+msgstr "Qayd etilgan soatlar"
+
+msgid "recorded across the team"
+msgstr "butun jamoa bo‘yicha qayd etilgan"
+
+msgid "Employee hours"
+msgstr "Xodimlar soatlari"
+
+msgid "Top recorded totals this month"
+msgstr "Shu oydagi eng yuqori ko‘rsatkichlar"
+
+msgid "All employees →"
+msgstr "Barcha xodimlar →"
+
+msgid "No employee hours yet."
+msgstr "Xodimlar soatlari hali yo‘q."
+
+msgid "Recent attendance"
+msgstr "So‘nggi davomat"
+
+msgid "Latest clock events across the restaurant"
+msgstr "Restorandagi so‘nggi ish vaqti qaydlari"
+
+msgid "View all →"
+msgstr "Barchasini ko‘rish →"
+
+msgid "No attendance recorded yet."
+msgstr "Hali davomat qayd etilmagan."
+
+msgid "Quick actions"
+msgstr "Tezkor amallar"
+
+msgid "Add missed time"
+msgstr "Unutilgan vaqtni qo‘shish"
+
+msgid "Member menu"
+msgstr "Xodim menyusi"
+
+msgid "Language"
+msgstr "Til"
+
+msgid "People"
+msgstr "Xodimlar"
+
+msgid ""
+"Each employee signs in with their own username and password. Admins can "
+"update these here or in Django Admin."
+msgstr ""
+"Har bir xodim o‘z foydalanuvchi nomi va paroli bilan kiradi. "
+"Administratorlar ularni shu yerda yoki Django administratsiyasida "
+"o‘zgartirishi mumkin."
+
+msgid "Employee details"
+msgstr "Xodim ma’lumotlari"
+
+msgid "Moving an employee keeps past attendance in the old branch."
+msgstr ""
+"Xodim boshqa filialga o‘tkazilsa, avvalgi davomat eski filialda qoladi."
+
+msgid "This position will be available for future employees."
+msgstr "Bu lavozim keyingi xodimlar uchun ham mavjud bo‘ladi."
+
+msgid "Active · employee can sign in"
+msgstr "Faol · xodim kira oladi"
+
+msgid "Save employee"
+msgstr "Xodimni saqlash"
+
+msgid "Team member"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Ready for your shift,"
+msgid "Ready for your shift, %(name)s?"
+msgstr "Smenaga tayyormisiz,"
+
+msgid ""
+"Record your start and finish time with one tap. Your working time is saved "
+"on the server."
+msgstr ""
+"Ishni boshlash va tugatishni bir bosish bilan qayd eting. Ish vaqtingiz "
+"serverda saqlanadi."
+
+msgid "Today's shift"
+msgstr "Bugungi smena"
+
+msgid "You are clocked in"
+msgstr "Siz ishlayapsiz"
+
+msgid "Clock in when you start"
+msgstr "Ishni boshlaganda belgilang"
+
+#, python-format
+msgid "Started %(started)s. Tap below when your shift ends."
+msgstr "%(started)s da boshlangan. Smena tugaganda quyidagi tugmani bosing."
+
+msgid "Tap below to record your arrival."
+msgstr "Kelganingizni qayd etish uchun quyidagi tugmani bosing."
+
+msgid "hours worked"
+msgstr "soat ishlangan"
+
+msgid "Working"
+msgstr "Ishlayapti"
+
+msgid "Not working"
+msgstr "Ishlamayapti"
+
+msgid "Last completed shift"
+msgstr "Oxirgi tugallangan smena"
+
+msgid ""
+"Your branch location must be set by an administrator before you can clock in "
+"or out."
+msgstr ""
+"Ishni boshlash yoki tugatishdan oldin administrator filial joylashuvini "
+"kiritishi kerak."
+
+msgid "Checking your location…"
+msgstr "Joylashuvingiz tekshirilmoqda…"
+
+msgid "This browser cannot provide your location."
+msgstr "Bu brauzer joylashuvni aniqlay olmaydi."
+
+msgid "Location access requires HTTPS or localhost."
+msgstr "Joylashuvga kirish uchun HTTPS yoki localhost kerak."
+
+msgid "Location is blocked. Follow the steps in the popup."
+msgstr "Joylashuv bloklangan. Oynadagi ko‘rsatmalarga amal qiling."
+
+msgid "Could not get your location. Check device location and try again."
+msgstr ""
+"Joylashuvingizni aniqlab bo‘lmadi. Qurilmada joylashuvni yoqing va qayta "
+"urinib ko‘ring."
+
+msgid "Location took too long. Try again."
+msgstr "Joylashuvni aniqlash juda uzoq davom etdi. Qayta urinib ko‘ring."
+
+msgid "Clock Out →"
+msgstr "Ishni tugatish →"
+
+msgid "Clock In →"
+msgstr "Ishni boshlash →"
+
+msgid "Signed in as"
+msgstr "Kirish nomi"
+
+msgid "Allow location access"
+msgstr "Joylashuvga ruxsat bering"
+
+msgid "To record attendance, allow this website to use your location."
+msgstr ""
+"Davomatni belgilash uchun ushbu saytga joylashuvingizdan foydalanishga "
+"ruxsat bering."
+
+msgid "Click the site information icon to the left of the website address."
+msgstr "Veb manzilning chap tomonidagi sayt ma’lumoti belgisini bosing."
+
+msgid "Open Site settings or Permissions, then set Location to Allow."
+msgstr ""
+"Sayt sozlamalari yoki Ruxsatlarni oching va Joylashuvni Ruxsat berish "
+"holatiga o‘tkazing."
+
+msgid "If your computer also blocks location, enable it in system settings."
+msgstr ""
+"Kompyuteringiz ham joylashuvni bloklasa, uni tizim sozlamalarida yoqing."
+
+msgid "Try again"
+msgstr "Qayta urinib ko‘rish"
+
+msgid "Close"
+msgstr "Yopish"
+
+msgid "Outside your workspace"
+msgstr "Ish joyingizdan tashqaridasiz"
+
+msgid "Location is not precise enough"
+msgstr "Joylashuv yetarlicha aniq emas"
+
+msgid "Location check failed"
+msgstr "Joylashuvni tekshirib bo‘lmadi"
+
+msgid "Workspace location is not set"
+msgstr "Ish joyining manzili sozlanmagan"
+
+#, fuzzy
+#| msgid "Employee profile"
+msgid "My profile"
+msgstr "Xodim profili"
+
+msgid "Not linked"
+msgstr ""
+
+#, fuzzy
+#| msgid "Employee Name"
+msgid "Employee pages"
+msgstr "Xodim ismi"
+
+msgid "Total employees"
+msgstr "Jami xodimlar"
+
+msgid "All records"
+msgstr "Barcha yozuvlar"
+
+msgid "Can sign in"
+msgstr "Kira oladi"
+
+msgid "Search employees"
+msgstr "Xodimlarni qidirish"
+
+#, fuzzy
+#| msgid "Login username"
+msgid "Name or username"
+msgstr "Kirish nomi"
+
+msgid "All statuses"
+msgstr "Barcha holatlar"
+
+msgid "Filter"
+msgstr "Filtrlash"
+
+#, python-format
+msgid "View profile of %(name)s"
+msgstr ""
+
+#, python-format
+msgid "View %(name)s"
+msgstr ""
+
+msgid "View"
+msgstr "Ko‘rish"
+
+msgid "No employees match these filters."
+msgstr "Filtrlarga mos xodimlar topilmadi."
+
+msgid "Reporting"
+msgstr "Hisobotlar"
+
+msgid "Choose attendance records"
+msgstr "Davomat yozuvlarini tanlang"
+
+#, python-format
+msgid "%(count)s record matches the selected filters."
+msgid_plural "%(count)s records match the selected filters."
+msgstr[0] "Tanlangan filtrlarga mos yozuvlar: %(count)s."
+
+msgid ""
+"Both files include employee, branch, local work times, hours, and status. "
+"The selected branch controls which records are available."
+msgstr ""
+"Ikkala faylda ham xodim, filial, mahalliy ish vaqtlari, soatlar va holat "
+"ko‘rsatiladi. Qaysi yozuvlar mavjudligini tanlangan filial belgilaydi."
+
+msgid "Sign in"
+msgstr "Kirish"
+
+msgid "Restaurant attendance"
+msgstr "Restoran davomati"
+
+msgid "Every shift,"
+msgstr "Har bir smena,"
+
+msgid "in one place."
+msgstr "bir joyda."
+
+msgid "Sign in to record your working time or manage your team."
+msgstr "Ish vaqtingizni qayd etish yoki jamoani boshqarish uchun kiring."
+
+msgid "Welcome back"
+msgstr "Xush kelibsiz"
+
+msgid "Admin sign in"
+msgstr "Administrator kirishi"
+
+msgid "Enter your username and password."
+msgstr "Foydalanuvchi nomi va parolingizni kiriting."
+
+msgid "Sign in →"
+msgstr "Kirish →"
+
+msgid "Need an account or a password reset? Ask your administrator."
+msgstr "Hisob yoki parolni tiklash kerakmi? Administratorga murojaat qiling."
+
+msgid "Page navigation"
+msgstr ""
+
+msgid "Showing"
+msgstr "Ko‘rsatilmoqda"
+
+msgid "of"
+msgstr "dan"
+
+#, fuzzy
+#| msgid "Previous"
+msgid "Previous page"
+msgstr "Oldingi"
+
+msgid "Previous"
+msgstr "Oldingi"
+
+#, python-format
+msgid "Page %(number)s"
+msgstr ""
+
+#, fuzzy
+#| msgid "per page"
+msgid "Next page"
+msgstr "har sahifada"
+
+msgid "Next"
+msgstr "Keyingi"
+
+msgid "Show"
+msgstr "Ko‘rsatish"
+
+#, fuzzy
+#| msgid "per page"
+msgid "Items per page"
+msgstr "har sahifada"
+
+msgid "per page"
+msgstr "har sahifada"
+
+msgid "Toggle dark mode"
+msgstr "Tungi rejimni almashtirish"
+
+#, fuzzy
+#| msgid "Choose attendance records"
+msgid "Profile attendance pages"
+msgstr "Davomat yozuvlarini tanlang"
+
+msgid "Employee profile"
+msgstr "Xodim profili"
+
+msgid "My attendance profile"
+msgstr "Mening davomat profilim"
+
+msgid "Edit employee"
+msgstr "Xodimni tahrirlash"
+
+msgid "Hours this month"
+msgstr "Shu oydagi soatlar"
+
+msgid "Completed shifts"
+msgstr "Yakunlangan smenalar"
+
+msgid "Month to date"
+msgstr "Oy boshidan hozirgacha"
+
+msgid "Attendance rate"
+msgstr "Davomat foizi"
+
+msgid "Past planned shifts attended"
+msgstr "Bajarilgan rejalashtirilgan smenalar"
+
+msgid "Next planned shift"
+msgstr "Keyingi rejalashtirilgan smena"
+
+msgid "No upcoming shift"
+msgstr "Keyingi smena rejalashtirilmagan"
+
+#, python-format
+msgid "Recorded hours by week in %(month_label)s"
+msgstr "%(month_label)s oyidagi haftalik ish soatlari"
+
+msgid "Worked hours"
+msgstr "Ishlangan soatlar"
+
+msgid "Monthly overview"
+msgstr "Oylik ko‘rinish"
+
+msgid "Planned shifts and recorded time"
+msgstr "Rejalashtirilgan smenalar va qayd etilgan vaqt"
+
+msgid "Missed shifts"
+msgstr "O‘tkazib yuborilgan smenalar"
+
+msgid "Current status"
+msgstr "Joriy holat"
+
+msgid "Off shift"
+msgstr "Smenadan tashqarida"
+
+msgid "Working schedule"
+msgstr "Ish jadvali"
+
+msgid "This week · planned hours and attendance"
+msgstr "Bu hafta · reja va davomat"
+
+msgid "+ Add shift"
+msgstr "+ Smena qo‘shish"
+
+msgid "Recent clock-ins and clock-outs"
+msgstr "So‘nggi ish boshlanishi va tugashi"
+
+msgid "In progress"
+msgstr "Davom etmoqda"
+
+msgid "Review →"
+msgstr "Ko‘rib chiqish →"
+
+msgid "Profile details"
+msgstr "Profil ma’lumotlari"
+
+msgid "Time zone"
+msgstr "Vaqt mintaqasi"
+
+msgid "Schedule"
+msgstr "Jadval"
+
+#, python-format
+msgid "← %(name)s's profile"
+msgstr "← %(name)s profili"
+
+msgid ""
+"One planned shift per day. End times before start times represent overnight "
+"shifts."
+msgstr ""
+"Har kuni bitta rejalashtirilgan smena. Tugash vaqti boshlanishdan oldin "
+"bo‘lsa, bu tungi smena hisoblanadi."
+
+msgid "Save shift"
+msgstr "Smenani saqlash"
+
+msgid "Remove this shift"
+msgstr "Smenani o‘chirish"
+
+msgid "Open Jingiskan"
+msgstr ""
+
+#, fuzzy
+#| msgid "Outside your workspace"
+msgid "Opening your workspace…"
+msgstr "Ish joyingizdan tashqaridasiz"
+
+#, fuzzy
+#| msgid "Return to sign in"
+msgid "Use regular sign in"
+msgstr "Kirish sahifasiga qaytish"
+
+msgid "Connect Telegram"
+msgstr ""
+
+msgid "Connect your account"
+msgstr ""
+
+msgid ""
+"Enter the username and password your administrator gave you. You only need "
+"to do this once for this Telegram account."
+msgstr ""
+
+msgid "Connect and continue"
+msgstr ""
+
+msgid "Only accounts created by an administrator can connect."
+msgstr ""
+
+#, fuzzy
+#| msgid "Total employees"
+msgid "Time control employee pages"
+msgstr "Jami xodimlar"
+
+msgid "Start and stop employee shifts in one place."
+msgstr "Xodimlar smenasini bir joyda boshlang va tugating."
+
+msgid "Working now"
+msgstr "Hozir ishlayotganlar"
+
+msgid "Open shifts in this branch"
+msgstr "Ushbu filialdagi ochiq smenalar"
+
+msgid "Available for time control"
+msgstr "Vaqt nazorati uchun mavjud"
+
+msgid "Completed hours this month"
+msgstr "Shu oy yakunlangan soatlar"
+
+msgid "Open shifts are excluded until stopped"
+msgstr "Ochiq smenalar tugamaguncha hisoblanmaydi"
+
+#, python-format
+msgid "Live status and completed hours for %(branch)s"
+msgstr "%(branch)s uchun joriy holat va yakunlangan soatlar"
+
+msgid "Started"
+msgstr "Boshlangan"
+
+msgid "Work hours"
+msgstr "Ish soatlari"
+
+msgid "Month"
+msgstr "Oy"
+
+msgid "Stop work"
+msgstr "Ishni tugatish"
+
+msgid "Start work"
+msgstr "Ishni boshlash"
+
+msgid "No active employees in this branch."
+msgstr "Bu filialda faol xodimlar yo‘q."
+
+msgid "Add an employee →"
+msgstr "Xodim qo‘shish →"
+
+msgid "Recent shifts"
+msgstr "So‘nggi smenalar"
+
+msgid "Edit a recorded time when someone forgot to clock in or out."
+msgstr ""
+"Kimdir ishni boshlash yoki tugatishni unutgan bo‘lsa, qayd etilgan vaqtni "
+"tahrirlang."
+
+msgid "All records →"
+msgstr "Barcha yozuvlar →"
+
+msgid "Start"
+msgstr "Boshlanish"
+
+msgid "End"
+msgstr "Tugash"
+
+msgid "No shifts recorded for this branch."
+msgstr "Bu filialda hali smenalar qayd etilmagan."
+
+msgid "Add time"
+msgstr "Vaqt qo‘shish"
+
+msgid "Enter an employee’s forgotten shift, including a past date."
+msgstr "Xodimning unutilgan smenasini, jumladan o‘tgan sanani kiriting."
+
+msgid "An end time earlier than the start means the next day."
+msgstr "Tugash vaqti boshlanishdan oldin bo‘lsa, keyingi kun hisoblanadi."
+
+msgid "Save attendance"
+msgstr "Davomatni saqlash"
+
+#~ msgid "Open for"
+#~ msgstr "Davom etmoqda"
+
+#~ msgid "Allow location access in your browser and try again."
+#~ msgstr "Brauzerda joylashuvga ruxsat bering va qayta urinib ko‘ring."
+
+#
+#~ msgid "Choose a CSV or XLSX file."
+#~ msgstr "CSV yoki XLSX faylini tanlang."
+
+#~ msgid "The file must be 1 MB or smaller."
+#~ msgstr "Fayl hajmi 1 MB dan oshmasligi kerak."
+
+#~ msgid "The Excel file is too large to process."
+#~ msgstr "Excel fayli qayta ishlash uchun juda katta."
+
+#~ msgid "The file could not be read. Use the provided template."
+#~ msgstr "Faylni o‘qib bo‘lmadi. Berilgan namunadan foydalaning."
+
+#~ msgid "The file is empty."
+#~ msgstr "Fayl bo‘sh."
+
+#~ msgid "Import at most 500 rows at a time."
+#~ msgstr "Bir martada ko‘pi bilan 500 qatorni import qiling."
+
+#~ msgid "The file headers are missing or repeated. Use the provided template."
+#~ msgstr ""
+#~ "Fayl sarlavhalari yetishmaydi yoki takrorlangan. Berilgan namunadan "
+#~ "foydalaning."
+
+#, python-brace-format
+#~| msgid "Row {number}: work date must match the clock-in date."
+#~ msgid "Row {number}: more values than column headers."
+#~ msgstr "{number}-qator: qiymatlar ustun sarlavhalaridan ko‘p."
+
+#
+#~ msgid "There are no attendance rows to import."
+#~ msgstr "Import qilish uchun davomat qatorlari yo‘q."
+
+#~ msgid "Use YYYY-MM-DD HH:MM for the time."
+#~ msgstr "Vaqt uchun YYYY-MM-DD HH:MM formatidan foydalaning."
+
+#, python-brace-format
+#~ msgid ""
+#~ "Row {number}: username does not belong to an employee in this branch."
+#~ msgstr ""
+#~ "{number}-qator: foydalanuvchi nomi bu filialdagi xodimga tegishli emas."
+
+#, python-brace-format
+#~| msgid "Use YYYY-MM-DD HH:MM for the time."
+#~ msgid "Row {number}: use YYYY-MM-DD for the work date."
+#~ msgstr "{number}-qator: ish sanasi uchun YYYY-MM-DD formatidan foydalaning."
+
+#, python-brace-format
+#~ msgid "Row {number}: {error}"
+#~ msgstr "{number}-qator: {error}"
+
+#, python-brace-format
+#~ msgid "Row {number}: work date must match the clock-in date."
+#~ msgstr ""
+#~ "{number}-qator: ish sanasi ish boshlash sanasiga mos bo‘lishi kerak."
+
+#, python-brace-format
+#~ msgid "Row {number}: times cannot be in the future."
+#~ msgstr "{number}-qator: vaqt kelajakda bo‘lishi mumkin emas."
+
+#, python-brace-format
+#~ msgid "Row {number}: clock-out must be after clock-in."
+#~ msgstr ""
+#~ "{number}-qator: ish tugash vaqti boshlanishidan keyin bo‘lishi kerak."
+
+#, python-brace-format
+#~ msgid "Row {number}: a past shift needs a clock-out time."
+#~ msgstr "{number}-qator: o‘tgan ish kuni uchun tugash vaqti kerak."
+
+#, python-brace-format
+#~ msgid "Row {number}: info must be 1000 characters or fewer."
+#~ msgstr "{number}-qator: izoh 1000 belgidan oshmasligi kerak."
+
+#, python-brace-format
+#~ msgid "Row {number}: this employee already has a record for that date."
+#~ msgstr "{number}-qator: bu xodimning shu sana uchun yozuvi allaqachon bor."
+
+#, python-brace-format
+#~ msgid "Row {number}: times overlap another row in this file."
+#~ msgstr ""
+#~ "{number}-qator: vaqtlar fayldagi boshqa qator bilan ustma-ust tushadi."
+
+#, python-brace-format
+#~ msgid "Row {number}: times overlap an existing record."
+#~ msgstr "{number}-qator: vaqtlar mavjud yozuv bilan ustma-ust tushadi."
+
+#~ msgid "Choose one branch before importing attendance."
+#~ msgstr "Davomatni import qilishdan oldin bitta filialni tanlang."
+
+#~ msgid "Choose an active branch before importing attendance."
+#~ msgstr "Davomatni import qilishdan oldin faol filialni tanlang."
+
+#~ msgid "Choose a CSV or Excel file to import."
+#~ msgstr "Import qilish uchun CSV yoki Excel faylini tanlang."
+
+#~ msgid ""
+#~ "The import preview expired or the branch changed. Upload the file again."
+#~ msgstr ""
+#~ "Import ko‘rib chiqish muddati tugadi yoki filial o‘zgardi. Faylni qayta "
+#~ "yuklang."
+
+#, python-brace-format
+#~ msgid "Import stopped: {error}"
+#~ msgstr "Import to‘xtatildi: {error}"
+
+#~ msgid "Import stopped because the records changed. Upload the file again."
+#~ msgstr ""
+#~ "Yozuvlar o‘zgargani sababli import to‘xtatildi. Faylni qayta yuklang."
+
+#, python-brace-format
+#~ msgid "{count} attendance records imported."
+#~ msgstr "{count} ta davomat yozuvi import qilindi."
+
+#~ msgid "Export & import"
+#~ msgstr "Eksport va import"
+
+#~ msgid "⇩ Export filtered CSV"
+#~ msgstr "⇩ Filtrlangan CSV-ni eksport qilish"
+
+#~ msgid "◷ &nbsp; Overnight shifts keep their clock-in date as the work date."
+#~ msgstr "◷ &nbsp; Tungi smenada ish boshlangan sana ish sanasi hisoblanadi."
+
+#~ msgid "Download attendance or add past records from a file."
+#~ msgstr "Davomatni yuklab oling yoki fayldan oldingi yozuvlarni qo‘shing."
+
+#~ msgid "Import"
+#~ msgstr "Import"
+
+#~ msgid "Add attendance from a file"
+#~ msgstr "Fayldan davomat qo‘shish"
+
+#~ msgid ""
+#~ "Choose one branch in the sidebar. Import adds new days only; it never "
+#~ "replaces existing attendance. Times use Asia/Tashkent. Upload up to 500 "
+#~ "rows or 1 MB."
+#~ msgstr ""
+#~ "Yon paneldan bitta filialni tanlang. Import faqat yangi kunlarni "
+#~ "qo‘shadi, mavjud davomatni almashtirmaydi. Vaqtlar Asia/Tashkent "
+#~ "mintaqasida. Ko‘pi bilan 500 qator yoki 1 MB yuklang."
+
+#~ msgid "CSV template"
+#~ msgstr "CSV namunasi"
+
+#~ msgid "Excel template"
+#~ msgstr "Excel namunasi"
+
+#~ msgid ""
+#~ "Required columns: Username, Work Date, Clock-in Time, Clock-out Time. "
+#~ "Info is optional. Date: YYYY-MM-DD. Time: YYYY-MM-DD HH:MM. Leave clock-"
+#~ "out empty only for a shift still open today."
+#~ msgstr ""
+#~ "Majburiy ustunlar: Username, Work Date, Clock-in Time, Clock-out Time. "
+#~ "Info ixtiyoriy. Sana: YYYY-MM-DD. Vaqt: YYYY-MM-DD HH:MM. Tugash vaqtini "
+#~ "faqat bugun hali davom etayotgan ish uchun bo‘sh qoldiring."
+
+#~ msgid "Attendance file"
+#~ msgstr "Davomat fayli"
+
+#~ msgid "Check file and preview"
+#~ msgstr "Faylni tekshirish va ko‘rish"
+
+#~ msgid "Nothing was imported. Fix these rows and upload again:"
+#~ msgstr "Hech narsa import qilinmadi. Bu qatorlarni tuzatib, qayta yuklang:"
+
+#~ msgid "Import preview"
+#~ msgstr "Importni ko‘rib chiqish"
+
+#, python-format
+#~ msgid "%(count)s valid record is ready."
+#~ msgid_plural "%(count)s valid records are ready."
+#~ msgstr[0] "%(count)s ta to‘g‘ri yozuv tayyor."
+
+#~ msgid "The table shows the first 10. Confirm to save all records together."
+#~ msgstr ""
+#~ "Jadvalda dastlabki 10 tasi ko‘rsatilgan. Tasdiqlasangiz, barcha yozuvlar "
+#~ "birga saqlanadi."
+
+#~ msgid "Row"
+#~ msgstr "Qator"
+
+#~ msgid "Confirm import"
+#~ msgstr "Importni tasdiqlash"
+
+#~ msgid "Download records for an employee and work-date range."
+#~ msgstr "Xodim va ish sanasi oralig‘i bo‘yicha yozuvlarni yuklab oling."
+
+#~ msgid "Choose records"
+#~ msgstr "Yozuvlarni tanlash"
+
+#~ msgid "Preview count"
+#~ msgstr "Yozuvlar soni"
+
+#~ msgid "CSV details"
+#~ msgstr "CSV tafsilotlari"
+
+#~ msgid "What the file contains"
+#~ msgstr "Fayl tarkibi"
+
+#~ msgid "Clock-in date"
+#~ msgstr "Ish boshlangan sana"
+
+#~ msgid "Open records"
+#~ msgstr "Ochiq yozuvlar"
+
+#~ msgid "Empty clock-out cell"
+#~ msgstr "Tugash vaqti katagi bo‘sh"
+
+#~ msgid "Columns in order"
+#~ msgstr "Ustunlar tartibi"
+
+#~ msgid "Work Date"
+#~ msgstr "Ish sanasi"
+
+#~ msgid "Clock-in Time"
+#~ msgstr "Ish boshlangan vaqt"
+
+#~ msgid "Clock-out Time"
+#~ msgstr "Ish tugagan vaqt"
+
+#~ msgid "Admin area"
+#~ msgstr "Admin bo‘limi"

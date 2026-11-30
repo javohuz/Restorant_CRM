@@ -1,0 +1,8 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{{ title }} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Employees" %} / {{ employee.name }} / {% trans "Schedule" %}{% endblock %}
+{% block admin_content %}
+<div class="page-title"><div><div class="eyebrow">{% trans "Working schedule" %}</div><h1>{{ title }}</h1></div></div>
+<div class="form-panel"><a class="profile-link" data-drawer-close href="{% url 'admin-employee-profile' employee.pk %}">{% blocktrans with name=employee.name %}← {{ name }}'s profile{% endblocktrans %}</a><div class="card card-pad" style="margin-top:20px"><h2>{{ employee.name }}</h2><p class="small muted">{% trans "One planned shift per day. End times before start times represent overnight shifts." %}</p><form method="post" class="app-form">{% csrf_token %}{{ form.non_field_errors }}<div class="field-grid"><div class="field">{{ form.date.label_tag }}{{ form.date }}{{ form.date.errors }}</div><div class="field">{{ form.start_time.label_tag }}{{ form.start_time }}{{ form.start_time.errors }}</div><div class="field">{{ form.end_time.label_tag }}{{ form.end_time }}{{ form.end_time.errors }}</div></div><div class="form-actions"><button class="button" type="submit">{% trans "Save shift" %}</button><a class="button ghost" data-drawer-close href="{% url 'admin-employee-profile' employee.pk %}">{% trans "Cancel" %}</a></div></form>{% if shift %}<form method="post" action="{% url 'schedule-delete' employee.pk shift.pk %}" class="delete-form">{% csrf_token %}<button class="button danger" type="submit">{% trans "Remove this shift" %}</button></form>{% endif %}</div></div>
+{% endblock %}

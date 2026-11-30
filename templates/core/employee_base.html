@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+{% block body %}
+<div class="employee-app">
+  <header class="employee-header">
+    <a class="brand" href="{% url 'employee-home' %}"><span class="brand-mark"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span> Jingiskan</a>
+    <nav class="employee-header__nav" aria-label="{% trans 'Member menu' %}">
+      <a href="{% url 'employee-home' %}" aria-current="page">{% trans "My attendance" %}</a>
+      {% if perms.core.workspace_dashboard or perms.core.workspace_time_view or perms.core.workspace_employees_view or perms.core.workspace_attendance_view or perms.core.workspace_export or perms.core.workspace_branches %}<a href="{% url 'admin-login' %}">{% trans "Workspace" %}</a>{% endif %}
+      {% include 'core/preferences.html' with preference_id='desktop-language' %}
+      {% if request.session.telegram_verified_id %}<form method="post" action="{% url 'telegram-switch' %}">{% csrf_token %}<button type="submit" class="button ghost">{% trans "Switch account" %}</button></form>{% else %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="button ghost">{% trans "Sign out" %}</button></form>{% endif %}
+    </nav>
+    <button type="button" class="member-menu-button" data-member-menu-open aria-controls="member-menu" aria-expanded="false" aria-label="{% trans 'Open menu' %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </header>
+  <div class="member-menu-backdrop" data-member-menu-backdrop hidden></div>
+  <aside id="member-menu" class="member-menu" data-member-menu aria-label="{% trans 'Member menu' %}" aria-hidden="true" inert>
+    <div class="member-menu__top">
+      <a class="brand" href="{% url 'employee-home' %}"><span class="brand-mark"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span> Jingiskan</a>
+      <button type="button" class="member-menu__close" data-member-menu-close aria-label="{% trans 'Close menu' %}">×</button>
+    </div>
+    <nav class="member-menu__nav" aria-label="{% trans 'Member menu' %}">
+      <a href="{% url 'employee-home' %}" aria-current="page">{% trans "My attendance" %}</a>
+      {% if perms.core.workspace_dashboard or perms.core.workspace_time_view or perms.core.workspace_employees_view or perms.core.workspace_attendance_view or perms.core.workspace_export or perms.core.workspace_branches %}<a href="{% url 'admin-login' %}">{% trans "Workspace" %}</a>{% endif %}
+    </nav>
+    <div class="member-menu__bottom">
+      <div class="member-menu__label">{% trans "Language" %}</div>
+      {% include 'core/preferences.html' with preference_id='mobile-language' %}
+      {% if request.session.telegram_verified_id %}<form method="post" action="{% url 'telegram-switch' %}">{% csrf_token %}<button type="submit" class="button ghost member-menu__signout">{% trans "Switch account" %}</button></form>{% else %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="button ghost member-menu__signout">{% trans "Sign out" %}</button></form>{% endif %}
+    </div>
+  </aside>
+  <div class="profile-wrap employee-content">{% include 'core/messages.html' %}{% block employee_content %}{% endblock %}</div>
+</div>
+<script src="{% static 'core/member_menu.js' %}?v=20261129-3" defer></script>
+{% endblock %}

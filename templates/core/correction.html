@@ -1,0 +1,14 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Correct attendance" %} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Attendance" %} / {% trans "Correction" %}{% endblock %}
+{% block admin_content %}{% trans 'open' as open_label %}{% trans 'Audit history pages' as pagination_label %}
+<div class="page-title"><div><div class="eyebrow">{% trans "Records" %}</div><h1>{% trans "Correct attendance" %}</h1></div></div>
+<div class="form-panel" style="max-width:900px"><a class="profile-link" href="{{ return_url }}">{% trans "← Back" %}</a>
+  <div class="notice gold" style="margin:22px 0">{% trans "◇ &nbsp; Every correction saves the previous values, new values, and administrator. You can add optional info." %}</div>
+  <div class="card card-pad"><h2>{{ record.employee.name }} · {{ record.clock_in|date:'j F Y' }}</h2><p class="small muted">{% trans "Work date follows the clock-in date" %}</p>
+    <form method="post" class="app-form">{% csrf_token %}<input type="hidden" name="next" value="{{ return_url }}">{{ form.non_field_errors }}<div class="field-grid"><div class="field">{{ form.clock_in.label_tag }}{{ form.clock_in }}{{ form.clock_in.errors }}</div><div class="field">{{ form.clock_out.label_tag }}{{ form.clock_out }}{{ form.clock_out.errors }}<span class="hint">{% trans "Leave empty for an open shift." %}</span></div></div><div class="field" style="margin-top:18px">{{ form.info.label_tag }}{{ form.info }}{{ form.info.errors }}</div><div class="form-actions"><button class="button" type="submit">{% trans "Save correction" %}</button><a class="button ghost" href="{{ return_url }}">{% trans "Cancel" %}</a></div></form>
+  </div>
+  <div class="card card-pad" style="margin-top:18px"><h2 class="section-title">{% trans "Audit history" %}</h2>{% for log in audit_logs %}<div class="audit-entry"><strong>{{ log.changed_at|date:'j M Y · H:i' }} · {{ log.admin.username }}</strong>{% if log.info %}<p>{{ log.info }}</p>{% endif %}<div class="small muted">{% trans "Before:" %} {{ log.old_values.clock_in }} → {{ log.old_values.clock_out|default:open_label }}</div><div class="small muted">{% trans "After:" %} {{ log.new_values.clock_in }} → {{ log.new_values.clock_out|default:open_label }}</div></div>{% empty %}<p class="muted">{% trans "No previous corrections." %}</p>{% endfor %}{% include 'core/pagination.html' with page_obj=page page_param='audit_page' label=pagination_label %}</div>
+</div>
+{% endblock %}

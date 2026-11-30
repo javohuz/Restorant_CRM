@@ -1,0 +1,13 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Add missed time" %} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Time control" %} / {% trans "Add time" %}{% endblock %}
+{% block admin_content %}
+<div class="page-title"><div><div class="eyebrow">{{ request.branch.name }}</div><h1>{% trans "Add missed time" %}</h1><p>{% trans "Enter an employee’s forgotten shift, including a past date." %}</p></div></div>
+<div class="form-panel"><div class="card card-pad"><form method="post" class="app-form">{% csrf_token %}{{ form.non_field_errors }}
+  <div class="field">{{ form.employee.label_tag }}{{ form.employee }}{{ form.employee.errors }}</div>
+  <div class="field-grid"><div class="field">{{ form.date.label_tag }}{{ form.date }}{{ form.date.errors }}</div><div class="field">{{ form.start_time.label_tag }}{{ form.start_time }}{{ form.start_time.errors }}</div><div class="field">{{ form.end_time.label_tag }}{{ form.end_time }}{{ form.end_time.errors }}<span class="hint">{{ form.end_time.help_text }} {% trans "An end time earlier than the start means the next day." %}</span></div></div>
+  <div class="field">{{ form.info.label_tag }}{{ form.info }}{{ form.info.errors }}<span class="hint">{{ form.info.help_text }}</span></div>
+  <div class="form-actions"><button class="button" type="submit">{% trans "Save attendance" %}</button><a class="button ghost" data-drawer-close href="{% url 'time-control' %}">{% trans "Cancel" %}</a></div>
+</form></div></div>
+{% endblock %}

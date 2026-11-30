@@ -1,0 +1,13 @@
+{% load i18n %}
+{% trans 'Page navigation' as default_label %}{% if page_obj.paginator.count > 25 %}<nav class="pagination" aria-label="{{ label|default:default_label }}">
+  <div class="pagination-summary">{% trans "Showing" %} <strong>{{ page_obj.start_index }}–{{ page_obj.end_index }}</strong> {% trans "of" %} <strong>{{ page_obj.paginator.count }}</strong></div>
+  <div class="pagination-controls">
+    <div class="pagination-links">
+      {% if page_obj.has_previous %}<a class="pagination-arrow" href="?{% if query_string %}{{ query_string }}&amp;{% endif %}{{ page_param|default:'page' }}={{ page_obj.previous_page_number }}" aria-label="{% trans 'Previous page' %}">← <span>{% trans "Previous" %}</span></a>{% else %}<span class="pagination-arrow is-disabled" aria-hidden="true">← <span>{% trans "Previous" %}</span></span>{% endif %}
+      {% for number in page_numbers %}{% if number == page_obj.number %}<span class="pagination-number is-current" aria-current="page">{{ number }}</span>{% else %}<a class="pagination-number" href="?{% if query_string %}{{ query_string }}&amp;{% endif %}{{ page_param|default:'page' }}={{ number }}" aria-label="{% blocktrans with number=number %}Page {{ number }}{% endblocktrans %}">{{ number }}</a>{% endif %}{% endfor %}
+      {% if page_obj.has_next %}<a class="pagination-arrow" href="?{% if query_string %}{{ query_string }}&amp;{% endif %}{{ page_param|default:'page' }}={{ page_obj.next_page_number }}" aria-label="{% trans 'Next page' %}"><span>{% trans "Next" %}</span> →</a>{% else %}<span class="pagination-arrow is-disabled" aria-hidden="true"><span>{% trans "Next" %}</span> →</span>{% endif %}
+    </div>
+    <label class="pagination-size">{% trans "Show" %} <select data-page-size data-page-param="{{ page_param|default:'page' }}" data-page-query="{{ query_string }}" aria-label="{% trans 'Items per page' %}"><option value="25" {% if page_size == 25 %}selected{% endif %}>25</option><option value="50" {% if page_size == 50 %}selected{% endif %}>50</option><option value="100" {% if page_size == 100 %}selected{% endif %}>100</option></select> {% trans "per page" %}</label>
+  </div>
+</nav>
+{% endif %}

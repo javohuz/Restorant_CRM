@@ -1,0 +1,11 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Branches" %} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Branches" %}{% endblock %}
+{% block admin_content %}{% trans 'Branch pages' as pagination_label %}
+<div class="page-title"><div><div class="eyebrow">{% trans "Workspaces" %}</div><h1>{% trans "Branches" %}</h1><p>{% trans "Each workspace shows its own employees, schedules, attendance, and reports." %}</p></div>{% if request.user.is_superuser %}<a class="button" data-drawer-open href="{% url 'branch-new' %}">{% trans "+ Add branch" %}</a>{% endif %}</div>
+<div class="card"><div class="table-wrap directory-responsive"><table class="data-table directory-mobile-list branch-directory"><thead><tr><th>{% trans "Branch" %}</th><th>{% trans "Address" %}</th><th>{% trans "Employees" %}</th><th>{% trans "Default start" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead><tbody>
+{% for branch in branch_rows %}<tr><td class="directory-name"><strong>{{ branch.name }}</strong></td><td class="directory-address" data-label="{% trans 'Address' %}">{{ branch.address|default:'—' }}</td><td class="directory-count" data-label="{% trans 'Employees' %}">{{ branch.employees.count }}</td><td class="directory-start" data-label="{% trans 'Default start' %}">{{ branch.default_start_time|time:'H:i' }}</td><td class="directory-status"><span class="pill {% if branch.is_active %}blue{% else %}gray{% endif %}">{% if branch.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}</span></td><td class="directory-action"><a class="table-action" href="{% url 'branch-edit' branch.pk %}">{% include 'core/icon.html' with name='edit' %}<span>{% trans "Edit" %}</span></a></td></tr>
+{% empty %}<tr class="directory-empty"><td colspan="6">{% trans "No branches yet." %}</td></tr>{% endfor %}
+</tbody></table></div>{% include 'core/pagination.html' with page_obj=page label=pagination_label %}</div>
+{% endblock %}

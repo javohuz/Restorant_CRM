@@ -1,0 +1,37 @@
+{% load i18n position_labels %}{% trans 'Team member' as team_member %}{% trans 'Not linked' as not_linked %}{% trans 'Profile attendance pages' as pagination_label %}
+<section class="profile-hero">
+  <div class="profile-id"><span class="profile-avatar">{{ employee.name|slice:':2'|upper }}</span><div><div class="eyebrow">{% if admin_view %}{% trans "Employee profile" %}{% else %}{% trans "My attendance profile" %}{% endif %}</div><h1>{{ employee.name }}</h1><p>{{ employee.position|default:team_member|position_label }} · {% if employee.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}</p></div></div>
+  {% if admin_view and perms.core.workspace_employees_manage %}<a class="button ghost" data-drawer-open href="{% url 'employee-edit' employee.pk %}?next={{ request.get_full_path|urlencode }}">{% include 'core/icon.html' with name='edit' %} {% trans "Edit employee" %}</a>{% endif %}
+</section>
+<div class="profile-stats">
+  <div class="card profile-stat"><span class="label">{% trans "Hours this month" %}</span><strong>{{ total_hours|floatformat:1 }}h</strong><span class="sub">{{ month_label }}</span></div>
+  <div class="card profile-stat"><span class="label">{% trans "Completed shifts" %}</span><strong>{{ completed_shifts }}</strong><span class="sub">{% trans "Month to date" %}</span></div>
+  <div class="card profile-stat"><span class="label">{% trans "Attendance rate" %}</span><strong>{% if attendance_rate is not None %}{{ attendance_rate }}%{% else %}—{% endif %}</strong><span class="sub">{% trans "Past planned shifts attended" %}</span></div>
+  <div class="card profile-stat"><span class="label">{% trans "Next planned shift" %}</span><strong style="font-size:20px">{% if next_shift %}{{ next_shift.date|date:'j M' }}{% else %}—{% endif %}</strong><span class="sub">{% if next_shift %}{{ next_shift.start_time|time:'H:i' }}–{{ next_shift.end_time|time:'H:i' }}{% else %}{% trans "No upcoming shift" %}{% endif %}</span></div>
+</div>
+<div class="insights-grid">
+  <section class="card insight-card"><div class="insight-head"><div><h2>{% trans "Working time" %}</h2><p>{% blocktrans %}Recorded hours by week in {{ month_label }}{% endblocktrans %}</p></div><span class="legend">{% trans "Worked hours" %}</span></div>
+    <div class="week-bars dynamic-bars" style="grid-template-columns:repeat({{ weeks|length }},1fr)">{% for week in weeks %}<div class="week-bar-col"><strong>{{ week.hours|floatformat:1 }}h</strong><div class="week-bar" style="height:{{ week.percent }}%"></div></div>{% endfor %}</div>
+    <div class="week-bar-labels dynamic-bars" style="grid-template-columns:repeat({{ weeks|length }},1fr)">{% for week in weeks %}<span>{{ week.label }}</span>{% endfor %}</div>
+  </section>
+  <section class="card insight-card"><div class="insight-head"><div><h2>{% trans "Monthly overview" %}</h2><p>{% trans "Planned shifts and recorded time" %}</p></div></div><div class="detail-list">
+    <div class="detail-item"><span>{% trans "Recorded hours" %}</span><strong>{{ total_hours|floatformat:1 }}h</strong></div>
+    <div class="detail-item"><span>{% trans "Completed shifts" %}</span><strong>{{ completed_shifts }}</strong></div>
+    <div class="detail-item"><span>{% trans "Missed shifts" %}</span><strong>{{ missed_shifts }}</strong></div>
+    <div class="detail-item"><span>{% trans "Current status" %}</span><strong>{% if open_record %}{% trans "On shift" %}{% else %}{% trans "Off shift" %}{% endif %}</strong></div>
+  </div></section>
+</div>
+<section class="card schedule-card" style="margin-bottom:20px">
+  <div class="section-head mobile-split-header"><div><h2>{% trans "Working schedule" %}</h2><p>{% trans "This week · planned hours and attendance" %}</p></div>{% if admin_view and perms.core.workspace_employees_manage %}<a class="profile-link" data-drawer-open href="{% url 'schedule-new' employee.pk %}">{% trans "+ Add shift" %}</a>{% endif %}</div>
+  <div class="schedule-grid">{% for day in schedule %}<div class="schedule-day {% if not day.shift %}off{% endif %} {% if day.state_key == 'missed' %}missed{% endif %}"><span class="day">{{ day.date|date:'D' }} <span class="date">{{ day.date|date:'j M' }}</span></span><strong>{% if day.shift %}{{ day.shift.start_time|time:'H:i' }}–{{ day.shift.end_time|time:'H:i' }}{% else %}{% trans "Off" %}{% endif %}</strong><span class="shift-state">{{ day.state }}</span>{% if admin_view and day.shift and perms.core.workspace_employees_manage %}<a class="profile-link schedule-edit" href="{% url 'schedule-edit' employee.pk day.shift.pk %}">{% trans "Edit" %}</a>{% endif %}</div>{% endfor %}</div>
+</section>
+<div class="profile-bottom">
+  <section class="card history-card"><div class="section-head mobile-split-header"><div><h2>{% trans "Attendance history" %}</h2><p>{% trans "Recent clock-ins and clock-outs" %}</p></div>{% if admin_view %}<a class="profile-link" href="{% url 'attendance-list' %}?employee={{ employee.pk }}">{% trans "View all →" %}</a>{% endif %}</div>
+    <div class="table-wrap attendance-responsive"><table class="data-table attendance-mobile-list"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Clock in" %}</th><th>{% trans "Clock out" %}</th><th>{% trans "Working time" %}</th><th>{% trans "Status" %}</th>{% if admin_view %}<th></th>{% endif %}</tr></thead><tbody>
+      {% for row in recent_records %}<tr><td data-label="{% trans 'Date' %}">{{ row.work_date|date:'j M Y' }}</td><td data-label="{% trans 'Clock in' %}">{% if row.clock_in %}{{ row.clock_in|date:'H:i' }}{% else %}—{% endif %}</td><td data-label="{% trans 'Clock out' %}">{% if row.clock_out %}<span class="attendance-desktop-value">{{ row.clock_out|date:'j M · H:i' }}</span><span class="attendance-mobile-value">{% if row.clock_out|date:'Y-m-d' != row.work_date|date:'Y-m-d' %}{{ row.clock_out|date:'j M · ' }}{% endif %}{{ row.clock_out|date:'H:i' }}</span>{% else %}—{% endif %}</td><td data-label="{% trans 'Working time' %}">{% if row.hours is not None %}{{ row.hours|floatformat:1 }}h{% else %}{% trans "In progress" %}{% endif %}</td><td class="attendance-status" data-label="{% trans 'Status' %}"><span class="pill {{ row.status_color }}">{{ row.status }}</span></td>{% if admin_view %}<td data-label="{% trans 'Action' %}" data-action>{% if row.record and perms.core.workspace_attendance_correct %}<a class="profile-link" href="{% url 'attendance-correction' row.record.pk %}?next={{ request.get_full_path|urlencode }}">{% trans "Review →" %}</a>{% else %}—{% endif %}</td>{% endif %}</tr>
+      {% empty %}<tr><td colspan="6" class="muted">{% trans "No attendance recorded yet." %}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% include 'core/pagination.html' with page_obj=page label=pagination_label %}
+  </section>
+  <section class="card detail-card"><h2>{% trans "Profile details" %}</h2><div class="detail-list"><div class="detail-item"><span>{% trans "Username" %}</span><strong>{{ employee.account.username|default:not_linked }}</strong></div><div class="detail-item"><span>{% trans "Position" %}</span><strong>{{ employee.position|default:team_member|position_label }}</strong></div><div class="detail-item"><span>{% trans "Time zone" %}</span><strong>Asia/Tashkent</strong></div></div></section>
+</div>

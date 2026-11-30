@@ -1,0 +1,14 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{{ title }} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Employees" %} / {{ title }}{% endblock %}
+{% block admin_content %}
+<div class="page-title"><div><div class="eyebrow">{% trans "People" %}</div><h1>{{ title }}</h1></div></div>
+<div class="form-panel"><a class="profile-link" data-drawer-close href="{{ return_url }}">{% trans "← Back" %}</a><div class="notice" style="margin:18px 0">{% trans "Each employee signs in with their own username and password. Admins can update these here or in Django Admin." %}</div>
+  <div class="card card-pad"><h2>{% trans "Employee details" %}</h2><form method="post" class="app-form">{% csrf_token %}<input type="hidden" name="next" value="{{ return_url }}">{{ form.non_field_errors }}
+    <div class="field-grid"><div class="field">{{ form.name.label_tag }}{{ form.name }}{{ form.name.errors }}</div><div class="field">{{ form.branch.label_tag }}{{ form.branch }}{{ form.branch.errors }}<span class="hint">{% trans "Moving an employee keeps past attendance in the old branch." %}</span></div><div class="field">{{ form.position.label_tag }}<select name="position" id="{{ form.position.id_for_label }}" data-position-select>{% for value, text in form.position.field.choices %}<option value="{{ value }}" {% if form.position.value == value %}selected{% endif %}>{{ text }}</option>{% endfor %}</select>{{ form.position.errors }}</div><div class="field" data-new-position-field {% if form.position.value != '__new__' %}hidden{% endif %}>{{ form.new_position.label_tag }}{{ form.new_position }}{{ form.new_position.errors }}<span class="hint">{% trans "This position will be available for future employees." %}</span></div><div class="field">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div><div class="field">{{ form.username.label_tag }}{{ form.username }}{{ form.username.errors }}</div><div class="field">{{ form.password.label_tag }}{{ form.password }}{{ form.password.errors }}<span class="hint">{{ form.password.help_text }}</span></div></div>
+    <div class="checkbox-field"><label>{{ form.is_active }} {% trans "Active · employee can sign in" %}</label>{{ form.is_active.errors }}</div>
+    <div class="form-actions"><button class="button" type="submit">{% trans "Save employee" %}</button><a class="button ghost" data-drawer-close href="{{ return_url }}">{% trans "Cancel" %}</a></div>
+  </form></div>
+</div>
+{% endblock %}

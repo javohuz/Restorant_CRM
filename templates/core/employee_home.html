@@ -1,0 +1,57 @@
+{% extends 'core/employee_base.html' %}
+{% load i18n static position_labels %}
+{% block title %}{% trans "My attendance" %} · Jingiskan{% endblock %}
+{% block employee_content %}{% trans 'Team member' as team_member %}
+<div class="employee-landing">
+  <div>
+    <div class="eyebrow">{% trans "My attendance" %}</div>
+    <h1>{% blocktrans with name=employee.name %}Ready for your shift, {{ name }}?{% endblocktrans %}</h1>
+    <p class="muted">{% trans "Record your start and finish time with one tap. Your working time is saved on the server." %}</p>
+    <div class="current-time" data-live-clock data-server-epoch-ms="{{ server_epoch_ms }}"><span class="icon" style="color:var(--gold);font-size:24px">◷</span><div><strong data-live-time>{{ server_now|date:'H:i' }}</strong><div class="small muted" data-live-date>{{ server_now|date:'l, j F Y' }} · Asia/Tashkent</div></div></div>
+    <p class="small muted">{{ employee.branch.name }} · {{ employee.position|default:team_member|position_label }}</p>
+  </div>
+  <div class="card kiosk-card" id="today-shift">
+    <div class="eyebrow">{% trans "Today's shift" %}</div>
+    <h2>{% if open_record %}{% trans "You are clocked in" %}{% else %}{% trans "Clock in when you start" %}{% endif %}</h2>
+    <p class="muted">{% if open_record %}{% blocktrans with started=open_record.clock_in|date:'j M Y · H:i' %}Started {{ started }}. Tap below when your shift ends.{% endblocktrans %}{% else %}{% trans "Tap below to record your arrival." %}{% endif %}</p>
+    {% if open_record %}
+      <div class="shift-progress" data-shift-progress data-start-epoch-ms="{{ shift_start_epoch_ms }}" data-server-epoch-ms="{{ server_epoch_ms }}" data-hours-label="{% trans 'hours worked' %}">
+        <span class="shift-progress__status"><span class="shift-progress__dot"></span>{% trans "Working" %}</span>
+        <strong class="shift-progress__timer" data-shift-duration>{{ shift_duration }}</strong>
+        <span class="shift-progress__hours" data-shift-hours>{{ shift_hours|floatformat:1 }} {% trans "hours worked" %}</span>
+      </div>
+    {% else %}
+      <div class="shift-progress shift-progress--idle">
+        <span class="shift-progress__status"><span class="shift-progress__dot"></span>{% trans "Not working" %}</span>
+        {% if last_completed_shift %}<strong class="shift-progress__last">{{ last_completed_shift.hours|floatformat:1 }} {% trans "hours worked" %}</strong><span class="shift-progress__hours">{% trans "Last completed shift" %}</span>{% endif %}
+      </div>
+    {% endif %}
+    {% if not location_configured %}<p class="notice gold">{% trans "Your branch location must be set by an administrator before you can clock in or out." %}</p>{% endif %}
+    {% if open_record %}
+      <form method="post" action="{% url 'clock-out' %}" data-location-form data-checking="{% trans 'Checking your location…' %}" data-unavailable="{% trans 'This browser cannot provide your location.' %}" data-insecure="{% trans 'Location access requires HTTPS or localhost.' %}" data-denied="{% trans 'Location is blocked. Follow the steps in the popup.' %}" data-no-position="{% trans 'Could not get your location. Check device location and try again.' %}" data-timeout="{% trans 'Location took too long. Try again.' %}">{% csrf_token %}<input type="hidden" name="latitude"><input type="hidden" name="longitude"><input type="hidden" name="accuracy"><button type="submit" class="button large full clock-out-button" {% if not location_configured %}disabled{% endif %}>{% trans "Clock Out →" %}</button><p class="small location-feedback" role="status"></p></form>
+    {% else %}
+      <form method="post" action="{% url 'clock-in' %}" data-location-form data-checking="{% trans 'Checking your location…' %}" data-unavailable="{% trans 'This browser cannot provide your location.' %}" data-insecure="{% trans 'Location access requires HTTPS or localhost.' %}" data-denied="{% trans 'Location is blocked. Follow the steps in the popup.' %}" data-no-position="{% trans 'Could not get your location. Check device location and try again.' %}" data-timeout="{% trans 'Location took too long. Try again.' %}">{% csrf_token %}<input type="hidden" name="latitude"><input type="hidden" name="longitude"><input type="hidden" name="accuracy"><button type="submit" class="button large full" {% if not location_configured %}disabled{% endif %}>{% trans "Clock In →" %}</button><p class="small location-feedback" role="status"></p></form>
+    {% endif %}
+    <p class="small muted" style="margin:17px 0 0">{% trans "Signed in as" %} <strong>{{ request.user.username }}</strong></p>
+  </div>
+</div>
+<dialog class="location-help" data-location-help aria-labelledby="location-help-title">
+  <h2 id="location-help-title">{% trans "Allow location access" %}</h2>
+  <p class="muted">{% trans "To record attendance, allow this website to use your location." %}</p>
+  <ol>
+    <li>{% trans "Click the site information icon to the left of the website address." %}</li>
+    <li>{% trans "Open Site settings or Permissions, then set Location to Allow." %}</li>
+    <li>{% trans "If your computer also blocks location, enable it in system settings." %}</li>
+  </ol>
+  <p class="small location-help__status" data-location-help-status role="status"></p>
+  <div class="form-actions"><button type="button" class="button" data-location-retry>{% trans "Try again" %}</button><button type="button" class="button ghost" data-location-close>{% trans "Close" %}</button></div>
+</dialog>
+<dialog class="location-help location-result" data-location-result-dialog aria-labelledby="location-result-title" data-title-outside="{% trans 'Outside your workspace' %}" data-title-imprecise="{% trans 'Location is not precise enough' %}" data-title-unavailable="{% trans 'Location check failed' %}" data-title-config="{% trans 'Workspace location is not set' %}">
+  <div class="location-result__icon" data-location-result-icon aria-hidden="true">!</div>
+  <h2 id="location-result-title" data-location-result-title></h2>
+  <p class="muted" data-location-result-message></p>
+  <div class="form-actions"><button type="button" class="button" data-location-result-retry>{% trans "Try again" %}</button><button type="button" class="button ghost" data-location-result-close>{% trans "Close" %}</button></div>
+</dialog>
+{% include 'core/profile_content.html' %}
+<script src="{% static 'core/live_clock.js' %}?v=20261129-2" defer></script>
+{% endblock %}

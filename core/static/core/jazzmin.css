@@ -1,0 +1,8 @@
+:root { --j-blue: #2459a6; --j-navy: #173f7e; }
+#jazzy-navbar { background: var(--j-blue) !important; }
+#jazzy-sidebar, #jazzy-sidebar .sidebar-brand { background: var(--j-navy) !important; }
+#jazzy-sidebar .nav-link.active { background: #3568b1 !important; border-radius: 8px; }
+.btn-primary, .bg-primary { background-color: var(--j-blue) !important; border-color: var(--j-blue) !important; }
+.card { border-radius: 12px; }
+.brand-image { border-radius: 9px !important; }
+.password-toggle-field{position:relative;display:block;width:100%}.password-toggle-field input{padding-right:48px!important}.password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:35px;height:35px;padding:0;border:0;border-radius:7px;background:transparent;color:#597292;cursor:pointer}.password-toggle:hover{background:#eaf1fc;color:#2459a6}.password-toggle:focus-visible{outline:3px solid #65a5f4;outline-offset:1px}.password-toggle svg{width:19px;height:19px}.password-eye-slash{display:none}.password-toggle[aria-pressed="true"] .password-eye-slash{display:block}.password-toggle-group{position:relative}.password-toggle-group .password-toggle{right:44px}.password-toggle-group input[data-password-toggle-ready]{padding-right:48px!important}

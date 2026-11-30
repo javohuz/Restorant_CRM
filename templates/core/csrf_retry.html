@@ -1,0 +1,4 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Refresh the page" %}{% endblock %}
+{% block body %}<div class="profile-wrap"><div class="card card-pad" style="max-width:600px;margin:80px auto"><h1>{% trans "Refresh the page" %}</h1><p>{% trans "Your browser session changed. The action was not saved." %}</p><a class="button" href="{% url 'login' %}">{% trans "Return to sign in" %}</a></div></div>{% endblock %}

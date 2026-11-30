@@ -1,0 +1,61 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+{% block body %}
+<div class="admin-shell">
+  <header class="workspace-mobile-header">
+    <a class="brand" href="{% url request.workspace_home %}"><span class="brand-mark light"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span> Jingiskan</a>
+    <button type="button" class="workspace-menu-button" data-workspace-menu-open aria-controls="workspace-navigation" aria-expanded="false" aria-label="{% trans 'Open menu' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </header>
+  <div class="workspace-menu-backdrop" data-workspace-menu-backdrop hidden></div>
+  <aside id="workspace-navigation" class="sidebar" data-workspace-menu>
+    <div class="workspace-menu-heading"><a class="brand" href="{% url request.workspace_home %}"><span class="brand-mark light"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span> Jingiskan</a><button type="button" class="workspace-menu-close" data-workspace-menu-close aria-label="{% trans 'Close menu' %}">×</button></div>
+    <div class="subbrand">{% trans "Attendance workspace" %}</div>
+    <form class="workspace-picker" method="post" action="{% url 'select-workspace' %}">{% csrf_token %}
+      <label for="workspace-branch">{% trans "Current branch" %}</label>
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <select id="workspace-branch" name="branch" onchange="this.form.submit()" aria-label="{% trans 'Choose branch' %}">
+        {% if request.user.is_superuser %}<option value="all" {% if request.all_branches %}selected{% endif %}>{% trans "All branches" %}</option>{% endif %}
+        {% for branch in request.branches %}<option value="{{ branch.pk }}" {% if request.branch.pk == branch.pk %}selected{% endif %}>{{ branch.name }}{% if not branch.is_active %} ({% trans "inactive" %}){% endif %}</option>{% endfor %}
+      </select>
+      <noscript><button type="submit">{% trans "Switch branch" %}</button></noscript>
+    </form>
+    <div class="nav-label">{% trans "Workspace" %}</div>
+    <nav aria-label="{% trans 'Admin workspace' %}">
+      {% if perms.core.workspace_dashboard %}<a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span class="icon">◫</span>{% trans "Overview" %}</a>{% endif %}
+      {% if perms.core.workspace_time_view %}
+      <a class="nav-link {% if 'time-' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'time-control' %}"><span class="icon">◷</span>{% trans "Time control" %}</a>
+      {% endif %}
+      {% if perms.core.workspace_attendance_view %}
+      <a class="nav-link {% if 'attendance' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'attendance-list' %}"><span class="icon">▦</span>{% trans "Attendance" %}</a>
+      {% endif %}
+      {% if perms.core.workspace_employees_view %}
+      <a class="nav-link {% if 'employee' in request.resolver_match.url_name or 'schedule' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'employee-list' %}"><span class="icon">♧</span>{% trans "Employees" %}</a>
+      {% endif %}
+      {% if perms.core.workspace_branches %}
+      <a class="nav-link {% if 'branch-' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'branch-list' %}"><span class="icon">⌂</span>{% trans "Branches" %}</a>
+      {% endif %}
+      {% if request.user.is_authenticated %}
+      <a class="nav-link {% if 'export' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'export-page' %}"><span class="icon">⇩</span>{% trans "Export" %}</a>
+      {% endif %}
+    </nav>
+    <div class="nav-label">{% trans "Account" %}</div>
+    <nav aria-label="{% trans 'Account' %}">
+      {% if request.user.employee_profile.is_active %}<a class="nav-link" href="{% url 'employee-home' %}"><span class="icon">◉</span>{% trans "My attendance" %}</a>{% endif %}
+      {% if request.user.is_staff %}<a class="nav-link" href="{% url 'admin:index' %}"><span class="icon">⚙</span>{% trans "Django Admin" %}</a>{% endif %}
+      {% if request.session.telegram_verified_id %}<form method="post" action="{% url 'telegram-switch' %}">{% csrf_token %}<button class="nav-link nav-button" type="submit"><span class="icon">⇥</span>{% trans "Switch account" %}</button></form>{% else %}<form method="post" action="{% url 'admin-logout' %}">{% csrf_token %}<button class="nav-link nav-button" type="submit"><span class="icon">⇥</span>{% trans "Sign out" %}</button></form>{% endif %}
+    </nav>
+    <div class="sidebar-bottom"><div class="row"><span class="avatar">{{ request.user.username|slice:':2'|upper }}</span><div class="stack"><strong style="font-size:12px">{{ request.user.username }}</strong><span style="font-size:10px;color:#B9CFF0">{% if request.user.is_superuser %}{% trans "Administrator" %}{% else %}{% trans "Workspace user" %}{% endif %}</span></div></div></div>
+    <div class="workspace-mobile-preferences">{% include 'core/preferences.html' with preference_id='mobile-workspace-language' %}</div>
+  </aside>
+  <div class="workspace">
+    <div class="topbar"><div class="crumb">{% if request.all_branches %}{% trans "All branches" %}{% else %}{{ request.branch.name }}{% endif %} / {% block crumb %}{% trans "Workspace" %}{% endblock %}</div><div class="right">{% include 'core/preferences.html' with preference_id='workspace-language' %}<span class="secure">● {% trans "Workspace" %}</span><span class="avatar">{{ request.user.username|slice:':2'|upper }}</span></div></div>
+    <main class="main-content">{% include 'core/messages.html' %}{% block admin_content %}{% endblock %}</main>
+  </div>
+</div>
+<div class="form-drawer-backdrop" data-drawer-backdrop hidden></div>
+<aside class="form-drawer" data-drawer role="dialog" aria-modal="true" aria-labelledby="form-drawer-title" hidden>
+  <div class="form-drawer__header"><h2 id="form-drawer-title">{% trans "Add" %}</h2><button type="button" class="form-drawer__close" data-drawer-close aria-label="{% trans 'Close form' %}">×</button></div>
+  <div class="form-drawer__content" data-drawer-content></div>
+</aside>
+<script src="{% static 'core/workspace_menu.js' %}?v=20261129-1" defer></script>
+{% endblock %}

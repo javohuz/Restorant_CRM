@@ -1,0 +1,26 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Export" %} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Export" %}{% endblock %}
+{% block admin_content %}
+<div class="page-title"><div><div class="eyebrow">{% trans "Reporting" %}</div><h1>{% trans "Export" %}</h1></div></div>
+
+<section class="card card-pad">
+  <div class="eyebrow">{% trans "Export" %}</div>
+  <h2 class="section-title" style="margin:8px 0 8px">{% trans "Choose attendance records" %}</h2>
+  <p class="small muted">{% blocktrans count count=count %}{{ count }} record matches the selected filters.{% plural %}{{ count }} records match the selected filters.{% endblocktrans %}</p>
+  <form method="get" class="app-form">
+    {{ form.non_field_errors }}
+    <div class="field-grid">
+      <div class="field">{{ form.employee.label_tag }}{{ form.employee }}{{ form.employee.errors }}</div>
+      <div class="field">{{ form.start_date.label_tag }}{{ form.start_date }}{{ form.start_date.errors }}</div>
+      <div class="field">{{ form.end_date.label_tag }}{{ form.end_date }}{{ form.end_date.errors }}</div>
+    </div>
+    <div class="form-actions export-actions"><button class="button ghost" type="submit">{% trans "Apply filters" %}</button>
+      <a class="button" href="{% url 'export-download' %}?{{ query_string }}{% if query_string %}&amp;{% endif %}format=csv">{% trans "Download CSV" %}</a>
+      <a class="button" href="{% url 'export-download' %}?{{ query_string }}{% if query_string %}&amp;{% endif %}format=xlsx">{% trans "Download Excel" %}</a>
+    </div>
+  </form>
+  <p class="small muted" style="margin:16px 0 0">{% trans "Both files include employee, branch, local work times, hours, and status. The selected branch controls which records are available." %}</p>
+</section>
+{% endblock %}

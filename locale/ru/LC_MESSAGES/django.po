@@ -1,0 +1,1684 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Jingiskan Attendance\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 01:19+0500\n"
+"PO-Revision-Date: 2026-11-28 12:00+0500\n"
+"Last-Translator: Jingiskan team\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#, fuzzy
+#| msgid "Restaurant attendance"
+msgid "Restaurant administration"
+msgstr "Посещаемость ресторана"
+
+msgid "Workspace"
+msgstr "Рабочая область"
+
+msgid "Time control"
+msgstr "Учет рабочего времени"
+
+#, fuzzy
+#| msgid "This page is for administrators."
+msgid "Jingiskan administration"
+msgstr "Эта страница предназначена для администраторов."
+
+msgid "View workspace dashboard"
+msgstr ""
+
+#, fuzzy
+#| msgid "Time control"
+msgid "View time control"
+msgstr "Учет рабочего времени"
+
+msgid "Start, stop, and add work time"
+msgstr ""
+
+msgid "View employees and schedules"
+msgstr ""
+
+msgid "Manage employees and schedules"
+msgstr ""
+
+#, fuzzy
+#| msgid "Save attendance"
+msgid "View attendance"
+msgstr "Сохранить посещаемость"
+
+msgid "Correct attendance"
+msgstr "Исправить посещаемость"
+
+#, fuzzy
+#| msgid "Export attendance"
+msgid "Export attendance CSV"
+msgstr "Экспорт посещаемости"
+
+#, fuzzy
+#| msgid "Save branch"
+msgid "Manage branches"
+msgstr "Сохранить филиал"
+
+#, python-format
+msgid "Can add %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Can change %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Can delete %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Can view %(name)s"
+msgstr ""
+
+msgid "Employees"
+msgstr "Сотрудники"
+
+msgid "Personal information"
+msgstr ""
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "Permissions"
+msgstr ""
+
+#, fuzzy
+#| msgid "Start date"
+msgid "Important dates"
+msgstr "Дата начала"
+
+msgid "Telegram ID"
+msgstr ""
+
+#, fuzzy
+#| msgid "Export attendance"
+msgid "Export selected attendance as CSV"
+msgstr "Экспорт посещаемости"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Login username"
+msgstr "Имя пользователя для входа"
+
+msgid "Email (optional)"
+msgstr "Email (необязательно)"
+
+msgid "Position"
+msgstr "Должность"
+
+msgid "New position"
+msgstr "Новая должность"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Branch"
+msgstr "Филиал"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Select a position"
+msgstr "Выберите должность"
+
+msgid "+ Add new position"
+msgstr "+ Добавить должность"
+
+msgid "Leave blank to keep the current password."
+msgstr "Оставьте пустым, чтобы сохранить текущий пароль."
+
+msgid "At least 8 characters. No other rules."
+msgstr "Не менее 8 символов. Других требований нет."
+
+msgid "This username is already in use."
+msgstr "Это имя пользователя уже занято."
+
+msgid "This email is already in use."
+msgstr "Этот email уже используется."
+
+msgid "Set a password for the employee."
+msgstr "Задайте пароль для сотрудника."
+
+msgid "Use at least 8 characters."
+msgstr "Введите не менее 8 символов."
+
+msgid "An administrator account cannot be used as an employee login."
+msgstr ""
+"Учетную запись администратора нельзя использовать для входа сотрудника."
+
+msgid "Employee"
+msgstr "Сотрудник"
+
+msgid "Start date"
+msgstr "Дата начала"
+
+msgid "End date"
+msgstr "Дата окончания"
+
+msgid "End date must be on or after start date."
+msgstr "Дата окончания должна быть не раньше даты начала."
+
+msgid "Clock in"
+msgstr "Начало работы"
+
+msgid "Clock out"
+msgstr "Окончание работы"
+
+msgid "Info (optional)"
+msgstr "Примечание (необязательно)"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Latitude"
+msgstr "Широта"
+
+msgid "Longitude"
+msgstr "Долгота"
+
+msgid "Allowed radius (metres)"
+msgstr "Допустимый радиус (метры)"
+
+msgid "Default start time"
+msgstr "Время начала по умолчанию"
+
+msgid "Latitude must be between -90 and 90."
+msgstr "Широта должна быть от -90 до 90."
+
+msgid "Longitude must be between -180 and 180."
+msgstr "Долгота должна быть от -180 до 180."
+
+msgid "Enter both latitude and longitude to enable location checks."
+msgstr "Для проверки местоположения укажите широту и долготу."
+
+msgid "Move employees to another branch before deactivating this one."
+msgstr "Перед деактивацией филиала переведите сотрудников в другой филиал."
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Start time"
+msgstr "Время начала"
+
+msgid "End time"
+msgstr "Время окончания"
+
+msgid "Leave blank only if the shift is still in progress."
+msgstr "Оставьте пустым, только если смена еще идет."
+
+msgid "Add a note if it helps explain this entry."
+msgstr "При необходимости добавьте пояснение к этой записи."
+
+#, fuzzy
+#| msgid "All branches"
+msgid "Allowed branches"
+msgstr "Все филиалы"
+
+msgid ""
+"Branches this user may access in the workspace. Superusers can access all "
+"branches."
+msgstr ""
+
+msgid "Current linked user"
+msgstr "Текущий привязанный пользователь"
+
+msgid ""
+"This account opens from the Telegram ID. Change it here or use Switch "
+"account in the Mini App."
+msgstr "Этот аккаунт сайта открывается по данному Telegram ID. Измените его здесь или используйте «Сменить аккаунт» в мини-приложении."
+
+msgid "Last signed in as"
+msgstr "Последний вошедший пользователь"
+
+msgid "Last Telegram sign-in"
+msgstr "Последний вход через Telegram"
+
+#, fuzzy
+#| msgid "Edit {name}"
+msgid "First name"
+msgstr "Изменить {name}"
+
+#, fuzzy
+#| msgid "Edit {name}"
+msgid "Last name"
+msgstr "Изменить {name}"
+
+msgid "Created at"
+msgstr ""
+
+msgid "Last seen at"
+msgstr ""
+
+msgid "Telegram identity"
+msgstr ""
+
+msgid "Telegram identities"
+msgstr ""
+
+#, fuzzy
+#| msgid "Encoding"
+msgid "Pending"
+msgstr "Кодировка"
+
+msgid "Restaurant latitude, for example 41.311081."
+msgstr ""
+
+msgid "Restaurant longitude, for example 69.240562."
+msgstr ""
+
+msgid ""
+"Maximum distance from the restaurant in metres for employee clock actions."
+msgstr ""
+
+msgid "Branches"
+msgstr "Филиалы"
+
+#, fuzzy
+#| msgid "Position"
+msgid "Positions"
+msgstr "Должность"
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Stop this employee’s open shift before moving branches."
+msgstr ""
+
+#, fuzzy
+#| msgid "Schedule"
+msgid "Shift schedule"
+msgstr "График"
+
+#, fuzzy
+#| msgid "Schedule"
+msgid "Shift schedules"
+msgstr "График"
+
+msgid "Work date"
+msgstr "Дата работы"
+
+msgid "Merged segments"
+msgstr ""
+
+msgid "Updated at"
+msgstr ""
+
+#, fuzzy
+#| msgid "Attendance rate"
+msgid "Attendance record"
+msgstr "Процент посещаемости"
+
+#, fuzzy
+#| msgid "Choose attendance records"
+msgid "Attendance records"
+msgstr "Выберите записи посещаемости"
+
+msgid "Administrator"
+msgstr "Администратор"
+
+#, fuzzy
+#| msgid "Previous"
+msgid "Previous values"
+msgstr "Назад"
+
+msgid "New values"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Changed at"
+msgstr ""
+
+#, fuzzy
+#| msgid "Attendance rate"
+msgid "Attendance audit log"
+msgstr "Процент посещаемости"
+
+#, fuzzy
+#| msgid "Attendance rate"
+msgid "Attendance audit logs"
+msgstr "Процент посещаемости"
+
+msgid "Manager"
+msgstr ""
+
+msgid "Cashier"
+msgstr ""
+
+msgid "Chef"
+msgstr ""
+
+#, fuzzy
+#| msgid "Clear"
+msgid "Cleaner"
+msgstr "Сбросить"
+
+msgid "Waiter"
+msgstr ""
+
+msgid "Complete"
+msgstr "Завершено"
+
+msgid "On shift"
+msgstr "На смене"
+
+msgid "Missing clock-out"
+msgstr "Не отмечено завершение работы"
+
+msgid "Off"
+msgstr "Выходной"
+
+msgid "Attended"
+msgstr "Посещено"
+
+msgid "Missed"
+msgstr "Пропущено"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Planned"
+msgstr "Запланировано"
+
+msgid "Missed shift"
+msgstr "Пропущенная смена"
+
+#, fuzzy
+#| msgid "This page is for administrators."
+msgid "This account is inactive. Contact an administrator."
+msgstr "Эта страница предназначена для администраторов."
+
+msgid "Telegram session expired. Reopen the Mini App from the bot."
+msgstr ""
+
+msgid "Too many attempts. Try again in 15 minutes."
+msgstr ""
+
+#, fuzzy
+#| msgid "This account cannot use the application admin workspace."
+msgid "This account cannot access the application. Ask an administrator."
+msgstr "Эта учетная запись не может использовать панель управления."
+
+msgid "This Telegram account is already linked to another account."
+msgstr ""
+
+msgid "This account is already linked to another Telegram account."
+msgstr ""
+
+msgid "Account linking failed. Reopen the Mini App and try again."
+msgstr ""
+
+msgid "Open the Mini App from Telegram to switch accounts."
+msgstr "Чтобы сменить аккаунт, откройте мини-приложение через Telegram."
+
+msgid "This Telegram account is no longer linked to your user."
+msgstr "Этот аккаунт Telegram больше не привязан к вашему пользователю."
+
+msgid "You do not have access to this page or action."
+msgstr "У вас нет доступа к этой странице или действию."
+
+msgid "Administrator access required."
+msgstr "Требуется доступ администратора."
+
+msgid ""
+"No branches are assigned to your workspace account. Ask an administrator to "
+"assign branches in Django Admin."
+msgstr ""
+"Вашей учетной записи не назначены филиалы. Попросите администратора "
+"назначить филиалы в панели Django."
+
+msgid "Your employee account is inactive or not linked."
+msgstr "Учетная запись сотрудника неактивна или не привязана."
+
+msgid "No workspace role is assigned to this account."
+msgstr "Этой учетной записи не назначена роль для рабочей области."
+
+msgid "This page is for administrators."
+msgstr "Эта страница предназначена для администраторов."
+
+msgid "This account cannot use the application admin workspace."
+msgstr "Эта учетная запись не может использовать панель управления."
+
+msgid "This account has no active employee profile."
+msgstr "У этой учетной записи нет активного профиля сотрудника."
+
+msgid ""
+"This branch has no location set. Ask an administrator to configure it before "
+"clocking in or out."
+msgstr ""
+"Для этого филиала не задано местоположение. Попросите администратора "
+"настроить его перед отметкой начала или окончания работы."
+
+msgid ""
+"We could not check your location. Try again. If the problem continues, "
+"contact your administrator."
+msgstr ""
+"Не удалось проверить ваше местоположение. Попробуйте снова. Если проблема "
+"повторится, обратитесь к администратору."
+
+#, python-format
+msgid ""
+"Your reported location is outside %(branch)s. Please go to your restaurant "
+"or workspace and try again."
+msgstr ""
+"Определённое местоположение находится за пределами %(branch)s. Подойдите к "
+"ресторану или рабочему месту и попробуйте снова."
+
+msgid ""
+"Your location is not precise enough to confirm you are at the restaurant. "
+"Turn on precise location and try again."
+msgstr ""
+"Местоположение определено недостаточно точно, чтобы подтвердить, что вы в "
+"ресторане. Включите точную геолокацию и попробуйте снова."
+
+msgid "You are already clocked in."
+msgstr "Вы уже отметили начало работы."
+
+msgid "Clock-in recorded."
+msgstr "Начало работы отмечено."
+
+msgid "There is no active clock-in."
+msgstr "Нет активной отметки начала работы."
+
+msgid "Clock-out recorded."
+msgstr "Окончание работы отмечено."
+
+msgid "All branches"
+msgstr "Все филиалы"
+
+#, python-brace-format
+msgid "{name} was added."
+msgstr "{name} добавлен."
+
+msgid "Add employee"
+msgstr "Добавить сотрудника"
+
+#, python-brace-format
+msgid "{name} moved to {branch}."
+msgstr "{name} переведен в филиал {branch}."
+
+#, python-brace-format
+msgid "{name} was updated."
+msgstr "{name} обновлен."
+
+#, python-brace-format
+msgid "Edit {name}"
+msgstr "Изменить {name}"
+
+msgid "A shift already exists on this date. Edit it instead."
+msgstr "На эту дату смена уже есть. Измените ее."
+
+msgid "Shift added."
+msgstr "Смена добавлена."
+
+msgid "Add planned shift"
+msgstr "Добавить плановую смену"
+
+msgid "A shift already exists on this date."
+msgstr "На эту дату смена уже есть."
+
+msgid "Shift updated."
+msgstr "Смена обновлена."
+
+msgid "Edit planned shift"
+msgstr "Изменить плановую смену"
+
+msgid "Shift removed."
+msgstr "Смена удалена."
+
+msgid "Change at least one time before saving."
+msgstr "Перед сохранением измените хотя бы одно время."
+
+msgid "The correction conflicts with another open record."
+msgstr "Исправление конфликтует с другой открытой записью."
+
+msgid "Attendance corrected and audit entry saved."
+msgstr "Посещаемость исправлена, запись об изменении сохранена."
+
+msgid "Choose CSV or Excel format."
+msgstr "Выберите формат CSV или Excel."
+
+msgid "Check the export filters and try again."
+msgstr "Проверьте фильтры экспорта и попробуйте снова."
+
+msgid "Only a superuser can create a new branch."
+msgstr "Создать новый филиал может только суперадминистратор."
+
+#, python-brace-format
+msgid "{name} was created and selected."
+msgstr "{name} создан и выбран."
+
+msgid "Add branch"
+msgstr "Добавить филиал"
+
+msgid "Choose a branch to use Time Control."
+msgstr "Выберите филиал для учета рабочего времени."
+
+msgid "Unknown time action."
+msgstr "Неизвестное действие со временем."
+
+msgid "This branch is inactive."
+msgstr "Этот филиал неактивен."
+
+#, python-brace-format
+msgid "{name} is inactive and cannot start a shift."
+msgstr "{name} неактивен и не может начать смену."
+
+#, python-brace-format
+msgid "{name} is already working."
+msgstr "{name} уже работает."
+
+#, python-brace-format
+msgid "Started work for {name}."
+msgstr "Работа для {name} начата."
+
+#, python-brace-format
+msgid "{name} has no open shift."
+msgstr "У {name} нет открытой смены."
+
+#, python-brace-format
+msgid "Stopped work for {name}."
+msgstr "Работа для {name} завершена."
+
+msgid ""
+"That time action conflicted with another change. Please refresh and try "
+"again."
+msgstr ""
+"Действие со временем конфликтует с другим изменением. Обновите страницу и "
+"попробуйте снова."
+
+msgid "Choose a branch to add time."
+msgstr "Выберите филиал, чтобы добавить время."
+
+msgid "Select an active branch before adding time."
+msgstr "Перед добавлением времени выберите активный филиал."
+
+msgid "These times overlap another attendance record."
+msgstr "Это время пересекается с другой записью посещаемости."
+
+msgid ""
+"This record conflicts with another open shift. Please refresh and try again."
+msgstr ""
+"Запись конфликтует с другой открытой сменой. Обновите страницу и попробуйте "
+"снова."
+
+msgid "Attendance was added with an audit entry."
+msgstr "Посещаемость добавлена с записью об изменении."
+
+msgid "Open menu"
+msgstr "Открыть меню"
+
+msgid "Close menu"
+msgstr "Закрыть меню"
+
+msgid "Attendance workspace"
+msgstr "Управление посещаемостью"
+
+msgid "Current branch"
+msgstr "Текущий филиал"
+
+#, fuzzy
+#| msgid "Save branch"
+msgid "Choose branch"
+msgstr "Сохранить филиал"
+
+msgid "inactive"
+msgstr "неактивен"
+
+msgid "Switch branch"
+msgstr "Сменить филиал"
+
+#, fuzzy
+#| msgid "Attendance workspace"
+msgid "Admin workspace"
+msgstr "Управление посещаемостью"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "Attendance"
+msgstr "Посещаемость"
+
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "My attendance"
+msgstr "Моя посещаемость"
+
+msgid "Django Admin"
+msgstr "Администрирование Django"
+
+msgid "Switch account"
+msgstr "Сменить аккаунт"
+
+msgid "Sign out"
+msgstr "Выйти"
+
+msgid "Workspace user"
+msgstr "Пользователь рабочей области"
+
+msgid "Add"
+msgstr "Добавить"
+
+#, fuzzy
+#| msgid "Close menu"
+msgid "Close form"
+msgstr "Закрыть меню"
+
+msgid "← All employees"
+msgstr "← Все сотрудники"
+
+msgid "Attendance history"
+msgstr "История посещаемости"
+
+#, fuzzy
+#| msgid "Attendance rate"
+msgid "Attendance pages"
+msgstr "Процент посещаемости"
+
+msgid "Records"
+msgstr "Записи"
+
+msgid "+ Add missed time"
+msgstr "+ Добавить пропущенное время"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Download CSV"
+msgstr "Скачать CSV"
+
+msgid "Download Excel"
+msgstr "Скачать Excel"
+
+msgid "Review and correct recorded shifts. Times are shown in Asia/Tashkent."
+msgstr ""
+"Проверяйте и исправляйте записанные смены. Время указано по Asia/Tashkent."
+
+msgid "Apply filters"
+msgstr "Применить фильтры"
+
+msgid "Clear"
+msgstr "Сбросить"
+
+msgid "Hours"
+msgstr "Часы"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Working time"
+msgstr "Рабочее время"
+
+msgid "Review"
+msgstr "Проверить"
+
+msgid "No attendance records found."
+msgstr "Записи посещаемости не найдены."
+
+#, fuzzy
+#| msgid "Quick actions"
+msgid "Notifications"
+msgstr "Быстрые действия"
+
+msgid "Dismiss notification"
+msgstr ""
+
+#, fuzzy
+#| msgid "Password"
+msgid "Show password"
+msgstr "Пароль"
+
+#, fuzzy
+#| msgid "Password"
+msgid "Hide password"
+msgstr "Пароль"
+
+msgid "Loading…"
+msgstr ""
+
+msgid "The form could not be loaded."
+msgstr ""
+
+msgid "The form could not be saved."
+msgstr ""
+
+msgid "Saved, but the page could not refresh. Reload to see the change."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Workspaces"
+msgstr "Рабочие области"
+
+msgid ""
+"Employees must be within this distance of the branch, including location "
+"accuracy."
+msgstr ""
+"Сотрудники должны находиться в пределах этого расстояния от филиала с учетом "
+"точности геолокации."
+
+msgid "Prefills the manual time form. Start work still uses the actual time."
+msgstr ""
+"Предзаполняет форму ручного ввода времени. Начало работы записывается по "
+"фактическому времени."
+
+msgid "Active branch"
+msgstr "Активный филиал"
+
+msgid "Save branch"
+msgstr "Сохранить филиал"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+#, fuzzy
+#| msgid "Branches"
+msgid "Branch pages"
+msgstr "Филиалы"
+
+msgid ""
+"Each workspace shows its own employees, schedules, attendance, and reports."
+msgstr ""
+"Для каждого филиала отдельно отображаются сотрудники, графики, посещаемость "
+"и отчеты."
+
+msgid "+ Add branch"
+msgstr "+ Добавить филиал"
+
+msgid "Default start"
+msgstr "Начало по умолчанию"
+
+msgid "Inactive"
+msgstr "Неактивен"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "No branches yet."
+msgstr "Филиалов пока нет."
+
+msgid "Correction"
+msgstr "Исправление"
+
+msgid "open"
+msgstr ""
+
+#, fuzzy
+#| msgid "Audit history"
+msgid "Audit history pages"
+msgstr "История изменений"
+
+msgid "← Back"
+msgstr "← Назад"
+
+msgid ""
+"◇ &nbsp; Every correction saves the previous values, new values, and "
+"administrator. You can add optional info."
+msgstr ""
+"◇ &nbsp; Каждое исправление сохраняет прежние и новые значения и "
+"администратора. Можно добавить примечание."
+
+msgid "Work date follows the clock-in date"
+msgstr "Дата работы соответствует дате начала"
+
+msgid "Leave empty for an open shift."
+msgstr "Оставьте пустым для незавершенной смены."
+
+msgid "Save correction"
+msgstr "Сохранить исправление"
+
+msgid "Audit history"
+msgstr "История изменений"
+
+msgid "Before:"
+msgstr "До:"
+
+msgid "After:"
+msgstr "После:"
+
+msgid "No previous corrections."
+msgstr "Предыдущих исправлений нет."
+
+msgid "Refresh the page"
+msgstr "Обновите страницу"
+
+msgid "Your browser session changed. The action was not saved."
+msgstr "Сеанс браузера изменился. Действие не сохранено."
+
+msgid "Return to sign in"
+msgstr "Вернуться ко входу"
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Attendance overview"
+msgstr "Обзор посещаемости"
+
+#, python-format
+msgid "%(branch)s attendance at a glance · %(date)s"
+msgstr "Посещаемость филиала %(branch)s · %(date)s"
+
+msgid "Active employees"
+msgstr "Активные сотрудники"
+
+msgid "Team members who can sign in"
+msgstr "Сотрудники с доступом"
+
+msgid "Clocked in now"
+msgstr "Сейчас работают"
+
+msgid "Open shifts"
+msgstr "Открытые смены"
+
+msgid "Completed today"
+msgstr "Завершено сегодня"
+
+msgid "Clock-outs today"
+msgstr "Завершения сегодня"
+
+msgid "Hours worked this month"
+msgstr "Отработанные часы за месяц"
+
+#, python-format
+msgid "%(month_label)s · completed attendance records"
+msgstr "%(month_label)s · завершенные записи посещаемости"
+
+msgid "Recorded hours"
+msgstr "Записанные часы"
+
+msgid "recorded across the team"
+msgstr "записано по всей команде"
+
+msgid "Employee hours"
+msgstr "Часы сотрудников"
+
+msgid "Top recorded totals this month"
+msgstr "Наибольшее количество часов за месяц"
+
+msgid "All employees →"
+msgstr "Все сотрудники →"
+
+msgid "No employee hours yet."
+msgstr "Данных о часах пока нет."
+
+msgid "Recent attendance"
+msgstr "Недавняя посещаемость"
+
+msgid "Latest clock events across the restaurant"
+msgstr "Последние отметки рабочего времени в ресторане"
+
+msgid "View all →"
+msgstr "Посмотреть все →"
+
+msgid "No attendance recorded yet."
+msgstr "Посещаемость пока не отмечена."
+
+msgid "Quick actions"
+msgstr "Быстрые действия"
+
+msgid "Add missed time"
+msgstr "Добавить пропущенное время"
+
+msgid "Member menu"
+msgstr "Меню сотрудника"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "People"
+msgstr "Персонал"
+
+msgid ""
+"Each employee signs in with their own username and password. Admins can "
+"update these here or in Django Admin."
+msgstr ""
+"Каждый сотрудник входит со своим именем пользователя и паролем. "
+"Администратор может изменить их здесь или в панели Django."
+
+msgid "Employee details"
+msgstr "Данные сотрудника"
+
+msgid "Moving an employee keeps past attendance in the old branch."
+msgstr "При переводе сотрудника прошлые записи остаются в прежнем филиале."
+
+msgid "This position will be available for future employees."
+msgstr "Эта должность будет доступна и для следующих сотрудников."
+
+msgid "Active · employee can sign in"
+msgstr "Активен · сотрудник может войти"
+
+msgid "Save employee"
+msgstr "Сохранить сотрудника"
+
+msgid "Team member"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Ready for your shift,"
+msgid "Ready for your shift, %(name)s?"
+msgstr "Готовы к смене,"
+
+msgid ""
+"Record your start and finish time with one tap. Your working time is saved "
+"on the server."
+msgstr ""
+"Отмечайте начало и конец работы одним нажатием. Рабочее время сохраняется на "
+"сервере."
+
+msgid "Today's shift"
+msgstr "Сегодняшняя смена"
+
+msgid "You are clocked in"
+msgstr "Вы на работе"
+
+msgid "Clock in when you start"
+msgstr "Отметьте начало работы"
+
+#, python-format
+msgid "Started %(started)s. Tap below when your shift ends."
+msgstr "Начато %(started)s. Нажмите ниже после окончания смены."
+
+msgid "Tap below to record your arrival."
+msgstr "Нажмите ниже, чтобы отметить приход."
+
+msgid "hours worked"
+msgstr "часов отработано"
+
+msgid "Working"
+msgstr "Работает"
+
+msgid "Not working"
+msgstr "Не работает"
+
+msgid "Last completed shift"
+msgstr "Последняя завершённая смена"
+
+msgid ""
+"Your branch location must be set by an administrator before you can clock in "
+"or out."
+msgstr ""
+"Прежде чем отмечать начало или окончание работы, администратор должен "
+"указать местоположение филиала."
+
+msgid "Checking your location…"
+msgstr "Проверяем ваше местоположение…"
+
+msgid "This browser cannot provide your location."
+msgstr "Этот браузер не может определить ваше местоположение."
+
+msgid "Location access requires HTTPS or localhost."
+msgstr "Для доступа к местоположению требуется HTTPS или localhost."
+
+msgid "Location is blocked. Follow the steps in the popup."
+msgstr ""
+"Доступ к местоположению заблокирован. Следуйте инструкциям во всплывающем "
+"окне."
+
+msgid "Could not get your location. Check device location and try again."
+msgstr ""
+"Не удалось определить местоположение. Включите геолокацию на устройстве и "
+"попробуйте снова."
+
+msgid "Location took too long. Try again."
+msgstr ""
+"Определение местоположения заняло слишком много времени. Попробуйте снова."
+
+msgid "Clock Out →"
+msgstr "Завершить работу →"
+
+msgid "Clock In →"
+msgstr "Начать работу →"
+
+msgid "Signed in as"
+msgstr "Вошли как"
+
+msgid "Allow location access"
+msgstr "Разрешить доступ к местоположению"
+
+msgid "To record attendance, allow this website to use your location."
+msgstr ""
+"Чтобы отмечать посещаемость, разрешите этому сайту использовать ваше "
+"местоположение."
+
+msgid "Click the site information icon to the left of the website address."
+msgstr "Нажмите значок информации о сайте слева от адреса сайта."
+
+msgid "Open Site settings or Permissions, then set Location to Allow."
+msgstr ""
+"Откройте настройки сайта или разрешения и установите для геолокации значение "
+"«Разрешить»."
+
+msgid "If your computer also blocks location, enable it in system settings."
+msgstr ""
+"Если компьютер также блокирует геолокацию, включите её в системных "
+"настройках."
+
+msgid "Try again"
+msgstr "Попробовать снова"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Outside your workspace"
+msgstr "Вы вне рабочего места"
+
+msgid "Location is not precise enough"
+msgstr "Местоположение определено недостаточно точно"
+
+msgid "Location check failed"
+msgstr "Не удалось проверить местоположение"
+
+msgid "Workspace location is not set"
+msgstr "Местоположение рабочего места не задано"
+
+#, fuzzy
+#| msgid "Employee profile"
+msgid "My profile"
+msgstr "Профиль сотрудника"
+
+msgid "Not linked"
+msgstr ""
+
+#, fuzzy
+#| msgid "Employee Name"
+msgid "Employee pages"
+msgstr "Имя сотрудника"
+
+msgid "Total employees"
+msgstr "Всего сотрудников"
+
+msgid "All records"
+msgstr "Все записи"
+
+msgid "Can sign in"
+msgstr "Может войти"
+
+msgid "Search employees"
+msgstr "Поиск сотрудников"
+
+#, fuzzy
+#| msgid "Login username"
+msgid "Name or username"
+msgstr "Имя пользователя для входа"
+
+msgid "All statuses"
+msgstr "Все статусы"
+
+msgid "Filter"
+msgstr "Фильтр"
+
+#, python-format
+msgid "View profile of %(name)s"
+msgstr ""
+
+#, python-format
+msgid "View %(name)s"
+msgstr ""
+
+msgid "View"
+msgstr "Просмотр"
+
+msgid "No employees match these filters."
+msgstr "Сотрудники по фильтрам не найдены."
+
+msgid "Reporting"
+msgstr "Отчеты"
+
+msgid "Choose attendance records"
+msgstr "Выберите записи посещаемости"
+
+#, python-format
+msgid "%(count)s record matches the selected filters."
+msgid_plural "%(count)s records match the selected filters."
+msgstr[0] "Записей по выбранным фильтрам: %(count)s."
+msgstr[1] "Записей по выбранным фильтрам: %(count)s."
+msgstr[2] "Записей по выбранным фильтрам: %(count)s."
+msgstr[3] "Записей по выбранным фильтрам: %(count)s."
+
+msgid ""
+"Both files include employee, branch, local work times, hours, and status. "
+"The selected branch controls which records are available."
+msgstr ""
+"Оба файла содержат сотрудника, филиал, местное рабочее время, часы и статус. "
+"Выбранный филиал определяет доступные записи."
+
+msgid "Sign in"
+msgstr "Войти"
+
+msgid "Restaurant attendance"
+msgstr "Посещаемость ресторана"
+
+msgid "Every shift,"
+msgstr "Каждая смена,"
+
+msgid "in one place."
+msgstr "в одном месте."
+
+msgid "Sign in to record your working time or manage your team."
+msgstr "Войдите, чтобы отмечать рабочее время или управлять командой."
+
+msgid "Welcome back"
+msgstr "С возвращением"
+
+msgid "Admin sign in"
+msgstr "Вход администратора"
+
+msgid "Enter your username and password."
+msgstr "Введите имя пользователя и пароль."
+
+msgid "Sign in →"
+msgstr "Войти →"
+
+msgid "Need an account or a password reset? Ask your administrator."
+msgstr "Нужен аккаунт или сброс пароля? Обратитесь к администратору."
+
+msgid "Page navigation"
+msgstr ""
+
+msgid "Showing"
+msgstr "Показано"
+
+msgid "of"
+msgstr "из"
+
+#, fuzzy
+#| msgid "Previous"
+msgid "Previous page"
+msgstr "Назад"
+
+msgid "Previous"
+msgstr "Назад"
+
+#, python-format
+msgid "Page %(number)s"
+msgstr ""
+
+#, fuzzy
+#| msgid "per page"
+msgid "Next page"
+msgstr "на странице"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Show"
+msgstr "Показать"
+
+#, fuzzy
+#| msgid "per page"
+msgid "Items per page"
+msgstr "на странице"
+
+msgid "per page"
+msgstr "на странице"
+
+msgid "Toggle dark mode"
+msgstr "Переключить темную тему"
+
+#, fuzzy
+#| msgid "Choose attendance records"
+msgid "Profile attendance pages"
+msgstr "Выберите записи посещаемости"
+
+msgid "Employee profile"
+msgstr "Профиль сотрудника"
+
+msgid "My attendance profile"
+msgstr "Мой профиль посещаемости"
+
+msgid "Edit employee"
+msgstr "Изменить сотрудника"
+
+msgid "Hours this month"
+msgstr "Часы за месяц"
+
+msgid "Completed shifts"
+msgstr "Завершенные смены"
+
+msgid "Month to date"
+msgstr "С начала месяца"
+
+msgid "Attendance rate"
+msgstr "Процент посещаемости"
+
+msgid "Past planned shifts attended"
+msgstr "Посещенные запланированные смены"
+
+msgid "Next planned shift"
+msgstr "Следующая запланированная смена"
+
+msgid "No upcoming shift"
+msgstr "Нет предстоящей смены"
+
+#, python-format
+msgid "Recorded hours by week in %(month_label)s"
+msgstr "Отработанные часы по неделям за %(month_label)s"
+
+msgid "Worked hours"
+msgstr "Отработанные часы"
+
+msgid "Monthly overview"
+msgstr "Обзор месяца"
+
+msgid "Planned shifts and recorded time"
+msgstr "Плановые смены и записанное время"
+
+msgid "Missed shifts"
+msgstr "Пропущенные смены"
+
+msgid "Current status"
+msgstr "Текущий статус"
+
+msgid "Off shift"
+msgstr "Вне смены"
+
+msgid "Working schedule"
+msgstr "График работы"
+
+msgid "This week · planned hours and attendance"
+msgstr "Эта неделя · план и посещаемость"
+
+msgid "+ Add shift"
+msgstr "+ Добавить смену"
+
+msgid "Recent clock-ins and clock-outs"
+msgstr "Последние начала и завершения работы"
+
+msgid "In progress"
+msgstr "В процессе"
+
+msgid "Review →"
+msgstr "Проверить →"
+
+msgid "Profile details"
+msgstr "Данные профиля"
+
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+msgid "Schedule"
+msgstr "График"
+
+#, python-format
+msgid "← %(name)s's profile"
+msgstr "← Профиль %(name)s"
+
+msgid ""
+"One planned shift per day. End times before start times represent overnight "
+"shifts."
+msgstr ""
+"Одна плановая смена в день. Если время окончания раньше начала, смена "
+"считается ночной."
+
+msgid "Save shift"
+msgstr "Сохранить смену"
+
+msgid "Remove this shift"
+msgstr "Удалить смену"
+
+msgid "Open Jingiskan"
+msgstr ""
+
+#, fuzzy
+#| msgid "Outside your workspace"
+msgid "Opening your workspace…"
+msgstr "Вы вне рабочего места"
+
+#, fuzzy
+#| msgid "Return to sign in"
+msgid "Use regular sign in"
+msgstr "Вернуться ко входу"
+
+msgid "Connect Telegram"
+msgstr ""
+
+msgid "Connect your account"
+msgstr ""
+
+msgid ""
+"Enter the username and password your administrator gave you. You only need "
+"to do this once for this Telegram account."
+msgstr ""
+
+msgid "Connect and continue"
+msgstr ""
+
+msgid "Only accounts created by an administrator can connect."
+msgstr ""
+
+#, fuzzy
+#| msgid "Total employees"
+msgid "Time control employee pages"
+msgstr "Всего сотрудников"
+
+msgid "Start and stop employee shifts in one place."
+msgstr "Начинайте и завершайте смены сотрудников в одном месте."
+
+msgid "Working now"
+msgstr "Сейчас работают"
+
+msgid "Open shifts in this branch"
+msgstr "Открытые смены филиала"
+
+msgid "Available for time control"
+msgstr "Доступны для учета времени"
+
+msgid "Completed hours this month"
+msgstr "Завершенные часы за месяц"
+
+msgid "Open shifts are excluded until stopped"
+msgstr "Открытые смены не учитываются до завершения"
+
+#, python-format
+msgid "Live status and completed hours for %(branch)s"
+msgstr "Текущий статус и завершенные часы филиала %(branch)s"
+
+msgid "Started"
+msgstr "Начало"
+
+msgid "Work hours"
+msgstr "Рабочие часы"
+
+msgid "Month"
+msgstr "Месяц"
+
+msgid "Stop work"
+msgstr "Завершить работу"
+
+msgid "Start work"
+msgstr "Начать работу"
+
+msgid "No active employees in this branch."
+msgstr "В этом филиале нет активных сотрудников."
+
+msgid "Add an employee →"
+msgstr "Добавить сотрудника →"
+
+msgid "Recent shifts"
+msgstr "Последние смены"
+
+msgid "Edit a recorded time when someone forgot to clock in or out."
+msgstr ""
+"Измените записанное время, если сотрудник забыл отметить начало или конец "
+"работы."
+
+msgid "All records →"
+msgstr "Все записи →"
+
+msgid "Start"
+msgstr "Начало"
+
+msgid "End"
+msgstr "Окончание"
+
+msgid "No shifts recorded for this branch."
+msgstr "В этом филиале смены пока не записаны."
+
+msgid "Add time"
+msgstr "Добавить время"
+
+msgid "Enter an employee’s forgotten shift, including a past date."
+msgstr "Введите пропущенную смену сотрудника, включая прошлую дату."
+
+msgid "An end time earlier than the start means the next day."
+msgstr "Если время окончания раньше начала, считается следующий день."
+
+msgid "Save attendance"
+msgstr "Сохранить посещаемость"
+
+#~ msgid "Open for"
+#~ msgstr "Длится"
+
+#~ msgid "Allow location access in your browser and try again."
+#~ msgstr "Разрешите доступ к геолокации в браузере и попробуйте снова."
+
+#
+#~ msgid "Choose a CSV or XLSX file."
+#~ msgstr "Выберите файл CSV или XLSX."
+
+#~ msgid "The file must be 1 MB or smaller."
+#~ msgstr "Размер файла не должен превышать 1 МБ."
+
+#~ msgid "The Excel file is too large to process."
+#~ msgstr "Файл Excel слишком велик для обработки."
+
+#~ msgid "The file could not be read. Use the provided template."
+#~ msgstr "Не удалось прочитать файл. Используйте предоставленный шаблон."
+
+#~ msgid "The file is empty."
+#~ msgstr "Файл пуст."
+
+#~ msgid "Import at most 500 rows at a time."
+#~ msgstr "Импортируйте не более 500 строк за раз."
+
+#~ msgid "The file headers are missing or repeated. Use the provided template."
+#~ msgstr ""
+#~ "Заголовки файла отсутствуют или повторяются. Используйте предоставленный "
+#~ "шаблон."
+
+#, python-brace-format
+#~| msgid "Row {number}: work date must match the clock-in date."
+#~ msgid "Row {number}: more values than column headers."
+#~ msgstr "Строка {number}: значений больше, чем заголовков столбцов."
+
+#
+#~ msgid "There are no attendance rows to import."
+#~ msgstr "В файле нет строк посещаемости для импорта."
+
+#~ msgid "Use YYYY-MM-DD HH:MM for the time."
+#~ msgstr "Используйте формат времени YYYY-MM-DD HH:MM."
+
+#, python-brace-format
+#~ msgid ""
+#~ "Row {number}: username does not belong to an employee in this branch."
+#~ msgstr ""
+#~ "Строка {number}: имя пользователя не принадлежит сотруднику этого филиала."
+
+#, python-brace-format
+#~| msgid "Use YYYY-MM-DD HH:MM for the time."
+#~ msgid "Row {number}: use YYYY-MM-DD for the work date."
+#~ msgstr "Строка {number}: используйте формат YYYY-MM-DD для рабочей даты."
+
+#, python-brace-format
+#~ msgid "Row {number}: {error}"
+#~ msgstr "Строка {number}: {error}"
+
+#, python-brace-format
+#~ msgid "Row {number}: work date must match the clock-in date."
+#~ msgstr ""
+#~ "Строка {number}: рабочая дата должна совпадать с датой начала работы."
+
+#, python-brace-format
+#~ msgid "Row {number}: times cannot be in the future."
+#~ msgstr "Строка {number}: время не может быть в будущем."
+
+#, python-brace-format
+#~ msgid "Row {number}: clock-out must be after clock-in."
+#~ msgstr "Строка {number}: время окончания должно быть позже времени начала."
+
+#, python-brace-format
+#~ msgid "Row {number}: a past shift needs a clock-out time."
+#~ msgstr "Строка {number}: для прошлой смены требуется время окончания."
+
+#, python-brace-format
+#~ msgid "Row {number}: info must be 1000 characters or fewer."
+#~ msgstr "Строка {number}: примечание не должно превышать 1000 символов."
+
+#, python-brace-format
+#~ msgid "Row {number}: this employee already has a record for that date."
+#~ msgstr "Строка {number}: у этого сотрудника уже есть запись за эту дату."
+
+#, python-brace-format
+#~ msgid "Row {number}: times overlap another row in this file."
+#~ msgstr "Строка {number}: время пересекается с другой строкой файла."
+
+#, python-brace-format
+#~ msgid "Row {number}: times overlap an existing record."
+#~ msgstr "Строка {number}: время пересекается с существующей записью."
+
+#~ msgid "Choose one branch before importing attendance."
+#~ msgstr "Перед импортом посещаемости выберите один филиал."
+
+#~ msgid "Choose an active branch before importing attendance."
+#~ msgstr "Перед импортом посещаемости выберите активный филиал."
+
+#~ msgid "Choose a CSV or Excel file to import."
+#~ msgstr "Выберите файл CSV или Excel для импорта."
+
+#~ msgid ""
+#~ "The import preview expired or the branch changed. Upload the file again."
+#~ msgstr ""
+#~ "Срок предварительного просмотра истёк или филиал изменился. Загрузите "
+#~ "файл снова."
+
+#, python-brace-format
+#~ msgid "Import stopped: {error}"
+#~ msgstr "Импорт остановлен: {error}"
+
+#~ msgid "Import stopped because the records changed. Upload the file again."
+#~ msgstr ""
+#~ "Импорт остановлен, поскольку записи изменились. Загрузите файл снова."
+
+#, python-brace-format
+#~ msgid "{count} attendance records imported."
+#~ msgstr "Импортировано записей посещаемости: {count}."
+
+#~ msgid "Export & import"
+#~ msgstr "Экспорт и импорт"
+
+#~ msgid "⇩ Export filtered CSV"
+#~ msgstr "⇩ Экспортировать отфильтрованный CSV"
+
+#~ msgid "◷ &nbsp; Overnight shifts keep their clock-in date as the work date."
+#~ msgstr "◷ &nbsp; Для ночной смены датой работы считается дата начала."
+
+#~ msgid "Download attendance or add past records from a file."
+#~ msgstr ""
+#~ "Скачайте данные о посещаемости или добавьте прошлые записи из файла."
+
+#~ msgid "Import"
+#~ msgstr "Импорт"
+
+#~ msgid "Add attendance from a file"
+#~ msgstr "Добавить посещаемость из файла"
+
+#~ msgid ""
+#~ "Choose one branch in the sidebar. Import adds new days only; it never "
+#~ "replaces existing attendance. Times use Asia/Tashkent. Upload up to 500 "
+#~ "rows or 1 MB."
+#~ msgstr ""
+#~ "Выберите один филиал на боковой панели. Импорт добавляет только новые дни "
+#~ "и не заменяет существующие записи. Время указано в зоне Asia/Tashkent. До "
+#~ "500 строк или 1 МБ."
+
+#~ msgid "CSV template"
+#~ msgstr "Шаблон CSV"
+
+#~ msgid "Excel template"
+#~ msgstr "Шаблон Excel"
+
+#~ msgid ""
+#~ "Required columns: Username, Work Date, Clock-in Time, Clock-out Time. "
+#~ "Info is optional. Date: YYYY-MM-DD. Time: YYYY-MM-DD HH:MM. Leave clock-"
+#~ "out empty only for a shift still open today."
+#~ msgstr ""
+#~ "Обязательные столбцы: Username, Work Date, Clock-in Time, Clock-out Time. "
+#~ "Info необязателен. Дата: YYYY-MM-DD. Время: YYYY-MM-DD HH:MM. Оставьте "
+#~ "время окончания пустым только для смены, которая ещё идёт сегодня."
+
+#~ msgid "Attendance file"
+#~ msgstr "Файл посещаемости"
+
+#~ msgid "Check file and preview"
+#~ msgstr "Проверить файл и просмотреть"
+
+#~ msgid "Nothing was imported. Fix these rows and upload again:"
+#~ msgstr ""
+#~ "Ничего не импортировано. Исправьте эти строки и загрузите файл снова:"
+
+#~ msgid "Import preview"
+#~ msgstr "Предварительный просмотр импорта"
+
+#, python-format
+#~ msgid "%(count)s valid record is ready."
+#~ msgid_plural "%(count)s valid records are ready."
+#~ msgstr[0] "%(count)s корректная запись готова."
+#~ msgstr[1] "%(count)s корректные записи готовы."
+#~ msgstr[2] "%(count)s корректных записей готово."
+#~ msgstr[3] "%(count)s корректных записей готово."
+
+#~ msgid "The table shows the first 10. Confirm to save all records together."
+#~ msgstr ""
+#~ "В таблице показаны первые 10 записей. Подтвердите, чтобы сохранить все "
+#~ "записи вместе."
+
+#~ msgid "Row"
+#~ msgstr "Строка"
+
+#~ msgid "Confirm import"
+#~ msgstr "Подтвердить импорт"
+
+#~ msgid "Download records for an employee and work-date range."
+#~ msgstr "Скачайте записи по сотруднику и диапазону рабочих дат."
+
+#~ msgid "Choose records"
+#~ msgstr "Выбрать записи"
+
+#~ msgid "Preview count"
+#~ msgstr "Количество записей"
+
+#~ msgid "CSV details"
+#~ msgstr "Сведения о CSV"
+
+#~ msgid "What the file contains"
+#~ msgstr "Содержимое файла"
+
+#~ msgid "Clock-in date"
+#~ msgstr "Дата начала работы"
+
+#~ msgid "Open records"
+#~ msgstr "Открытые записи"
+
+#~ msgid "Empty clock-out cell"
+#~ msgstr "Пустое поле окончания"
+
+#~ msgid "Columns in order"
+#~ msgstr "Порядок столбцов"
+
+#~ msgid "Work Date"
+#~ msgstr "Дата работы"
+
+#~ msgid "Clock-in Time"
+#~ msgstr "Время начала"
+
+#~ msgid "Clock-out Time"
+#~ msgstr "Время окончания"
+
+#~ msgid "Admin area"
+#~ msgstr "Панель администратора"

@@ -1,0 +1,8 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{{ employee.name }} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Employees" %} / {{ employee.name }}{% endblock %}
+{% block admin_content %}
+<div class="row between" style="margin-bottom:18px"><a class="profile-link" href="{% url 'employee-list' %}">{% trans "← All employees" %}</a><span class="small muted">{{ month_label }}</span></div>
+{% include 'core/profile_content.html' %}
+{% endblock %}

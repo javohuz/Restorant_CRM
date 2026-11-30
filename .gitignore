@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+staticfiles/
+db.sqlite3
+.demo-credentials
+.telegram-test-credentials
+.DS_Store

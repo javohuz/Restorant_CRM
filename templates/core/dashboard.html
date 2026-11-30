@@ -1,0 +1,47 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Dashboard" %} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Overview" %}{% endblock %}
+{% block admin_content %}
+<div class="page-title"><div><h1>{% trans "Attendance overview" %}</h1></div></div>
+<p class="muted" style="margin:-14px 0 27px">{% blocktrans with branch=branch_label date=today|date:'l, j F Y' %}{{ branch }} attendance at a glance · {{ date }}{% endblocktrans %}</p>
+<div class="kpi-grid overview-kpis">
+  <div class="card kpi kpi--active"><span class="caption">{% trans "Active employees" %}</span><div class="number">{{ active_count }}</div><div class="foot">{% trans "Team members who can sign in" %}</div></div>
+  <div class="card kpi"><span class="caption">{% trans "Clocked in now" %}</span><div class="number">{{ open_count }}</div><div class="foot">{% trans "Open shifts" %}</div></div>
+  <div class="card kpi"><span class="caption">{% trans "Completed today" %}</span><div class="number">{{ completed_today }}</div><div class="foot">{% trans "Clock-outs today" %}</div></div>
+</div>
+<section class="card month-card">
+  <div class="insight-head"><div><h2>{% trans "Hours worked this month" %}</h2><p>{% blocktrans %}{{ month_label }} · completed attendance records{% endblocktrans %}</p></div><span class="legend">{% trans "Recorded hours" %}</span></div>
+  <div class="month-summary"><strong>{{ total_hours|floatformat:1 }}h</strong><span>{% trans "recorded across the team" %}</span></div>
+  <div class="month-grid"><div>
+    <div class="week-bars dynamic-bars" style="grid-template-columns:repeat({{ weeks|length }},1fr)">{% for week in weeks %}<div class="week-bar-col"><strong>{{ week.hours|floatformat:1 }}h</strong><div class="week-bar" style="height:{{ week.percent }}%"></div></div>{% endfor %}</div>
+    <div class="week-bar-labels dynamic-bars" style="grid-template-columns:repeat({{ weeks|length }},1fr)">{% for week in weeks %}<span>{{ week.label }}</span>{% endfor %}</div>
+  </div><div><div class="insight-head" style="margin-bottom:10px"><div><h2 style="font-size:16px">{% trans "Employee hours" %}</h2><p>{% trans "Top recorded totals this month" %}</p></div><a class="profile-link" href="{% url 'employee-list' %}">{% trans "All employees →" %}</a></div>
+    <div class="breakdown">{% for item in breakdown %}<div class="breakdown-row"><a href="{% url 'admin-employee-profile' item.employee.pk %}">{{ item.employee.name|truncatechars:13 }}</a><div class="breakdown-track"><div class="breakdown-fill" style="width:{{ item.percent }}%"></div></div><strong>{{ item.hours|floatformat:1 }}h</strong></div>{% empty %}<p class="small muted">{% trans "No employee hours yet." %}</p>{% endfor %}</div>
+  </div></div>
+</section>
+<div class="content-grid">
+  <div class="card"><div class="table-toolbar mobile-split-header"><div><h2>{% trans "Recent attendance" %}</h2><div class="small muted">{% trans "Latest clock events across the restaurant" %}</div></div><a class="text-link" href="{% url 'attendance-list' %}">{% trans "View all →" %}</a></div>
+    <div class="table-wrap attendance-responsive"><table class="data-table attendance-mobile-list attendance-overview"><thead><tr><th>{% trans "Employee" %}</th><th>{% trans "Work date" %}</th><th>{% trans "Clock in" %}</th><th>{% trans "Clock out" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+      {% for row in recent_records %}<tr>
+        <td class="attendance-person" data-label="{% trans 'Employee' %}">{% if request.all_branches or row.record.employee.branch_id == request.branch.pk %}<a class="profile-link" href="{% url 'admin-employee-profile' row.record.employee.pk %}">{{ row.record.employee.name }}</a>{% else %}{{ row.record.employee.name }}{% endif %}</td>
+        <td class="attendance-date" data-label="{% trans 'Work date' %}">{{ row.work_date|date:'j M' }}</td>
+        <td class="attendance-time" data-label="{% trans 'Working time' %}"><span class="attendance-desktop-value">{{ row.clock_in|date:'H:i' }}</span><span class="attendance-mobile-value">{{ row.clock_in|date:'H:i' }}–{% if row.clock_out %}{% if row.clock_out|date:'Y-m-d' != row.work_date|date:'Y-m-d' %}{{ row.clock_out|date:'j M · ' }}{% endif %}{{ row.clock_out|date:'H:i' }}{% else %}…{% endif %}</span></td>
+        <td class="attendance-end" data-label="{% trans 'Clock out' %}">{% if row.clock_out %}{{ row.clock_out|date:'j M · H:i' }}{% else %}—{% endif %}</td>
+        <td class="attendance-status" data-label="{% trans 'Status' %}"><span class="pill {{ row.status_color }}">{{ row.status }}</span></td>
+        <td class="attendance-mobile-hours" data-label="{% trans 'Hours' %}">{% if row.hours is not None %}{{ row.hours|floatformat:1 }}h{% else %}—{% endif %}</td>
+      </tr>
+      {% empty %}<tr><td colspan="5" class="muted">{% trans "No attendance recorded yet." %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="card card-pad quick-actions-card"><h2 class="section-title">{% trans "Quick actions" %}</h2><div class="quick-actions">
+    {% if perms.core.workspace_time_view %}<a class="quick-action" href="{% url 'time-control' %}"><span class="quick-action__icon">{% include 'core/icon.html' with name='clock' %}</span><span>{% trans "Time control" %}</span>{% include 'core/icon.html' with name='arrow' icon_class='ui-icon quick-action__arrow' %}</a>{% endif %}
+    {% if perms.core.workspace_time_manage %}<a class="quick-action" href="{% url 'time-control' %}?open=add-time"><span class="quick-action__icon quick-action__icon--green">{% include 'core/icon.html' with name='calendar' %}</span><span>{% trans "Add missed time" %}</span>{% include 'core/icon.html' with name='arrow' icon_class='ui-icon quick-action__arrow' %}</a>{% endif %}
+    {% if perms.core.workspace_employees_manage %}<a class="quick-action" href="{% url 'employee-list' %}?open=add-employee"><span class="quick-action__icon quick-action__icon--green">{% include 'core/icon.html' with name='user-plus' %}</span><span>{% trans "Add employee" %}</span>{% include 'core/icon.html' with name='arrow' icon_class='ui-icon quick-action__arrow' %}</a>{% endif %}
+    {% if perms.core.workspace_attendance_view %}<a class="quick-action" href="{% url 'attendance-list' %}"><span class="quick-action__icon">{% include 'core/icon.html' with name='history' %}</span><span>{% trans "Attendance history" %}</span>{% include 'core/icon.html' with name='arrow' icon_class='ui-icon quick-action__arrow' %}</a>{% endif %}
+    <a class="quick-action" href="{% url 'export-page' %}"><span class="quick-action__icon">{% include 'core/icon.html' with name='download' %}</span><span>{% trans "Export" %}</span>{% include 'core/icon.html' with name='arrow' icon_class='ui-icon quick-action__arrow' %}</a>
+    {% if request.user.is_staff %}<a class="quick-action" href="{% url 'admin:index' %}"><span class="quick-action__icon">{% include 'core/icon.html' with name='settings' %}</span><span>{% trans "Django Admin" %}</span>{% include 'core/icon.html' with name='arrow' icon_class='ui-icon quick-action__arrow' %}</a>{% endif %}
+  </div>
+  </div>
+</div>
+{% endblock %}

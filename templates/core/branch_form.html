@@ -1,0 +1,12 @@
+{% extends 'core/admin_base.html' %}
+{% load i18n %}
+{% block title %}{{ title }} · Jingiskan{% endblock %}
+{% block crumb %}{% trans "Branches" %} / {{ title }}{% endblock %}
+{% block admin_content %}
+<div class="page-title"><div><div class="eyebrow">{% trans "Workspaces" %}</div><h1>{{ title }}</h1></div></div>
+<div class="form-panel"><div class="card card-pad"><form method="post" class="app-form">{% csrf_token %}{{ form.non_field_errors }}
+  <div class="field-grid"><div class="field">{{ form.name.label_tag }}{{ form.name }}{{ form.name.errors }}</div><div class="field">{{ form.address.label_tag }}{{ form.address }}{{ form.address.errors }}</div><div class="field">{{ form.latitude.label_tag }}{{ form.latitude }}{{ form.latitude.errors }}</div><div class="field">{{ form.longitude.label_tag }}{{ form.longitude }}{{ form.longitude.errors }}</div><div class="field">{{ form.allowed_radius_m.label_tag }}{{ form.allowed_radius_m }}{{ form.allowed_radius_m.errors }}<span class="hint">{% trans "Employees must be within this distance of the branch, including location accuracy." %}</span></div><div class="field">{{ form.default_start_time.label_tag }}{{ form.default_start_time }}{{ form.default_start_time.errors }}<span class="hint">{% trans "Prefills the manual time form. Start work still uses the actual time." %}</span></div></div>
+  <div class="checkbox-field"><label>{{ form.is_active }} {% trans "Active branch" %}</label>{{ form.is_active.errors }}</div>
+  <div class="form-actions"><button class="button" type="submit">{% trans "Save branch" %}</button><a class="button ghost" data-drawer-close href="{% url 'branch-list' %}">{% trans "Cancel" %}</a></div>
+</form></div></div>
+{% endblock %}

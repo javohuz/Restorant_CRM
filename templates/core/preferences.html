@@ -1,0 +1,14 @@
+{% load i18n %}
+<div class="site-preferences">
+  <form method="post" action="{% url 'set_language' %}" class="language-form">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <label class="sr-only" for="{{ preference_id|default:'site-language' }}">{% trans "Language" %}</label>
+    <select id="{{ preference_id|default:'site-language' }}" name="language" aria-label="{% trans 'Language' %}" onchange="this.form.submit()">
+      <option value="en" {% if LANGUAGE_CODE == 'en' or LANGUAGE_CODE == 'en-us' %}selected{% endif %}>English</option>
+      <option value="uz" {% if LANGUAGE_CODE == 'uz' %}selected{% endif %}>O‘zbek</option>
+      <option value="ru" {% if LANGUAGE_CODE == 'ru' %}selected{% endif %}>Русский</option>
+      <option value="ja" {% if LANGUAGE_CODE == 'ja' %}selected{% endif %}>日本語</option>
+    </select>
+  </form>
+  <button type="button" class="theme-switch" data-theme-toggle aria-label="{% trans 'Toggle dark mode' %}" title="{% trans 'Toggle dark mode' %}">☾</button>
+</div>

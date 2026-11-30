@@ -1,0 +1,126 @@
+Restaurant Employee Attendance Management System
+
+
+Technical Requirements & Development Specification | Version 2.0 | 9 November 2026
+
+
+Project Overview
+Build a lightweight web-based attendance system. Restaurant employees clock in and out only from one designated restaurant computer. Only the developer may remotely register employees, review/correct records, and export CSV files. Payroll, scheduling, leave management and other HR functions are excluded.
+
+Required Technology Stack
+Component
+Technology
+Language / framework
+Python; Django
+UI
+Django Templates; Tailwind CSS
+Database
+PostgreSQL on AWS Lightsail
+Administrator authentication
+Django authentication with TOTP MFA
+Hosting
+AWS Lightsail or Vercel
+Device restriction
+Client certificate (mTLS) through Cloudflare or equivalent gateway
+CSV generation
+Server-side Python
+Source control
+GitHub
+Time zone
+Asia/Tashkent (UTC+5)
+
+Use separate subdomains for the employee and administrator interfaces. If Cloudflare mTLS requires a costly plan, propose a lower-cost equivalent with genuine device authentication; obtain approval before changing the architecture. Vercel alone does not enforce the specified device restriction.
+
+Employee Attendance Interface
+Select employee, enter four-digit PIN, press Clock In or Clock Out, and display a success/error message.
+Generate timestamps on the server, never trust client-submitted times.
+Reject duplicate clock-ins and clock-outs without an active clock-in.
+Support overnight shifts and persistent storage.
+Do not expose attendance history, CSV export or employee administration to employees.
+
+
+Remote Developer Administrator Dashboard
+One authorized developer administrator account; no public registration.
+Create, edit and deactivate employees; set/reset PINs.
+View attendance history and filter by employee and date range.
+Correct clock-in/clock-out records and retain audit history.
+Export filtered attendance records as CSV.
+
+Database Schema
+
+Table
+Columns
+employees
+id UUID PK; employee_code VARCHAR UNIQUE; name VARCHAR; pin_hash TEXT; is_active
+BOOLEAN; created_at TIMESTAMPTZ
+attendance_records
+id UUID PK; employee_id UUID FK; clock_in TIMESTAMPTZ; clock_out TIMESTAMPTZ
+NULL; created_at TIMESTAMPTZ; updated_at
+TIMESTAMPTZ
+attendance_audit_logs
+id UUID PK; attendance_id UUID FK; admin_id UUID; old_values JSONB; new_values JSONB; changed_at TIMESTAMPTZ
+
+Hash employee PINs using Argon2id or an equivalent secure algorithm; never store plaintext PINs. Enforce at database level no more than one record with clock_out IS NULL per employee.
+
+API Endpoints
+Method
+Endpoint
+Purpose
+POST
+/api/attendance/clock-in
+Clock in
+POST
+/api/attendance/clock-out
+Clock out
+GET
+/api/admin/employees
+List employees
+POST
+/api/admin/employees
+Create employee
+PATCH
+/api/admin/employees/:id
+Edit employee
+GET
+/api/admin/attendance
+List/filter records
+PATCH
+/api/admin/attendance/:id
+Correct record
+GET
+/api/admin/attendance/export
+Download CSV
+
+Apply server-side authorization on every API. Attendance APIs must validate the registered device and employee PIN; administrator APIs must validate the developer’s authenticated admin role.
+
+Access Control and Security
+Only the designated restaurant computer may access the attendance UI and APIs; block all other computers, smartphones and tablets. IP-only or user-agent-only restrictions are insufficient.
+Use a device-bound client certificate where possible, with revocation and replacement procedures.
+Remote admin access must use email/password plus TOTP MFA, server-side role checks and logged administrative activity.
+Require HTTPS, Supabase RLS, secure server-side secrets, input validation, CSRF protection, rate limiting on PIN attempts and regular database backups.
+Do not expose service-role keys in browser code. Ensure direct API calls cannot bypass the gateway.
+
+CSV Export Specification
+CSV export is available only to the developer administrator. Filter by employee and start/end dates. Encode as UTF-8 with BOM and comma-separated columns: Employee ID, Employee Name, Work Date, Clock-in Time, Clock-out Time. Output Asia/Tashkent local time. Use the clock-in date as Work Date for overnight shifts. Leave Clock-out Time empty for incomplete records.
+
+User Interface
+Employee: title, employee dropdown, four-digit PIN field, Clock In and Clock Out buttons, confirmation/error notice. Administrator: secure login, employee management, attendance history, filters, correction controls and CSV export. Prioritize simplicity and speed.
+
+Acceptance Criteria
+Registered PC can clock in/out; other computers, phones and tablets cannot reach the attendance UI or APIs.
+Valid PIN succeeds; invalid PIN fails; duplicate clock-ins and invalid clock-outs are rejected.
+Server timestamps are accurate, survive restart and support overnight shifts.
+Developer can remotely log in with MFA; unauthorized users cannot use admin APIs.
+Developer can register/edit/deactivate employees, filter records, correct entries and export accurate CSV.
+Corrections preserve before/after audit values; revoked device certificates immediately block access.
+
+Deliverables
+Complete source code and GitHub repository.
+Database schema, migrations and environment-variable example.
+Deployment guide and restaurant PC device setup instructions.
+Administrator setup, CSV export instructions and acceptance-test results.
+Project accounts and infrastructure must remain under the system owner’s control.
+
+
+Out of Scope and Priorities
+Do not implement payroll, salary calculations, shift scheduling, leave requests, overtime approval, mobile employee apps, notifications, advanced HR analytics or accounting integrations. Prioritize accurate attendance records, strict single-device restriction, secure developer-only administration, CSV export and low maintenance cost. Any technology substitution requires approval.

@@ -1,0 +1,1509 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Jingiskan\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 01:19+0500\n"
+"PO-Revision-Date: 2026-11-30 00:00+0500\n"
+"Last-Translator: Jingiskan team\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Restaurant administration"
+msgstr "レストラン管理"
+
+msgid "Workspace"
+msgstr "ワークスペース"
+
+msgid "Time control"
+msgstr "勤務時間管理"
+
+msgid "Jingiskan administration"
+msgstr "Jingiskan 管理画面"
+
+msgid "View workspace dashboard"
+msgstr "ワークスペースのダッシュボードを表示"
+
+msgid "View time control"
+msgstr "勤務時間管理を表示"
+
+msgid "Start, stop, and add work time"
+msgstr "勤務時間の開始・終了・追加"
+
+msgid "View employees and schedules"
+msgstr "従業員と勤務予定を表示"
+
+msgid "Manage employees and schedules"
+msgstr "従業員と勤務予定を管理"
+
+msgid "View attendance"
+msgstr "勤怠を表示"
+
+msgid "Correct attendance"
+msgstr "勤怠を修正"
+
+msgid "Export attendance CSV"
+msgstr "勤怠データを出力"
+
+msgid "Manage branches"
+msgstr "店舗を管理"
+
+#, python-format
+msgid "Can add %(name)s"
+msgstr "%(name)sを追加できます"
+
+#, python-format
+msgid "Can change %(name)s"
+msgstr "%(name)sを変更できます"
+
+#, python-format
+msgid "Can delete %(name)s"
+msgstr "%(name)sを削除できます"
+
+#, python-format
+msgid "Can view %(name)s"
+msgstr "%(name)sを表示できます"
+
+msgid "Employees"
+msgstr "従業員"
+
+msgid "Personal information"
+msgstr "個人情報"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "Permissions"
+msgstr "権限"
+
+msgid "Important dates"
+msgstr "重要な日付"
+
+msgid "Telegram ID"
+msgstr "Telegram ID"
+
+msgid "Export selected attendance as CSV"
+msgstr "選択した勤怠をCSVで出力"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Login username"
+msgstr "ログインユーザ名"
+
+msgid "Email (optional)"
+msgstr "電子メール (オプション)"
+
+msgid "Position"
+msgstr "役職"
+
+msgid "New position"
+msgstr "新しい役職"
+
+msgid "Name"
+msgstr "氏名"
+
+msgid "Branch"
+msgstr "店舗"
+
+msgid "Active"
+msgstr "アクティブ"
+
+msgid "Select a position"
+msgstr "役職の選択"
+
+msgid "+ Add new position"
+msgstr "新しい役職を追加"
+
+msgid "Leave blank to keep the current password."
+msgstr "現在のパスワードを維持するには、空白のままにしてください。"
+
+msgid "At least 8 characters. No other rules."
+msgstr "8文字以上。その他のルールはありません。"
+
+msgid "This username is already in use."
+msgstr "そのユーザー名はすでに使われています。"
+
+msgid "This email is already in use."
+msgstr "このメールアドレスは既に使用されています。"
+
+msgid "Set a password for the employee."
+msgstr "従業員のパスワードを設定します。"
+
+msgid "Use at least 8 characters."
+msgstr "最低8文字"
+
+msgid "An administrator account cannot be used as an employee login."
+msgstr "管理者アカウントは従業員のログインに使用できません。"
+
+msgid "Employee"
+msgstr "従業員"
+
+msgid "Start date"
+msgstr "開始日"
+
+msgid "End date"
+msgstr "終了日"
+
+msgid "End date must be on or after start date."
+msgstr "終了日は開始日以降でなければなりません。"
+
+msgid "Clock in"
+msgstr "出勤"
+
+msgid "Clock out"
+msgstr "退勤"
+
+msgid "Info (optional)"
+msgstr "情報（任意）"
+
+msgid "Address"
+msgstr "住所"
+
+msgid "Latitude"
+msgstr "緯度"
+
+msgid "Longitude"
+msgstr "経度"
+
+msgid "Allowed radius (metres)"
+msgstr "許容半径（メートル）"
+
+msgid "Default start time"
+msgstr "デフォルトの開始時刻"
+
+msgid "Latitude must be between -90 and 90."
+msgstr "緯度は-90～90の範囲でなければなりません。"
+
+msgid "Longitude must be between -180 and 180."
+msgstr "経度は-180から180の範囲でなければなりません。"
+
+msgid "Enter both latitude and longitude to enable location checks."
+msgstr "位置情報の確認を有効にするには、緯度と経度の両方を入力してください。"
+
+msgid "Move employees to another branch before deactivating this one."
+msgstr "この店舗を無効にする前に、従業員を別の店舗に移動してください。"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Start time"
+msgstr "開始時刻"
+
+msgid "End time"
+msgstr "終了時刻"
+
+msgid "Leave blank only if the shift is still in progress."
+msgstr "シフトがまだ進行中の場合にのみ、空白のままにしてください。"
+
+msgid "Add a note if it helps explain this entry."
+msgstr "この入力内容の説明に役立つ場合は、メモを追加してください。"
+
+msgid "Allowed branches"
+msgstr "アクセス可能な店舗"
+
+msgid ""
+"Branches this user may access in the workspace. Superusers can access all "
+"branches."
+msgstr ""
+"このユーザーがワークスペースでアクセスできる店舗。スーパーユーザーはすべての"
+"店舗にアクセスできます。このユーザーがワークスペースでアクセスできる店舗。"
+"スーパーユーザーはすべての店舗にアクセスできます。このユーザーがワークスペー"
+"スでアクセスできる店舗。スーパーユーザーはすべての店舗にアクセスできます。"
+
+msgid "Current linked user"
+msgstr "現在連携中のユーザー"
+
+msgid ""
+"This account opens from the Telegram ID. Change it here or use Switch "
+"account in the Mini App."
+msgstr "このTelegram IDで開くウェブサイトのアカウントです。ここで変更するか、ミニアプリの「アカウントを切り替える」を使用してください。"
+
+msgid "Last signed in as"
+msgstr "最後にログインしたユーザー"
+
+msgid "Last Telegram sign-in"
+msgstr "最終Telegramログイン"
+
+msgid "First name"
+msgstr "名"
+
+msgid "Last name"
+msgstr "姓"
+
+msgid "Created at"
+msgstr "作成日時"
+
+msgid "Last seen at"
+msgstr "最終アクセス日時"
+
+msgid "Telegram identity"
+msgstr "Telegram連携"
+
+msgid "Telegram identities"
+msgstr "Telegram連携"
+
+msgid "Pending"
+msgstr "未連携"
+
+msgid "Restaurant latitude, for example 41.311081."
+msgstr "店舗の緯度。例：41.311081。"
+
+msgid "Restaurant longitude, for example 69.240562."
+msgstr "店舗の経度。例：69.240562。"
+
+msgid ""
+"Maximum distance from the restaurant in metres for employee clock actions."
+msgstr "従業員が出退勤を記録できる、店舗からの最大距離（メートル）。"
+
+msgid "Branches"
+msgstr "店舗"
+
+msgid "Positions"
+msgstr "役職"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "Stop this employee’s open shift before moving branches."
+msgstr "店舗を変更する前に、この従業員の進行中のシフトを終了してください。"
+
+msgid "Shift schedule"
+msgstr "勤務予定"
+
+msgid "Shift schedules"
+msgstr "勤務予定"
+
+msgid "Work date"
+msgstr "勤務日"
+
+msgid "Merged segments"
+msgstr "統合された勤務区間"
+
+msgid "Updated at"
+msgstr "更新日時"
+
+msgid "Attendance record"
+msgstr "勤怠記録"
+
+msgid "Attendance records"
+msgstr "勤怠記録"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "Previous values"
+msgstr "変更前の値"
+
+msgid "New values"
+msgstr "変更後の値"
+
+msgid "Info"
+msgstr "情報"
+
+msgid "Changed at"
+msgstr "変更日時"
+
+msgid "Attendance audit log"
+msgstr "勤怠変更履歴"
+
+msgid "Attendance audit logs"
+msgstr "勤怠変更履歴"
+
+msgid "Manager"
+msgstr "マネージャー"
+
+msgid "Cashier"
+msgstr "レジ担当"
+
+msgid "Chef"
+msgstr "料理長"
+
+msgid "Cleaner"
+msgstr "清掃担当"
+
+msgid "Waiter"
+msgstr "ホールスタッフ"
+
+msgid "Complete"
+msgstr "完了"
+
+msgid "On shift"
+msgstr "シフト中"
+
+msgid "Missing clock-out"
+msgstr "退勤記録がありません"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Attended"
+msgstr "出勤済み"
+
+msgid "Missed"
+msgstr "欠勤"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Planned"
+msgstr "予定済み"
+
+msgid "Missed shift"
+msgstr "欠勤したシフト"
+
+msgid "This account is inactive. Contact an administrator."
+msgstr "このアカウントは無効です。管理者にお問い合わせください。"
+
+msgid "Telegram session expired. Reopen the Mini App from the bot."
+msgstr ""
+"Telegramのセッションが期限切れです。ボットからミニアプリを開き直してくださ"
+"い。Telegramのセッションが期限切れです。ボットからミニアプリを開き直してくだ"
+"さい。Telegramのセッションが期限切れです。ボットからミニアプリを開き直してく"
+"ださい。Telegramのセッションが期限切れです。ボットからミニアプリを開き直して"
+"ください。Telegramのセッションが期限切れです。ボットからミニアプリを開き直し"
+"てください。"
+
+msgid "Too many attempts. Try again in 15 minutes."
+msgstr "試行回数が多すぎます。15分後にもう一度お試しください。"
+
+msgid "This account cannot access the application. Ask an administrator."
+msgstr ""
+"このアカウントはアプリにアクセスできません。管理者にお問い合わせください。こ"
+"のアカウントはアプリにアクセスできません。管理者にお問い合わせください。この"
+"アカウントはアプリにアクセスできません。管理者にお問い合わせください。このア"
+"カウントはアプリにアクセスできません。管理者にお問い合わせください。このアカ"
+"ウントはアプリにアクセスできません。管理者にお問い合わせください。"
+
+msgid "This Telegram account is already linked to another account."
+msgstr "このTelegramアカウントは別のアカウントに連携されています。"
+
+msgid "This account is already linked to another Telegram account."
+msgstr "このアカウントは別のTelegramアカウントに連携されています。"
+
+msgid "Account linking failed. Reopen the Mini App and try again."
+msgstr ""
+"アカウントの連携に失敗しました。ミニアプリを開き直して、もう一度お試しくださ"
+"い。アカウントの連携に失敗しました。ミニアプリを開き直して、もう一度お試しく"
+"ださい。アカウントの連携に失敗しました。ミニアプリを開き直して、もう一度お試"
+"しください。アカウントの連携に失敗しました。ミニアプリを開き直して、もう一度"
+"お試しください。アカウントの連携に失敗しました。ミニアプリを開き直して、もう"
+"一度お試しください。"
+
+msgid "Open the Mini App from Telegram to switch accounts."
+msgstr "アカウントを切り替えるにはTelegramからミニアプリを開いてください。"
+
+msgid "This Telegram account is no longer linked to your user."
+msgstr "このTelegramアカウントは現在のユーザーに連携されていません。"
+
+msgid "You do not have access to this page or action."
+msgstr "このページにアクセスできません。"
+
+msgid "Administrator access required."
+msgstr "管理者アクセスが必要です。"
+
+msgid ""
+"No branches are assigned to your workspace account. Ask an administrator to "
+"assign branches in Django Admin."
+msgstr ""
+"このワークスペースアカウントに店舗が割り当てられていません。管理者にDjango管"
+"理画面で店舗を割り当てるよう依頼してください。このワークスペースアカウントに"
+"店舗が割り当てられていません。管理者にDjango管理画面で店舗を割り当てるよう依"
+"頼してください。このワークスペースアカウントに店舗が割り当てられていません。"
+"管理者にDjango管理画面で店舗を割り当てるよう依頼してください。このワークス"
+"ペースアカウントに店舗が割り当てられていません。管理者にDjango管理画面で店舗"
+"を割り当てるよう依頼してください。このワークスペースアカウントに店舗が割り当"
+"てられていません。管理者にDjango管理画面で店舗を割り当てるよう依頼してくださ"
+"い。"
+
+msgid "Your employee account is inactive or not linked."
+msgstr "従業員アカウントが無効になっているか、連携されていません。"
+
+msgid "No workspace role is assigned to this account."
+msgstr "このアカウントにはワークスペースの役割が割り当てられていません。"
+
+msgid "This page is for administrators."
+msgstr "このページは管理者向けです。"
+
+msgid "This account cannot use the application admin workspace."
+msgstr ""
+"このアカウントは、アプリケーション管理者ワークスペースを使用できません。この"
+"アカウントは、アプリケーション管理者ワークスペースを使用できません。このアカ"
+"ウントは、アプリケーション管理者ワークスペースを使用できません。このアカウン"
+"トは、アプリケーション管理者ワークスペースを使用できません。このアカウント"
+"は、アプリケーション管理者ワークスペースを使用できません。"
+
+msgid "This account has no active employee profile."
+msgstr "このアカウントには有効な従業員プロフィールがありません。"
+
+msgid ""
+"This branch has no location set. Ask an administrator to configure it before "
+"clocking in or out."
+msgstr ""
+"この店舗には位置情報が設定されていません。出退勤を記録する前に管理者に設定を"
+"依頼してください。この店舗には位置情報が設定されていません。出退勤を記録する"
+"前に管理者に設定を依頼してください。この店舗には位置情報が設定されていませ"
+"ん。出退勤を記録する前に管理者に設定を依頼してください。この店舗には位置情報"
+"が設定されていません。出退勤を記録する前に管理者に設定を依頼してください。こ"
+"の店舗には位置情報が設定されていません。出退勤を記録する前に管理者に設定を依"
+"頼してください。"
+
+msgid ""
+"We could not check your location. Try again. If the problem continues, "
+"contact your administrator."
+msgstr ""
+"現在地を確認できませんでした。もう一度お試しください。問題が解決しない場合"
+"は、管理者にお問い合わせください。現在地を確認できませんでした。もう一度お試"
+"しください。問題が解決しない場合は、管理者にお問い合わせください。現在地を確"
+"認できませんでした。もう一度お試しください。問題が解決しない場合は、管理者に"
+"お問い合わせください。現在地を確認できませんでした。もう一度お試しください。"
+"問題が解決しない場合は、管理者にお問い合わせください。現在地を確認できません"
+"でした。もう一度お試しください。問題が解決しない場合は、管理者にお問い合わせ"
+"ください。"
+
+#, python-format
+msgid ""
+"Your reported location is outside %(branch)s. Please go to your restaurant "
+"or workspace and try again."
+msgstr ""
+"現在地は%(branch)sの許可範囲外です。店舗に移動してから、もう一度お試しくださ"
+"い。現在地は%(branch)sの許可範囲外です。店舗に移動してから、もう一度お試しく"
+"ださい。報告された所在地は%(branch)sの外にあります。レストランまたは職場に移"
+"動してから、もう一度お試しください。報告された所在地は%(branch)sの外にありま"
+"す。レストランまたは職場に移動してから、もう一度お試しください。報告された所"
+"在地は%(branch)sの外にあります。レストランまたは職場に移動してから、もう一度"
+"お試しください。"
+
+msgid ""
+"Your location is not precise enough to confirm you are at the restaurant. "
+"Turn on precise location and try again."
+msgstr ""
+"現在地が正確でないため、レストランにいることを確認できません。正確な位置情報"
+"をオンにして、もう一度お試しください。現在地が正確でないため、レストランにい"
+"ることを確認できません。正確な位置情報をオンにして、もう一度お試しください。"
+"現在地が正確でないため、レストランにいることを確認できません。正確な位置情報"
+"をオンにして、もう一度お試しください。現在地が正確でないため、レストランにい"
+"ることを確認できません。正確な位置情報をオンにして、もう一度お試しください。"
+"現在地が正確でないため、レストランにいることを確認できません。正確な位置情報"
+"をオンにして、もう一度お試しください。"
+
+msgid "You are already clocked in."
+msgstr "すでに出勤を記録しています。"
+
+msgid "Clock-in recorded."
+msgstr "出勤が記録されました。"
+
+msgid "There is no active clock-in."
+msgstr "アクティブな出勤記録がありません。"
+
+msgid "Clock-out recorded."
+msgstr "退勤が記録されました。"
+
+msgid "All branches"
+msgstr "すべての店舗"
+
+#, python-brace-format
+msgid "{name} was added."
+msgstr "{name}が追加されました。"
+
+msgid "Add employee"
+msgstr "従業員を追加"
+
+#, python-brace-format
+msgid "{name} moved to {branch}."
+msgstr "{name}が{branch}に移動しました。"
+
+#, python-brace-format
+msgid "{name} was updated."
+msgstr "{name}が更新されました。"
+
+#, python-brace-format
+msgid "Edit {name}"
+msgstr "{name}を編集"
+
+msgid "A shift already exists on this date. Edit it instead."
+msgstr "この日付にはすでにシフトが存在します。代わりに編集してください。"
+
+msgid "Shift added."
+msgstr "シフトが追加されました。"
+
+msgid "Add planned shift"
+msgstr "予定されているシフトを追加"
+
+msgid "A shift already exists on this date."
+msgstr "この日付にはすでにシフトが存在します。"
+
+msgid "Shift updated."
+msgstr "シフトを更新しました。"
+
+msgid "Edit planned shift"
+msgstr "予定されているシフトを編集"
+
+msgid "Shift removed."
+msgstr "シフトが削除されました。"
+
+msgid "Change at least one time before saving."
+msgstr "保存する前に少なくとも1回変更してください。"
+
+msgid "The correction conflicts with another open record."
+msgstr "修正が別の未完了の記録と競合しています。"
+
+msgid "Attendance corrected and audit entry saved."
+msgstr "勤怠を修正し、変更履歴を保存しました。"
+
+msgid "Choose CSV or Excel format."
+msgstr "CSVまたはExcel形式を選択します。"
+
+msgid "Check the export filters and try again."
+msgstr "エクスポートフィルターを確認して、もう一度お試しください。"
+
+msgid "Only a superuser can create a new branch."
+msgstr "店舗を新規作成できるのはスーパーユーザーのみです。"
+
+#, python-brace-format
+msgid "{name} was created and selected."
+msgstr "{name}が作成され、選択されました。"
+
+msgid "Add branch"
+msgstr "店舗を追加"
+
+msgid "Choose a branch to use Time Control."
+msgstr "勤務時間管理に使用する店舗を選択してください。"
+
+msgid "Unknown time action."
+msgstr "不明な勤務時間操作です。"
+
+msgid "This branch is inactive."
+msgstr "この店舗は無効です。"
+
+#, python-brace-format
+msgid "{name} is inactive and cannot start a shift."
+msgstr "{name}さんは非アクティブであり、シフトを開始できません。"
+
+#, python-brace-format
+msgid "{name} is already working."
+msgstr "{name}はすでに稼働中です。"
+
+#, python-brace-format
+msgid "Started work for {name}."
+msgstr "{name}の勤務を開始しました。"
+
+#, python-brace-format
+msgid "{name} has no open shift."
+msgstr "{name}には進行中のシフトがありません。"
+
+#, python-brace-format
+msgid "Stopped work for {name}."
+msgstr "{name}の勤務を終了しました。"
+
+msgid ""
+"That time action conflicted with another change. Please refresh and try "
+"again."
+msgstr ""
+"勤務時間の操作が別の変更と競合しました。ページを更新してもう一度お試しくださ"
+"い。勤務時間の操作が別の変更と競合しました。ページを更新してもう一度お試しく"
+"ださい。その時間に関するアクションが別の変更と競合しました。更新して、もう一"
+"度お試しください。その時間に関するアクションが別の変更と競合しました。更新し"
+"て、もう一度お試しください。その時間に関するアクションが別の変更と競合しまし"
+"た。更新して、もう一度お試しください。"
+
+msgid "Choose a branch to add time."
+msgstr "勤務時間を追加する店舗を選択してください。"
+
+msgid "Select an active branch before adding time."
+msgstr "勤務時間を追加する前に有効な店舗を選択してください。"
+
+msgid "These times overlap another attendance record."
+msgstr "これらの時間は、別の出勤記録と重複しています。"
+
+msgid ""
+"This record conflicts with another open shift. Please refresh and try again."
+msgstr ""
+"この記録は別の進行中のシフトと競合しています。ページを更新してもう一度お試し"
+"ください。この記録は別の進行中のシフトと競合しています。ページを更新してもう"
+"一度お試しください。この記録は、別のオープンシフトと競合しています。更新して"
+"もう一度お試しください。この記録は、別のオープンシフトと競合しています。更新"
+"してもう一度お試しください。この記録は、別のオープンシフトと競合しています。"
+"更新してもう一度お試しください。"
+
+msgid "Attendance was added with an audit entry."
+msgstr "勤怠を追加し、変更履歴を保存しました。"
+
+msgid "Open menu"
+msgstr "メニューを開く"
+
+msgid "Close menu"
+msgstr "メニューを閉じる"
+
+msgid "Attendance workspace"
+msgstr "勤怠管理ワークスペース"
+
+msgid "Current branch"
+msgstr "現在の店舗"
+
+msgid "Choose branch"
+msgstr "店舗を選択"
+
+msgid "inactive"
+msgstr "停止中"
+
+msgid "Switch branch"
+msgstr "店舗を切り替える"
+
+msgid "Admin workspace"
+msgstr "管理ワークスペース"
+
+msgid "Overview"
+msgstr "概要"
+
+msgid "Attendance"
+msgstr "勤怠"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "My attendance"
+msgstr "自分の勤怠"
+
+msgid "Django Admin"
+msgstr "Django管理画面"
+
+msgid "Switch account"
+msgstr "アカウントを切り替える"
+
+msgid "Sign out"
+msgstr "ログアウト"
+
+msgid "Workspace user"
+msgstr "ワークスペースユーザー"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Close form"
+msgstr "フォームを閉じる"
+
+msgid "← All employees"
+msgstr "← 従業員一覧"
+
+msgid "Attendance history"
+msgstr "勤怠履歴"
+
+msgid "Attendance pages"
+msgstr "勤怠ページ"
+
+msgid "Records"
+msgstr "記録"
+
+msgid "+ Add missed time"
+msgstr "+ 記録し忘れた勤務時間を追加"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Download CSV"
+msgstr "CSVをダウンロード"
+
+msgid "Download Excel"
+msgstr "Excelをダウンロード"
+
+msgid "Review and correct recorded shifts. Times are shown in Asia/Tashkent."
+msgstr ""
+"記録されたシフトを確認して修正します。時刻はアジア/タシケントで表示されます。"
+"記録されたシフトを確認して修正します。時刻はアジア/タシケントで表示されます。"
+"記録されたシフトを確認して修正します。時刻はアジア/タシケントで表示されます。"
+"記録されたシフトを確認して修正します。時刻はアジア/タシケントで表示されます。"
+"記録されたシフトを確認して修正します。時刻はアジア/タシケントで表示されます。"
+
+msgid "Apply filters"
+msgstr "検索条件を適用する"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Hours"
+msgstr "時間"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Action"
+msgstr "操作"
+
+msgid "Working time"
+msgstr "勤務時間"
+
+msgid "Review"
+msgstr "確認"
+
+msgid "No attendance records found."
+msgstr "勤怠記録が見つかりません。"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Dismiss notification"
+msgstr "通知を閉じる"
+
+msgid "Show password"
+msgstr "パスワードを表示"
+
+msgid "Hide password"
+msgstr "パスワードを隠す"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "The form could not be loaded."
+msgstr "フォームを読み込めませんでした。"
+
+msgid "The form could not be saved."
+msgstr "フォームを保存できませんでした。"
+
+msgid "Saved, but the page could not refresh. Reload to see the change."
+msgstr ""
+"保存しましたが、ページを更新できませんでした。再読み込みして変更を確認してく"
+"ださい。保存しましたが、ページを更新できませんでした。再読み込みして変更を確"
+"認してください。保存しましたが、ページを更新できませんでした。再読み込みして"
+"変更を確認してください。保存しましたが、ページを更新できませんでした。再読み"
+"込みして変更を確認してください。"
+
+msgid "Saved."
+msgstr "保存しました。"
+
+msgid "Workspaces"
+msgstr "ワークスペース"
+
+msgid ""
+"Employees must be within this distance of the branch, including location "
+"accuracy."
+msgstr ""
+"従業員は、位置情報の精度を含め、この距離の範囲内にいなければなりません。従業"
+"員は、位置情報の精度を含め、この距離の範囲内にいなければなりません。従業員"
+"は、位置情報の精度を含め、この距離の範囲内にいなければなりません。従業員は、"
+"位置情報の精度を含め、この距離の範囲内にいなければなりません。従業員は、位置"
+"情報の精度を含め、この距離の範囲内にいなければなりません。"
+
+msgid "Prefills the manual time form. Start work still uses the actual time."
+msgstr ""
+"手動の勤務時間フォームを事前に入力します。勤務開始には引き続き実際の時間が使"
+"用されます。手動の勤務時間フォームを事前に入力します。勤務開始には引き続き実"
+"際の時間が使用されます。手動の勤務時間フォームを事前に入力します。勤務開始に"
+"は引き続き実際の時間が使用されます。手動の勤務時間フォームを事前に入力しま"
+"す。勤務開始には引き続き実際の時間が使用されます。手動の勤務時間フォームを事"
+"前に入力します。勤務開始には引き続き実際の時間が使用されます。"
+
+msgid "Active branch"
+msgstr "営業中の店舗"
+
+msgid "Save branch"
+msgstr "店舗を保存"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Branch pages"
+msgstr "店舗ページ"
+
+msgid ""
+"Each workspace shows its own employees, schedules, attendance, and reports."
+msgstr ""
+"各ワークスペースには、独自の従業員、スケジュール、勤怠、レポートが表示されま"
+"す。各ワークスペースには、独自の従業員、スケジュール、勤怠、レポートが表示さ"
+"れます。各ワークスペースには、独自の従業員、スケジュール、勤怠、レポートが表"
+"示されます。各ワークスペースには、独自の従業員、スケジュール、勤怠、レポート"
+"が表示されます。各ワークスペースには、独自の従業員、スケジュール、勤怠、レ"
+"ポートが表示されます。"
+
+msgid "+ Add branch"
+msgstr "+ 店舗を追加"
+
+msgid "Default start"
+msgstr "既定の開始時刻"
+
+msgid "Inactive"
+msgstr "無効"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "No branches yet."
+msgstr "店舗はまだありません。"
+
+msgid "Correction"
+msgstr "修正"
+
+msgid "open"
+msgstr "勤務中"
+
+msgid "Audit history pages"
+msgstr "変更履歴ページ"
+
+msgid "← Back"
+msgstr "← 戻る"
+
+msgid ""
+"◇ &nbsp; Every correction saves the previous values, new values, and "
+"administrator. You can add optional info."
+msgstr ""
+"◇   修正を行うたびに、以前の値、新しい値、および管理者が保存されます。オプ"
+"ションの情報を追加できます。◇   修正を行うたびに、以前の値、新しい値、および"
+"管理者が保存されます。オプションの情報を追加できます。◇   修正を行うたびに、"
+"以前の値、新しい値、および管理者が保存されます。オプションの情報を追加できま"
+"す。◇   修正を行うたびに、以前の値、新しい値、および管理者が保存されます。オ"
+"プションの情報を追加できます。◇   修正を行うたびに、以前の値、新しい値、およ"
+"び管理者が保存されます。オプションの情報を追加できます。"
+
+msgid "Work date follows the clock-in date"
+msgstr "勤務日は出勤記録の日付に従います"
+
+msgid "Leave empty for an open shift."
+msgstr "シフトが未定の場合は空欄のままにしてください。"
+
+msgid "Save correction"
+msgstr "修正を保存"
+
+msgid "Audit history"
+msgstr "監査履歴"
+
+msgid "Before:"
+msgstr "前："
+
+msgid "After:"
+msgstr "後："
+
+msgid "No previous corrections."
+msgstr "過去の修正はありません。"
+
+msgid "Refresh the page"
+msgstr "ページを更新する"
+
+msgid "Your browser session changed. The action was not saved."
+msgstr ""
+"ブラウザのセッションが変更されました。変更は保存されていません。ブラウザの"
+"セッションが変更されました。変更は保存されていません。ブラウザのセッションが"
+"変更されました。アクションは保存されませんでした。ブラウザのセッションが変更"
+"されました。アクションは保存されませんでした。ブラウザのセッションが変更され"
+"ました。アクションは保存されませんでした。"
+
+msgid "Return to sign in"
+msgstr "サインインに戻る"
+
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+msgid "Attendance overview"
+msgstr "勤怠の概要"
+
+#, python-format
+msgid "%(branch)s attendance at a glance · %(date)s"
+msgstr "%(branch)sの勤怠概要 · %(date)s"
+
+msgid "Active employees"
+msgstr "有効な従業員"
+
+msgid "Team members who can sign in"
+msgstr "ログインできるスタッフ"
+
+msgid "Clocked in now"
+msgstr "現在出勤中"
+
+msgid "Open shifts"
+msgstr "進行中のシフト"
+
+msgid "Completed today"
+msgstr "本日完了"
+
+msgid "Clock-outs today"
+msgstr "今日の退勤数"
+
+msgid "Hours worked this month"
+msgstr "今月の勤務時間"
+
+#, python-format
+msgid "%(month_label)s · completed attendance records"
+msgstr "%(month_label)s · 完了した勤怠記録"
+
+msgid "Recorded hours"
+msgstr "記録済みの勤務時間"
+
+msgid "recorded across the team"
+msgstr "チーム全体で記録"
+
+msgid "Employee hours"
+msgstr "従業員の勤務時間"
+
+msgid "Top recorded totals this month"
+msgstr "今月の勤務時間上位"
+
+msgid "All employees →"
+msgstr "すべての従業員 →"
+
+msgid "No employee hours yet."
+msgstr "従業員の勤務時間はまだありません。"
+
+msgid "Recent attendance"
+msgstr "最近の勤怠"
+
+msgid "Latest clock events across the restaurant"
+msgstr "レストラン全体の最新の出退勤イベント"
+
+msgid "View all →"
+msgstr "すべて表示 →"
+
+msgid "No attendance recorded yet."
+msgstr "勤怠はまだ記録されていません。"
+
+msgid "Quick actions"
+msgstr "クイックアクション"
+
+msgid "Add missed time"
+msgstr "記録し忘れた勤務時間を追加"
+
+msgid "Member menu"
+msgstr "メンバーメニュー"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "People"
+msgstr "人"
+
+msgid ""
+"Each employee signs in with their own username and password. Admins can "
+"update these here or in Django Admin."
+msgstr ""
+"各従業員は、自分専用のユーザー名とパスワードでサインインします。管理者は、こ"
+"こで、またはDjango Adminでこれらを更新できます。各従業員は、自分専用のユー"
+"ザー名とパスワードでサインインします。管理者は、ここで、またはDjango Adminで"
+"これらを更新できます。各従業員は、自分専用のユーザー名とパスワードでサインイ"
+"ンします。管理者は、ここで、またはDjango Adminでこれらを更新できます。各従業"
+"員は、自分専用のユーザー名とパスワードでサインインします。管理者は、ここで、"
+"またはDjango Adminでこれらを更新できます。各従業員は、自分専用のユーザー名と"
+"パスワードでサインインします。管理者は、ここで、またはDjango Adminでこれらを"
+"更新できます。"
+
+msgid "Employee details"
+msgstr "従業員詳細"
+
+msgid "Moving an employee keeps past attendance in the old branch."
+msgstr "従業員を移動すると、過去の勤怠情報は元の店舗に残ります。"
+
+msgid "This position will be available for future employees."
+msgstr "この役職は今後追加する従業員にも選択できます。"
+
+msgid "Active · employee can sign in"
+msgstr "有効 · 従業員がサインインできます"
+
+msgid "Save employee"
+msgstr "従業員を保存"
+
+msgid "Team member"
+msgstr "スタッフ"
+
+#, python-format
+msgid "Ready for your shift, %(name)s?"
+msgstr "%(name)sさん、勤務の準備はできましたか？"
+
+msgid ""
+"Record your start and finish time with one tap. Your working time is saved "
+"on the server."
+msgstr ""
+"ワンタップで開始時刻と終了時刻を記録します。勤務時間はサーバーに保存されま"
+"す。ワンタップで開始時刻と終了時刻を記録します。勤務時間はサーバーに保存され"
+"ます。ワンタップで開始時刻と終了時刻を記録します。勤務時間はサーバーに保存さ"
+"れます。ワンタップで開始時刻と終了時刻を記録します。勤務時間はサーバーに保存"
+"されます。ワンタップで開始時刻と終了時刻を記録します。勤務時間はサーバーに保"
+"存されます。"
+
+msgid "Today's shift"
+msgstr "今日のシフト"
+
+msgid "You are clocked in"
+msgstr "出勤中です"
+
+msgid "Clock in when you start"
+msgstr "勤務開始時に出勤を記録"
+
+#, python-format
+msgid "Started %(started)s. Tap below when your shift ends."
+msgstr ""
+"%(started)sに勤務を開始しました。シフトが終わったら下をタップしてください。"
+"%(started)sに勤務を開始しました。シフトが終わったら下をタップしてください。"
+"%(started)sに勤務を開始しました。シフトが終わったら下をタップしてください。"
+"%(started)sに勤務を開始しました。シフトが終わったら下をタップしてください。"
+"%(started)sに勤務を開始しました。シフトが終わったら下をタップしてください。"
+
+msgid "Tap below to record your arrival."
+msgstr "以下をタップして到着を記録してください。"
+
+msgid "hours worked"
+msgstr "労働時間"
+
+msgid "Working"
+msgstr "勤務中"
+
+msgid "Not working"
+msgstr "勤務していません"
+
+msgid "Last completed shift"
+msgstr "最後に完了したシフト"
+
+msgid ""
+"Your branch location must be set by an administrator before you can clock in "
+"or out."
+msgstr "出退勤を記録するには、管理者が店舗の位置情報を設定する必要があります。"
+
+msgid "Checking your location…"
+msgstr "現在地を確認しています…"
+
+msgid "This browser cannot provide your location."
+msgstr "このブラウザでは現在地を提供できません。"
+
+msgid "Location access requires HTTPS or localhost."
+msgstr "位置情報へのアクセスにはHTTPSまたはlocalhostが必要です。"
+
+msgid "Location is blocked. Follow the steps in the popup."
+msgstr "位置情報がブロックされています。ポップアップの手順に従ってください。"
+
+msgid "Could not get your location. Check device location and try again."
+msgstr ""
+"現在地を取得できませんでした。デバイスの位置を確認して、もう一度お試しくださ"
+"い。現在地を取得できませんでした。デバイスの位置を確認して、もう一度お試しく"
+"ださい。現在地を取得できませんでした。デバイスの位置を確認して、もう一度お試"
+"しください。現在地を取得できませんでした。デバイスの位置を確認して、もう一度"
+"お試しください。現在地を取得できませんでした。デバイスの位置を確認して、もう"
+"一度お試しください。"
+
+msgid "Location took too long. Try again."
+msgstr "位置情報の取得に時間がかかりすぎました。もう一度お試しください。"
+
+msgid "Clock Out →"
+msgstr "退勤する →"
+
+msgid "Clock In →"
+msgstr "出勤する →"
+
+msgid "Signed in as"
+msgstr "ログインアカウント:"
+
+msgid "Allow location access"
+msgstr "位置情報へのアクセスを許可する"
+
+msgid "To record attendance, allow this website to use your location."
+msgstr ""
+"勤怠を記録するには、このウェブサイトに位置情報へのアクセスを許可してくださ"
+"い。勤怠を記録するには、このウェブサイトに位置情報へのアクセスを許可してくだ"
+"さい。出席を記録するには、このウェブサイトがあなたの現在地を使用できるように"
+"してください。出席を記録するには、このウェブサイトがあなたの現在地を使用でき"
+"るようにしてください。出席を記録するには、このウェブサイトがあなたの現在地を"
+"使用できるようにしてください。"
+
+msgid "Click the site information icon to the left of the website address."
+msgstr "ウェブサイトのアドレスの左側にあるサイト情報アイコンをクリックします。"
+
+msgid "Open Site settings or Permissions, then set Location to Allow."
+msgstr ""
+"サイト設定またはアクセス許可を開き、[位置情報] を [許可] に設定します。サイト"
+"設定またはアクセス許可を開き、[位置情報] を [許可] に設定します。サイト設定ま"
+"たはアクセス許可を開き、[位置情報] を [許可] に設定します。サイト設定またはア"
+"クセス許可を開き、[位置情報] を [許可] に設定します。サイト設定またはアクセス"
+"許可を開き、[位置情報] を [許可] に設定します。"
+
+msgid "If your computer also blocks location, enable it in system settings."
+msgstr ""
+"お使いのコンピューターでも位置情報がブロックされている場合は、システム設定で"
+"有効にしてください。お使いのコンピューターでも位置情報がブロックされている場"
+"合は、システム設定で有効にしてください。お使いのコンピューターでも位置情報が"
+"ブロックされている場合は、システム設定で有効にしてください。お使いのコン"
+"ピューターでも位置情報がブロックされている場合は、システム設定で有効にしてく"
+"ださい。お使いのコンピューターでも位置情報がブロックされている場合は、システ"
+"ム設定で有効にしてください。"
+
+msgid "Try again"
+msgstr "もう一度試す"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Outside your workspace"
+msgstr "ワークスペース外"
+
+msgid "Location is not precise enough"
+msgstr "位置情報が十分に正確ではありません"
+
+msgid "Location check failed"
+msgstr "位置情報の確認に失敗しました"
+
+msgid "Workspace location is not set"
+msgstr "ワークスペースの場所が設定されていません"
+
+msgid "My profile"
+msgstr "マイプロフィール"
+
+msgid "Not linked"
+msgstr "未連携"
+
+msgid "Employee pages"
+msgstr "従業員ページ"
+
+msgid "Total employees"
+msgstr "全従業員数"
+
+msgid "All records"
+msgstr "すべての記録"
+
+msgid "Can sign in"
+msgstr "サインイン可能"
+
+msgid "Search employees"
+msgstr "従業員を検索"
+
+msgid "Name or username"
+msgstr "氏名またはユーザー名"
+
+msgid "All statuses"
+msgstr "すべてのステータス"
+
+msgid "Filter"
+msgstr "フィルター"
+
+#, python-format
+msgid "View profile of %(name)s"
+msgstr "%(name)sのプロフィールを表示"
+
+#, python-format
+msgid "View %(name)s"
+msgstr "%(name)sを表示"
+
+msgid "View"
+msgstr "表示"
+
+msgid "No employees match these filters."
+msgstr "これらのフィルターに一致する従業員はいません。"
+
+msgid "Reporting"
+msgstr "報告"
+
+msgid "Choose attendance records"
+msgstr "出勤記録を選択"
+
+#, python-format
+msgid "%(count)s record matches the selected filters."
+msgid_plural "%(count)s records match the selected filters."
+msgstr[0] "%(count)s件のレコードが選択したフィルターに一致します。"
+
+msgid ""
+"Both files include employee, branch, local work times, hours, and status. "
+"The selected branch controls which records are available."
+msgstr ""
+"どちらのファイルにも従業員、店舗、現地時間の勤務時刻、勤務時間、状態が含まれ"
+"ます。選択した店舗の記録が出力されます。どちらのファイルにも従業員、店舗、現"
+"地時間の勤務時刻、勤務時間、状態が含まれます。選択した店舗の記録が出力されま"
+"す。どちらのファイルにも従業員、店舗、現地時間の勤務時刻、勤務時間、状態が含"
+"まれます。選択した店舗の記録が出力されます。どちらのファイルにも従業員、店"
+"舗、現地時間の勤務時刻、勤務時間、状態が含まれます。選択した店舗の記録が出力"
+"されます。どちらのファイルにも従業員、店舗、現地時間の勤務時刻、勤務時間、状"
+"態が含まれます。選択した店舗の記録が出力されます。"
+
+msgid "Sign in"
+msgstr "サインイン"
+
+msgid "Restaurant attendance"
+msgstr "レストランの勤怠管理"
+
+msgid "Every shift,"
+msgstr "すべてのシフトで、"
+
+msgid "in one place."
+msgstr "まとめてみる。"
+
+msgid "Sign in to record your working time or manage your team."
+msgstr "サインインして、勤務時間を記録するか、チームを管理してください。"
+
+msgid "Welcome back"
+msgstr "おかえりなさい"
+
+msgid "Admin sign in"
+msgstr "管理者サインイン"
+
+msgid "Enter your username and password."
+msgstr "ユーザー名とパスワードを入力してください。"
+
+msgid "Sign in →"
+msgstr "サインイン"
+
+msgid "Need an account or a password reset? Ask your administrator."
+msgstr ""
+"アカウントが必要ですか？それともパスワードをリセットする必要がありますか？管"
+"理者に問い合わせてください。アカウントが必要ですか？それともパスワードをリ"
+"セットする必要がありますか？管理者に問い合わせてください。アカウントが必要で"
+"すか？それともパスワードをリセットする必要がありますか？管理者に問い合わせて"
+"ください。アカウントが必要ですか？それともパスワードをリセットする必要があり"
+"ますか？管理者に問い合わせてください。アカウントが必要ですか？それともパス"
+"ワードをリセットする必要がありますか？管理者に問い合わせてください。"
+
+msgid "Page navigation"
+msgstr "ページナビゲーション"
+
+msgid "Showing"
+msgstr "表示中"
+
+msgid "of"
+msgstr "の"
+
+msgid "Previous page"
+msgstr "前のページ"
+
+msgid "Previous"
+msgstr "前へ"
+
+#, python-format
+msgid "Page %(number)s"
+msgstr "%(number)sページ"
+
+msgid "Next page"
+msgstr "次のページ"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Items per page"
+msgstr "1ページの表示件数"
+
+msgid "per page"
+msgstr "ページごとの表示数"
+
+msgid "Toggle dark mode"
+msgstr "ダークモードを切り替える"
+
+msgid "Profile attendance pages"
+msgstr "プロフィールの勤怠ページ"
+
+msgid "Employee profile"
+msgstr "従業員プロフィール"
+
+msgid "My attendance profile"
+msgstr "自分の勤怠プロフィール"
+
+msgid "Edit employee"
+msgstr "従業員を編集"
+
+msgid "Hours this month"
+msgstr "今月の勤務時間"
+
+msgid "Completed shifts"
+msgstr "完了したシフト"
+
+msgid "Month to date"
+msgstr "今月の現在まで"
+
+msgid "Attendance rate"
+msgstr "出勤率"
+
+msgid "Past planned shifts attended"
+msgstr "出勤した過去の予定シフト"
+
+msgid "Next planned shift"
+msgstr "次の予定されているシフト"
+
+msgid "No upcoming shift"
+msgstr "今後のシフトはありません"
+
+#, python-format
+msgid "Recorded hours by week in %(month_label)s"
+msgstr "%(month_label)sの週別記録時間"
+
+msgid "Worked hours"
+msgstr "勤務時間"
+
+msgid "Monthly overview"
+msgstr "月次概要"
+
+msgid "Planned shifts and recorded time"
+msgstr "予定されているシフトと記録された時間"
+
+msgid "Missed shifts"
+msgstr "欠勤したシフト"
+
+msgid "Current status"
+msgstr "現在のステータス"
+
+msgid "Off shift"
+msgstr "シフト外"
+
+msgid "Working schedule"
+msgstr "勤務予定"
+
+msgid "This week · planned hours and attendance"
+msgstr "今週 · 予定時間と勤怠"
+
+msgid "+ Add shift"
+msgstr "シフトを追加"
+
+msgid "Recent clock-ins and clock-outs"
+msgstr "最近の出勤・退勤記録"
+
+msgid "In progress"
+msgstr "進行中"
+
+msgid "Review →"
+msgstr "確認 →"
+
+msgid "Profile details"
+msgstr "プロファイルの詳細"
+
+msgid "Time zone"
+msgstr "タイムゾーン"
+
+msgid "Schedule"
+msgstr "予定"
+
+#, python-format
+msgid "← %(name)s's profile"
+msgstr "← %(name)sさんのプロフィール"
+
+msgid ""
+"One planned shift per day. End times before start times represent overnight "
+"shifts."
+msgstr ""
+"1日あたり1つの予定シフト。終了時刻が開始時刻より前になっている場合は、夜勤シ"
+"フトを示します。1日あたり1つの予定シフト。終了時刻が開始時刻より前になってい"
+"る場合は、夜勤シフトを示します。1日あたり1つの予定シフト。終了時刻が開始時刻"
+"より前になっている場合は、夜勤シフトを示します。1日あたり1つの予定シフト。終"
+"了時刻が開始時刻より前になっている場合は、夜勤シフトを示します。1日あたり1つ"
+"の予定シフト。終了時刻が開始時刻より前になっている場合は、夜勤シフトを示しま"
+"す。"
+
+msgid "Save shift"
+msgstr "シフトを保存"
+
+msgid "Remove this shift"
+msgstr "このシフトを削除"
+
+msgid "Open Jingiskan"
+msgstr "Jingiskanを開く"
+
+msgid "Opening your workspace…"
+msgstr "ワークスペースを開いています…"
+
+msgid "Use regular sign in"
+msgstr "通常のログインを使用"
+
+msgid "Connect Telegram"
+msgstr "Telegramを連携"
+
+msgid "Connect your account"
+msgstr "アカウントを連携"
+
+msgid ""
+"Enter the username and password your administrator gave you. You only need "
+"to do this once for this Telegram account."
+msgstr ""
+"管理者から受け取ったユーザー名とパスワードを入力してください。このTelegramア"
+"カウントでは初回のみ必要です。管理者から受け取ったユーザー名とパスワードを入"
+"力してください。このTelegramアカウントでは初回のみ必要です。管理者から受け"
+"取ったユーザー名とパスワードを入力してください。このTelegramアカウントでは初"
+"回のみ必要です。管理者から受け取ったユーザー名とパスワードを入力してくださ"
+"い。このTelegramアカウントでは初回のみ必要です。管理者から受け取ったユーザー"
+"名とパスワードを入力してください。このTelegramアカウントでは初回のみ必要で"
+"す。"
+
+msgid "Connect and continue"
+msgstr "連携して続ける"
+
+msgid "Only accounts created by an administrator can connect."
+msgstr "管理者が作成したアカウントのみ連携できます。"
+
+msgid "Time control employee pages"
+msgstr "勤務時間管理の従業員ページ"
+
+msgid "Start and stop employee shifts in one place."
+msgstr "従業員のシフトの開始と終了を1か所で行えます。"
+
+msgid "Working now"
+msgstr "現在勤務中"
+
+msgid "Open shifts in this branch"
+msgstr "この店舗の勤務中のシフト"
+
+msgid "Available for time control"
+msgstr "時間管理に利用可能"
+
+msgid "Completed hours this month"
+msgstr "今月の完了済み勤務時間"
+
+msgid "Open shifts are excluded until stopped"
+msgstr "勤務中のシフトは終了するまで集計されません"
+
+#, python-format
+msgid "Live status and completed hours for %(branch)s"
+msgstr "%(branch)sのライブステータスと完了時間"
+
+msgid "Started"
+msgstr "開始"
+
+msgid "Work hours"
+msgstr "勤務時間"
+
+msgid "Month"
+msgstr "月"
+
+msgid "Stop work"
+msgstr "勤務を終了"
+
+msgid "Start work"
+msgstr "勤務を開始"
+
+msgid "No active employees in this branch."
+msgstr "この店舗に有効な従業員はいません。"
+
+msgid "Add an employee →"
+msgstr "従業員を追加 →"
+
+msgid "Recent shifts"
+msgstr "最近のシフト"
+
+msgid "Edit a recorded time when someone forgot to clock in or out."
+msgstr "誰かが出勤または退勤の記録を忘れた場合に、記録された時間を編集します。"
+
+msgid "All records →"
+msgstr "すべての記録 →"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "End"
+msgstr "終了"
+
+msgid "No shifts recorded for this branch."
+msgstr "この店舗にはシフトの記録がありません。"
+
+msgid "Add time"
+msgstr "時間を追加"
+
+msgid "Enter an employee’s forgotten shift, including a past date."
+msgstr "過去の日付を含む、従業員が忘れていたシフトを入力します。"
+
+msgid "An end time earlier than the start means the next day."
+msgstr "終了時刻が開始時刻より早い場合は、翌日を意味します。"
+
+msgid "Save attendance"
+msgstr "勤怠を保存"
+
+#~ msgid "User"
+#~ msgstr "ユーザー"

@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+{% block title %}{% trans "Sign in" %} · Jingiskan Attendance{% endblock %}
+{% block body %}
+<div class="auth-layout auth-layout--login">
+  <header class="login-mobile-header">
+    <a class="brand" href="{% url 'login' %}"><span class="brand-mark light"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span> Jingiskan</a>
+    {% include 'core/preferences.html' with preference_id='mobile-login-language' %}
+  </header>
+  <div class="auth-art">
+    <a class="brand" href="{% url 'login' %}"><span class="brand-mark light"><img src="{% static 'core/mee-checklist-clock.png' %}" alt=""></span> Jingiskan</a>
+    <div><div class="eyebrow">{% trans "Restaurant attendance" %}</div><h1>{% trans "Every shift," %}<br>{% trans "in one place." %}</h1><p>{% trans "Sign in to record your working time or manage your team." %}</p></div>
+    <span class="small">Jingiskan {% trans 'Attendance' %}</span>
+  </div>
+  <div class="auth-side"><div class="auth-form">
+    <div class="login-desktop-preferences">{% include 'core/preferences.html' with preference_id='desktop-login-language' %}</div>
+    <div class="eyebrow login-intro-label">{% trans "Welcome back" %}</div><h2>{% if admin_only %}{% trans "Admin sign in" %}{% else %}{% trans "Sign in" %}{% endif %}</h2>
+    <p class="muted">{% trans "Enter your username and password." %}</p>
+    <form method="post" class="app-form">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+      {{ form.non_field_errors }}
+      <div class="field">{{ form.username.label_tag }}{{ form.username }}{{ form.username.errors }}</div>
+      <div class="field">{{ form.password.label_tag }}{{ form.password }}{{ form.password.errors }}</div>
+      <button type="submit" class="button large full">{% trans "Sign in →" %}</button>
+    </form>
+    <p class="small muted" style="margin-top:20px">{% trans "Need an account or a password reset? Ask your administrator." %}</p>
+  </div></div>
+</div>
+{% endblock %}
