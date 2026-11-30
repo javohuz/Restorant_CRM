@@ -44,7 +44,7 @@ QUICK_ACTIONS = (
     ('Export', 'export'),
     ('Team report', 'team-report'),
 )
-EXPORT_PERIODS = {'week': 'Last 7 days', 'month': 'Last month', 'all': 'All time'}
+EXPORT_PERIODS = {'week': 'Last 7 days', 'month': 'Last 30 days', 'previous-month': 'Previous calendar month', 'all': 'All time'}
 EXPORT_FORMATS = {'csv': 'CSV', 'xlsx': 'Excel'}
 
 
@@ -99,8 +99,10 @@ def _quick_keyboard(user):
     }
 
 
-def _location_request_key(telegram_id):
-    return f'telegram-clock-location:{telegram_id}'
+def _clear_clock_request(telegram_id):
+    TelegramIdentity.objects.filter(telegram_id=telegram_id).update(
+        pending_clock_action='', pending_clock_requested_at=None, pending_clock_user=None,
+    )
 
 
 def _location_keyboard():
@@ -112,9 +114,12 @@ def _request_clock_location(telegram_id, action, user):
     if not employee:
         return
     if employee.branch.latitude is None or employee.branch.longitude is None:
+        _clear_clock_request(telegram_id)
         bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Your branch has no location set. Ask an administrator to configure it.'})
         return
-    cache.set(_location_request_key(telegram_id), action, LOCATION_REQUEST_SECONDS)
+    TelegramIdentity.objects.filter(telegram_id=telegram_id, user=user).update(
+        pending_clock_action=action, pending_clock_requested_at=timezone.now(), pending_clock_user=user,
+    )
     bot_api('sendMessage', {
         'chat_id': telegram_id,
         'text': f'To clock {"in" if action == "clock-in" else "out"}, tap Share current location below. This request expires in 3 minutes.',
@@ -124,13 +129,19 @@ def _request_clock_location(telegram_id, action, user):
 
 def _handle_clock_location(telegram_id, user, location):
     if user and user.must_change_password:
-        cache.delete(_location_request_key(telegram_id))
+        _clear_clock_request(telegram_id)
         bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Open the Mini App and change your temporary password first.'})
         return
-    action = cache.get(_location_request_key(telegram_id))
+    identity = TelegramIdentity.objects.filter(telegram_id=telegram_id, user=user).first()
+    action = identity.pending_clock_action if identity else ''
     employee = Employee.objects.filter(account=user, is_active=True).select_related('branch').first() if user and _may_enter(user) else None
-    if action not in ('clock-in', 'clock-out') or not employee:
+    if (action not in ('clock-in', 'clock-out') or not employee or
+            identity.pending_clock_user_id != user.pk):
         bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Tap Clock in or Clock out first.', 'reply_markup': _quick_keyboard(user)})
+        return
+    if not identity.pending_clock_requested_at or identity.pending_clock_requested_at < timezone.now() - timedelta(seconds=LOCATION_REQUEST_SECONDS):
+        _clear_clock_request(telegram_id)
+        bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Location request expired. Tap Clock in or Clock out again.', 'reply_markup': _quick_keyboard(user)})
         return
     error = branch_location_error(
         employee.branch, location.get('latitude'), location.get('longitude'),
@@ -145,7 +156,13 @@ def _handle_clock_location(telegram_id, user, location):
         }
         bot_api('sendMessage', {'chat_id': telegram_id, 'text': details[error], 'reply_markup': _location_keyboard()})
         return
-    cache.delete(_location_request_key(telegram_id))
+    claimed = TelegramIdentity.objects.filter(
+        pk=identity.pk, user=user, pending_clock_action=action,
+        pending_clock_requested_at=identity.pending_clock_requested_at, pending_clock_user=user,
+    ).update(pending_clock_action='', pending_clock_requested_at=None, pending_clock_user=None)
+    if not claimed:
+        bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'This location request was already used. Tap Clock in or Clock out again.', 'reply_markup': _quick_keyboard(user)})
+        return
     with transaction.atomic():
         employee = Employee.objects.select_for_update().get(pk=employee.pk)
         open_record = AttendanceRecord.objects.select_for_update().filter(employee=employee, clock_out__isnull=True).first()
@@ -210,6 +227,10 @@ def _export_records(user, period):
         records = records.filter(work_date__gte=first, work_date__lte=today)
         label = f'last-7-days-{today:%Y-%m-%d}'
     elif period == 'month':
+        first = today - timedelta(days=29)
+        records = records.filter(work_date__gte=first, work_date__lte=today)
+        label = f'last-30-days-{today:%Y-%m-%d}'
+    elif period == 'previous-month':
         last_month = today.replace(day=1) - timedelta(days=1)
         first = last_month.replace(day=1)
         records = records.filter(work_date__gte=first, work_date__lte=last_month)
@@ -340,7 +361,10 @@ def mini_app_link(request):
                         form.add_error(None, _('This account is already linked to another Telegram account.'))
                     else:
                         identity.user = user
-                        identity.save(update_fields=['user', 'last_seen_at'])
+                        identity.pending_clock_action = ''
+                        identity.pending_clock_requested_at = None
+                        identity.pending_clock_user = None
+                        identity.save(update_fields=['user', 'pending_clock_action', 'pending_clock_requested_at', 'pending_clock_user', 'last_seen_at'])
             except (TelegramIdentity.DoesNotExist, IntegrityError):
                 form.add_error(None, _('Account linking failed. Reopen the Mini App and try again.'))
             if not form.errors:
@@ -378,7 +402,10 @@ def mini_app_switch(request):
         if identity is None:
             return HttpResponseForbidden(_('This Telegram account is no longer linked to your user.'))
         identity.user = None
-        identity.save(update_fields=['user'])
+        identity.pending_clock_action = ''
+        identity.pending_clock_requested_at = None
+        identity.pending_clock_user = None
+        identity.save(update_fields=['user', 'pending_clock_action', 'pending_clock_requested_at', 'pending_clock_user'])
     logout(request)
     if settings.TELEGRAM_BOT_TOKEN and settings.TELEGRAM_MINI_APP_URL.startswith('https://'):
         try:
@@ -426,7 +453,7 @@ def bot_webhook(request):
         user = identity.user
         command = message_text.split(' ', 1)[0].split('@', 1)[0].lower()
         if command == '/switch':
-            cache.delete(_location_request_key(sender['id']))
+            _clear_clock_request(sender['id'])
             if identity.user_id:
                 identity.user = None
                 identity.save(update_fields=['user'])
@@ -461,7 +488,7 @@ def bot_webhook(request):
             else:
                 label, destination = action
                 if destination not in ('clock-in', 'clock-out'):
-                    cache.delete(_location_request_key(sender['id']))
+                    _clear_clock_request(sender['id'])
                 if destination in ('clock-in', 'clock-out'):
                     _request_clock_location(sender['id'], destination, user)
                 elif destination == 'my-hours':

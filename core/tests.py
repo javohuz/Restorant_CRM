@@ -482,10 +482,15 @@ class TelegramMiniAppTests(TestCase):
         self.assertFalse(AttendanceRecord.objects.exists())
         self.assertEqual(send_message(text='Clock in').status_code, 200)
         self.assertTrue(send_api.call_args.args[1]['reply_markup']['keyboard'][0][0]['request_location'])
+        # The location can arrive in a different Passenger worker, where the
+        # process-local Django cache has no memory of the earlier button press.
+        from django.core.cache import cache
+        cache.clear()
         self.assertEqual(send_message(location=far).status_code, 200)
         self.assertIn('outside', send_api.call_args.args[1]['text'])
         self.assertFalse(AttendanceRecord.objects.exists())
         self.assertEqual(send_message(location=near).status_code, 200)
+        self.assertEqual(TelegramIdentity.objects.get(telegram_id=12345).pending_clock_action, '')
         record = AttendanceRecord.objects.get()
         first_start = record.clock_in
         self.assertIn('Clocked in at', send_api.call_args.args[1]['text'])
@@ -500,6 +505,22 @@ class TelegramMiniAppTests(TestCase):
         self.assertIsNone(record.clock_out)
         self.assertEqual(record.clock_in, first_start)
         self.assertEqual(AttendanceRecord.objects.count(), 1)
+
+    @override_settings(TELEGRAM_MINI_APP_URL='https://example.com/telegram/')
+    @patch('core.telegram_views.bot_api')
+    def test_bot_clock_location_request_expires(self, send_api):
+        branch = self.user.employee_profile.branch
+        branch.latitude, branch.longitude = 41.311081, 69.240562
+        branch.save(update_fields=['latitude', 'longitude'])
+        identity = TelegramIdentity.objects.create(telegram_id=12345, user=self.user)
+        from .telegram_views import _handle_clock_location, _request_clock_location
+        _request_clock_location(12345, 'clock-in', self.user)
+        TelegramIdentity.objects.filter(pk=identity.pk).update(
+            pending_clock_requested_at=timezone.now() - timedelta(minutes=4),
+        )
+        _handle_clock_location(12345, self.user, {'latitude': 41.311081, 'longitude': 69.240562})
+        self.assertIn('expired', send_api.call_args.args[1]['text'])
+        self.assertFalse(AttendanceRecord.objects.exists())
 
     @override_settings(TELEGRAM_MINI_APP_URL='https://example.com/telegram/')
     @patch('core.telegram_views.bot_api')
@@ -535,10 +556,14 @@ class TelegramMiniAppTests(TestCase):
         start = timezone.now() - timedelta(hours=2)
         AttendanceRecord.objects.create(employee=self.user.employee_profile, branch=main_branch, clock_in=start, clock_out=timezone.now())
         AttendanceRecord.objects.create(employee=other_employee, branch=other_branch, clock_in=start, clock_out=timezone.now())
-        last_month_day = timezone.localdate().replace(day=1) - timedelta(days=1)
+        last_month_day = (timezone.localdate().replace(day=1) - timedelta(days=1)).replace(day=1)
         old_start = timezone.make_aware(datetime.combine(last_month_day, time(9)))
         AttendanceRecord.objects.create(employee=self.user.employee_profile, branch=main_branch,
                                         clock_in=old_start, clock_out=old_start + timedelta(hours=3))
+        recent_day = timezone.localdate() - timedelta(days=14)
+        recent_start = timezone.make_aware(datetime.combine(recent_day, time(9)))
+        AttendanceRecord.objects.create(employee=self.user.employee_profile, branch=main_branch,
+                                        clock_in=recent_start, clock_out=recent_start + timedelta(hours=3))
         manager = User.objects.create_user(username='export-manager', password='StrongAdmin2026!')
         manager.user_permissions.add(Permission.objects.get(codename='workspace_export'))
         manager.allowed_branches.add(main_branch)
@@ -561,6 +586,8 @@ class TelegramMiniAppTests(TestCase):
         self.assertEqual(callback('exp:week:xlsx').status_code, 200)
         self.assertTrue(send_file.call_args.args[3].startswith(b'PK'))
         self.assertEqual(callback('exp:month:csv').status_code, 200)
+        self.assertIn(recent_day.isoformat().encode(), send_file.call_args.args[3])
+        self.assertEqual(callback('exp:previous-month:csv').status_code, 200)
         self.assertIn(last_month_day.isoformat().encode(), send_file.call_args.args[3])
         self.assertEqual(callback('exp:all:csv').status_code, 200)
         self.assertIn(last_month_day.isoformat().encode(), send_file.call_args.args[3])

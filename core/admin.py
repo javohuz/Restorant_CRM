@@ -78,6 +78,10 @@ class TelegramIdentityAdmin(admin.ModelAdmin):
 
     def save_model(self, request, obj, form, change):
         previous_user_id = TelegramIdentity.objects.filter(pk=obj.pk).values_list('user_id', flat=True).first() if change else None
+        if previous_user_id != obj.user_id:
+            obj.pending_clock_action = ''
+            obj.pending_clock_requested_at = None
+            obj.pending_clock_user = None
         super().save_model(request, obj, form, change)
         if previous_user_id != obj.user_id:
             transaction.on_commit(lambda identity_id=obj.pk: refresh_telegram_keyboard(identity_id))
