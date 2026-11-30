@@ -22,6 +22,25 @@ from .services import worked_hours
 from .team_report import team_report_data, team_report_png
 
 
+class UserAdminOptionalEmailTests(TestCase):
+    def test_two_admin_users_can_be_created_without_email(self):
+        owner = User.objects.create_superuser(username='owner', password='OwnerPassword2026!')
+        self.client.force_login(owner)
+
+        for username in ('ando', 'atsuto'):
+            response = self.client.post(reverse('admin:core_user_add'), {
+                'username': username,
+                'email': '',
+                'password1': 'UniquePassword2026!',
+                'password2': 'UniquePassword2026!',
+                'is_staff': 'on',
+                'is_superuser': 'on',
+                '_save': 'Save',
+            })
+            self.assertEqual(response.status_code, 302)
+            self.assertIsNone(User.objects.get(username=username).email)
+
+
 @override_settings(TELEGRAM_BOT_TOKEN='test-bot-token', TELEGRAM_WEBHOOK_SECRET='test-secret')
 class TelegramMiniAppTests(TestCase):
     @classmethod

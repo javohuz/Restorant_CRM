@@ -37,6 +37,12 @@ class User(AbstractUser):
     REQUIRED_FIELDS = []
     objects = UserManager()
 
+    def clean(self):
+        super().clean()
+        # AbstractUser turns an omitted email into an empty string. With a
+        # unique email column, that would allow only one user without email.
+        self.email = self.email or None
+
 
 class TelegramIdentity(models.Model):
     telegram_id = models.BigIntegerField(_('Telegram ID'), unique=True)
