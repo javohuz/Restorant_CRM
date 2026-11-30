@@ -49,6 +49,8 @@ EXPORT_FORMATS = {'csv': 'CSV', 'xlsx': 'Excel'}
 
 
 def _destination(user, requested=''):
+    if user.must_change_password and Employee.objects.filter(account=user, is_active=True).exists():
+        return reverse('employee-home')
     if requested == 'profile' and Employee.objects.filter(account=user, is_active=True).exists():
         return reverse('employee-home')
     if requested in ('clock-in', 'clock-out') and Employee.objects.filter(account=user, is_active=True).exists():
@@ -74,6 +76,8 @@ def _record_telegram_sign_in(identity, user, request):
 
 def _quick_actions(user):
     actions = [('Open', '')]
+    if user and user.must_change_password:
+        return actions
     if user and _may_enter(user):
         if Employee.objects.filter(account=user, is_active=True).exists():
             actions.extend(QUICK_ACTIONS[1:4])
@@ -119,6 +123,10 @@ def _request_clock_location(telegram_id, action, user):
 
 
 def _handle_clock_location(telegram_id, user, location):
+    if user and user.must_change_password:
+        cache.delete(_location_request_key(telegram_id))
+        bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Open the Mini App and change your temporary password first.'})
+        return
     action = cache.get(_location_request_key(telegram_id))
     employee = Employee.objects.filter(account=user, is_active=True).select_related('branch').first() if user and _may_enter(user) else None
     if action not in ('clock-in', 'clock-out') or not employee:
@@ -236,7 +244,7 @@ def _handle_bot_callback(callback):
         return
     identity = TelegramIdentity.objects.select_related('user').filter(telegram_id=telegram_id).first()
     user = identity.user if identity else None
-    permitted = user and _may_enter(user) and has_workspace_access(user) and user.has_perm('core.workspace_export')
+    permitted = user and not user.must_change_password and _may_enter(user) and has_workspace_access(user) and user.has_perm('core.workspace_export')
     parts = str(callback.get('data') or '').split(':')
     if not permitted or len(parts) not in (2, 3) or parts[0] != 'exp' or parts[1] not in EXPORT_PERIODS or (len(parts) == 3 and parts[2] not in EXPORT_FORMATS):
         bot_api('answerCallbackQuery', {'callback_query_id': callback_id, 'text': 'This export is no longer available. Send /menu.', 'show_alert': True})
@@ -429,6 +437,8 @@ def bot_webhook(request):
             })
         elif command in ('/start', '/menu', '/help') or message_text.casefold() == 'help':
             text = (
+                'Open the Mini App and change your temporary password to enable quick actions.'
+                if user and user.must_change_password else
                 'Use Open to connect your existing account. Then send /menu to refresh your quick actions.'
                 if not user or not _may_enter(user) else
                 'Choose an action below. Send /menu whenever your access changes.'
@@ -444,7 +454,8 @@ def bot_webhook(request):
             )
             if action is None:
                 bot_api('sendMessage', {
-                    'chat_id': chat['id'], 'text': 'Choose an available action below.',
+                    'chat_id': chat['id'],
+                    'text': 'Open the Mini App and change your temporary password first.' if user and user.must_change_password else 'Choose an available action below.',
                     'reply_markup': _quick_keyboard(user),
                 })
             else:

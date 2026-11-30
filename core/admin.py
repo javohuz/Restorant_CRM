@@ -132,7 +132,7 @@ class UserAdminConfig(UserAdmin):
         (None, {'fields': ('username', 'password')}),
         (_('Personal information'), {'fields': ('first_name', 'last_name', 'email')}),
         (_('Telegram'), {'fields': ('telegram_id_display',)}),
-        (_('Permissions'), {'fields': ('is_active', 'is_staff', 'is_superuser', 'allowed_branches', 'groups', 'user_permissions')}),
+        (_('Permissions'), {'fields': ('is_active', 'is_staff', 'is_superuser', 'must_change_password', 'allowed_branches', 'groups', 'user_permissions')}),
         (_('Important dates'), {'fields': ('last_login', 'date_joined')}),
     )
     add_fieldsets = ((None, {'classes': ('wide',), 'fields': ('username', 'email', 'password1', 'password2', 'is_staff', 'is_superuser', 'allowed_branches')}),)

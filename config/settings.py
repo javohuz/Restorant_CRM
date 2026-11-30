@@ -28,6 +28,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'core.middleware.TelegramAccountSyncMiddleware',
+    'core.middleware.EmployeePasswordChangeMiddleware',
     'core.middleware.NgrokAssetInliningMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',

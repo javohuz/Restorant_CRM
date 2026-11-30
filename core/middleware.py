@@ -7,7 +7,7 @@ from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import TelegramIdentity
+from .models import Employee, TelegramIdentity
 
 
 class NgrokAssetInliningMiddleware:
@@ -84,4 +84,25 @@ class TelegramAccountSyncMiddleware:
             identity.save(update_fields=['last_signed_in_user', 'last_signed_in_at'])
             if request.method not in ('GET', 'HEAD', 'OPTIONS'):
                 return redirect('telegram-mini-app')
+        return self.get_response(request)
+
+
+class EmployeePasswordChangeMiddleware:
+    """Keep temporary-password accounts on their profile until they change it."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        user = request.user
+        if user.is_authenticated and user.must_change_password:
+            allowed_paths = {
+                reverse('employee-home'), reverse('employee-password-change'),
+                reverse('logout'), reverse('admin-logout'),
+                reverse('telegram-mini-app'), reverse('telegram-auth'),
+                reverse('telegram-link'), reverse('telegram-switch'),
+                reverse('telegram-webhook'), reverse('set_language'),
+            }
+            if request.path not in allowed_paths and Employee.objects.filter(account=user, is_active=True).exists():
+                return redirect('employee-home')
         return self.get_response(request)

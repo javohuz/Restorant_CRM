@@ -12,6 +12,7 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     path('', views.employee_home, name='employee-home'),
     path('profile/', views.employee_profile, name='employee-profile'),
+    path('profile/change-password/', views.employee_password_change, name='employee-password-change'),
     path('clock-in/', views.clock_in, name='clock-in'),
     path('clock-out/', views.clock_out, name='clock-out'),
 ]

@@ -1672,3 +1672,27 @@ msgstr "Davomatni saqlash"
 
 #~ msgid "Admin area"
 #~ msgstr "Admin bo‘limi"
+
+msgid "Account security"
+msgstr "Hisob xavfsizligi"
+
+msgid "Change password"
+msgstr "Parolni o‘zgartirish"
+
+msgid "Change your temporary password before using your account."
+msgstr "Hisobingizdan foydalanishdan oldin vaqtinchalik parolingizni o‘zgartiring."
+
+msgid "Save password"
+msgstr "Parolni saqlash"
+
+msgid "Your password was changed."
+msgstr "Parolingiz o‘zgartirildi."
+
+msgid "Require this employee to change a temporary password before using the app."
+msgstr "Xodim ilovadan foydalanishidan oldin vaqtinchalik parolni o‘zgartirishini talab qiling."
+
+msgid "Current password"
+msgstr "Joriy parol"
+
+msgid "Confirm new password"
+msgstr "Yangi parolni tasdiqlang"

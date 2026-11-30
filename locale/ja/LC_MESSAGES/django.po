@@ -1507,3 +1507,27 @@ msgstr "勤怠を保存"
 
 #~ msgid "User"
 #~ msgstr "ユーザー"
+
+msgid "Account security"
+msgstr "アカウントのセキュリティ"
+
+msgid "Change password"
+msgstr "パスワードを変更"
+
+msgid "Change your temporary password before using your account."
+msgstr "アカウントを使用する前に仮パスワードを変更してください。"
+
+msgid "Save password"
+msgstr "パスワードを保存"
+
+msgid "Your password was changed."
+msgstr "パスワードを変更しました。"
+
+msgid "Require this employee to change a temporary password before using the app."
+msgstr "アプリを使用する前に従業員に仮パスワードの変更を求めます。"
+
+msgid "Current password"
+msgstr "現在のパスワード"
+
+msgid "Confirm new password"
+msgstr "新しいパスワードを確認"

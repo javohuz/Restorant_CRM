@@ -17,6 +17,7 @@ from django.utils import timezone
 from openpyxl import load_workbook
 from PIL import Image
 
+from .forms import EmployeeForm
 from .models import AttendanceAuditLog, AttendanceRecord, Branch, Employee, Position, ShiftSchedule, TelegramIdentity, User
 from .services import worked_hours
 from .team_report import team_report_data, team_report_png
@@ -39,6 +40,81 @@ class UserAdminOptionalEmailTests(TestCase):
             })
             self.assertEqual(response.status_code, 302)
             self.assertIsNone(User.objects.get(username=username).email)
+
+
+class EmployeePasswordChangeTests(TestCase):
+    def setUp(self):
+        self.branch = Branch.objects.create(name='Password Test Branch')
+        self.user = User.objects.create_user(username='password-worker', password='TemporaryPass2026!')
+        Employee.objects.create(account=self.user, branch=self.branch, name='Password Worker')
+
+    def test_new_employee_and_admin_reset_require_change(self):
+        form = EmployeeForm(data={
+            'name': 'New Worker', 'branch': str(self.branch.pk), 'position': '',
+            'username': 'new-password-worker', 'email': '', 'password': 'TemporaryPass2026!',
+            'is_active': 'on',
+        })
+        self.assertTrue(form.is_valid(), form.errors)
+        new_employee = form.save()
+        self.assertTrue(new_employee.account.must_change_password)
+
+        self.user.set_password('AdminResetPass2026!')
+        self.user.save()
+        self.assertTrue(User.objects.get(pk=self.user.pk).must_change_password)
+
+    def test_profile_password_change_requires_old_password_and_unlocks_account(self):
+        self.user.must_change_password = True
+        self.user.save(update_fields=['must_change_password'])
+        response = self.client.post(reverse('login'), {
+            'username': self.user.username, 'password': 'TemporaryPass2026!',
+        })
+        self.assertRedirects(response, reverse('employee-home'))
+        self.assertContains(self.client.get(reverse('employee-home')), 'data-auto-open="true"')
+        self.assertRedirects(self.client.get(reverse('clock-in')), reverse('employee-home'))
+
+        response = self.client.post(reverse('employee-password-change'), {
+            'old_password': 'WrongPassword2026!',
+            'new_password1': 'StrongerNewPass2026!',
+            'new_password2': 'StrongerNewPass2026!',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-auto-open="true"')
+        self.assertTrue(User.objects.get(pk=self.user.pk).must_change_password)
+
+        response = self.client.post(reverse('employee-password-change'), {
+            'old_password': 'TemporaryPass2026!',
+            'new_password1': 'StrongerNewPass2026!',
+            'new_password2': 'StrongerNewPass2026!',
+        })
+        self.assertRedirects(response, reverse('employee-home'))
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.must_change_password)
+        self.assertTrue(self.user.check_password('StrongerNewPass2026!'))
+        self.assertContains(self.client.get(reverse('employee-home')), 'data-auto-open="false"')
+
+    def test_telegram_actions_wait_for_password_change(self):
+        from .telegram_views import _destination, _handle_clock_location, _quick_actions
+
+        self.user.must_change_password = True
+        self.user.save(update_fields=['must_change_password'])
+        self.assertEqual(_quick_actions(self.user), [('Open', '')])
+        self.assertEqual(_destination(self.user, 'clock-in'), reverse('employee-home'))
+        with patch('core.telegram_views.bot_api') as send_api:
+            _handle_clock_location(12345, self.user, {'latitude': 0, 'longitude': 0})
+        self.assertIn('change your temporary password', send_api.call_args.args[1]['text'])
+
+    def test_existing_employee_can_change_password_from_profile(self):
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(reverse('employee-home')), 'data-password-dialog-open')
+        response = self.client.post(reverse('employee-password-change'), {
+            'old_password': 'TemporaryPass2026!',
+            'new_password1': 'AnotherStrongPass2026!',
+            'new_password2': 'AnotherStrongPass2026!',
+        })
+        self.assertRedirects(response, reverse('employee-home'))
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.must_change_password)
+        self.assertTrue(self.user.check_password('AnotherStrongPass2026!'))
 
 
 @override_settings(TELEGRAM_BOT_TOKEN='test-bot-token', TELEGRAM_WEBHOOK_SECRET='test-secret')

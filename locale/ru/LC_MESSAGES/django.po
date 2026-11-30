@@ -1682,3 +1682,26 @@ msgstr "Сохранить посещаемость"
 
 #~ msgid "Admin area"
 #~ msgstr "Панель администратора"
+msgid "Account security"
+msgstr "Безопасность аккаунта"
+
+msgid "Change password"
+msgstr "Сменить пароль"
+
+msgid "Change your temporary password before using your account."
+msgstr "Перед использованием аккаунта смените временный пароль."
+
+msgid "Save password"
+msgstr "Сохранить пароль"
+
+msgid "Your password was changed."
+msgstr "Пароль изменён."
+
+msgid "Require this employee to change a temporary password before using the app."
+msgstr "Требовать от сотрудника сменить временный пароль перед использованием приложения."
+
+msgid "Current password"
+msgstr "Текущий пароль"
+
+msgid "Confirm new password"
+msgstr "Подтвердите новый пароль"

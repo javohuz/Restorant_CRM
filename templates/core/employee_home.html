@@ -1,5 +1,6 @@
 {% extends 'core/employee_base.html' %}
 {% load i18n static position_labels %}
+{% block head_scripts %}<link rel="stylesheet" href="{% static 'core/employee_password.css' %}?v=1">{% endblock %}
 {% block title %}{% trans "My attendance" %} · Jingiskan{% endblock %}
 {% block employee_content %}{% trans 'Team member' as team_member %}
 <div class="employee-landing">
@@ -53,5 +54,21 @@
   <div class="form-actions"><button type="button" class="button" data-location-result-retry>{% trans "Try again" %}</button><button type="button" class="button ghost" data-location-result-close>{% trans "Close" %}</button></div>
 </dialog>
 {% include 'core/profile_content.html' %}
+<dialog class="employee-password-dialog" data-password-dialog data-required="{{ request.user.must_change_password|yesno:'true,false' }}" data-auto-open="{{ password_dialog_open|yesno:'true,false' }}" aria-labelledby="employee-password-title">
+  <div class="employee-password-dialog__heading">
+    <div><div class="eyebrow">{% trans "Account security" %}</div><h2 id="employee-password-title">{% trans "Change password" %}</h2></div>
+    {% if not request.user.must_change_password %}<button type="button" class="employee-password-dialog__close" data-password-dialog-close aria-label="{% trans 'Close' %}">×</button>{% endif %}
+  </div>
+  {% if request.user.must_change_password %}<p class="muted">{% trans "Change your temporary password before using your account." %}</p>{% endif %}
+  <form method="post" action="{% url 'employee-password-change' %}" class="employee-password-form">
+    {% csrf_token %}
+    {{ password_change_form.non_field_errors }}
+    <div class="field">{{ password_change_form.old_password.label_tag }}{{ password_change_form.old_password }}{{ password_change_form.old_password.errors }}</div>
+    <div class="field">{{ password_change_form.new_password1.label_tag }}{{ password_change_form.new_password1 }}{{ password_change_form.new_password1.errors }}<div class="hint">{{ password_change_form.new_password1.help_text|safe }}</div></div>
+    <div class="field">{{ password_change_form.new_password2.label_tag }}{{ password_change_form.new_password2 }}{{ password_change_form.new_password2.errors }}</div>
+    <div class="form-actions"><button type="submit" class="button">{% trans "Save password" %}</button>{% if not request.user.must_change_password %}<button type="button" class="button ghost" data-password-dialog-close>{% trans "Cancel" %}</button>{% endif %}</div>
+  </form>
+</dialog>
 <script src="{% static 'core/live_clock.js' %}?v=20261129-2" defer></script>
+<script src="{% static 'core/employee_password.js' %}?v=1" defer></script>
 {% endblock %}

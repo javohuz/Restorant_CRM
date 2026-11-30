@@ -2,6 +2,7 @@
 <section class="profile-hero">
   <div class="profile-id"><span class="profile-avatar">{{ employee.name|slice:':2'|upper }}</span><div><div class="eyebrow">{% if admin_view %}{% trans "Employee profile" %}{% else %}{% trans "My attendance profile" %}{% endif %}</div><h1>{{ employee.name }}</h1><p>{{ employee.position|default:team_member|position_label }} · {% if employee.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}</p></div></div>
   {% if admin_view and perms.core.workspace_employees_manage %}<a class="button ghost" data-drawer-open href="{% url 'employee-edit' employee.pk %}?next={{ request.get_full_path|urlencode }}">{% include 'core/icon.html' with name='edit' %} {% trans "Edit employee" %}</a>{% endif %}
+  {% if not admin_view %}<button type="button" class="button ghost profile-password-button" data-password-dialog-open>{% trans "Change password" %}</button>{% endif %}
 </section>
 <div class="profile-stats">
   <div class="card profile-stat"><span class="label">{% trans "Hours this month" %}</span><strong>{{ total_hours|floatformat:1 }}h</strong><span class="sub">{{ month_label }}</span></div>
@@ -33,5 +34,8 @@
     </tbody></table></div>
     {% include 'core/pagination.html' with page_obj=page label=pagination_label %}
   </section>
-  <section class="card detail-card"><h2>{% trans "Profile details" %}</h2><div class="detail-list"><div class="detail-item"><span>{% trans "Username" %}</span><strong>{{ employee.account.username|default:not_linked }}</strong></div><div class="detail-item"><span>{% trans "Position" %}</span><strong>{{ employee.position|default:team_member|position_label }}</strong></div><div class="detail-item"><span>{% trans "Time zone" %}</span><strong>Asia/Tashkent</strong></div></div></section>
+  <section class="card detail-card">
+    <h2>{% trans "Profile details" %}</h2>
+    <div class="detail-list"><div class="detail-item"><span>{% trans "Username" %}</span><strong>{{ employee.account.username|default:not_linked }}</strong></div><div class="detail-item"><span>{% trans "Position" %}</span><strong>{{ employee.position|default:team_member|position_label }}</strong></div><div class="detail-item"><span>{% trans "Time zone" %}</span><strong>Asia/Tashkent</strong></div></div>
+  </section>
 </div>

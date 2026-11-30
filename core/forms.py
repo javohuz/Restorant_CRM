@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -26,6 +26,13 @@ def overlaps_attendance(employee, start, end, exclude_pk=None):
 class LoginForm(AuthenticationForm):
     username = forms.CharField(label=_('Username'), widget=forms.TextInput(attrs={'autocomplete': 'username'}))
     password = forms.CharField(label=_('Password'), widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}))
+
+
+class EmployeePasswordChangeForm(PasswordChangeForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['old_password'].label = _('Current password')
+        self.fields['new_password2'].label = _('Confirm new password')
 
 
 class EmployeeForm(forms.ModelForm):
@@ -129,6 +136,7 @@ class EmployeeForm(forms.ModelForm):
         account.is_superuser = False
         if self.cleaned_data['password']:
             account.set_password(self.cleaned_data['password'])
+            account.must_change_password = True
         account.save()
         employee.account = account
         employee.save()

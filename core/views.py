@@ -5,7 +5,8 @@ from uuid import UUID
 from urllib.parse import urlencode, urlsplit
 
 from django.contrib import messages
-from django.contrib.auth import login, logout
+from django.conf import settings
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import Q
@@ -19,7 +20,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .csv_export import attendance_csv, attendance_xlsx
-from .forms import AttendanceFilterForm, BranchForm, CorrectionForm, EmployeeForm, LoginForm, ManualAttendanceForm, ShiftForm, overlaps_attendance
+from .forms import AttendanceFilterForm, BranchForm, CorrectionForm, EmployeeForm, EmployeePasswordChangeForm, LoginForm, ManualAttendanceForm, ShiftForm, overlaps_attendance
 from .models import AttendanceAuditLog, AttendanceRecord, Branch, Employee, ShiftSchedule, TelegramIdentity
 from .services import branch_location_error, display_record, employee_profile_data, local_work_date, month_dates, telegram_clock_message, weekly_hours, worked_hours
 from .telegram import bot_api
@@ -188,6 +189,7 @@ def employee_home(request):
     server_now = timezone.now()
     open_record = data['open_record']
     elapsed_seconds = max(0, int((server_now - open_record.clock_in).total_seconds())) if open_record else 0
+    password_change_form = getattr(request, 'password_change_form', None) or EmployeePasswordChangeForm(request.user)
     return render(request, 'core/employee_home.html', {
         **data, **pagination, 'recent_records': pagination['page'].object_list,
         'admin_view': False,
@@ -198,6 +200,8 @@ def employee_home(request):
         'shift_duration': f'{elapsed_seconds // 3600:02d}:{elapsed_seconds // 60 % 60:02d}:{elapsed_seconds % 60:02d}',
         'shift_hours': elapsed_seconds / 3600,
         'last_completed_shift': next((row for row in data['recent_records'] if row['clock_out']), None),
+        'password_change_form': password_change_form,
+        'password_dialog_open': request.user.must_change_password or password_change_form.is_bound,
     })
 
 
@@ -207,6 +211,37 @@ def employee_profile(request):
     if request.GET:
         target += '?' + request.GET.urlencode()
     return redirect(target)
+
+
+@employee_required
+@require_POST
+def employee_password_change(request):
+    form = EmployeePasswordChangeForm(request.user, request.POST)
+    if not form.is_valid():
+        request.password_change_form = form
+        return employee_home(request)
+
+    user = form.save()
+    user.must_change_password = False
+    user.save(update_fields=['must_change_password'])
+    update_session_auth_hash(request, user)
+    messages.success(request, _('Your password was changed.'))
+
+    identity = TelegramIdentity.objects.filter(user=user).first()
+    if identity and settings.TELEGRAM_BOT_TOKEN and settings.TELEGRAM_MINI_APP_URL.startswith('https://'):
+        def refresh_keyboard():
+            from .telegram_views import _quick_keyboard
+            try:
+                bot_api('sendMessage', {
+                    'chat_id': identity.telegram_id,
+                    'text': 'Password updated. Your quick actions are ready.',
+                    'reply_markup': _quick_keyboard(user),
+                })
+            except RuntimeError:
+                logger.warning('Could not refresh Telegram keyboard after password change')
+
+        transaction.on_commit(refresh_keyboard)
+    return redirect('employee-home')
 
 
 def _employee_at_branch(request):

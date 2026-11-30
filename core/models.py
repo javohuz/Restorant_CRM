@@ -32,10 +32,16 @@ class User(AbstractUser):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     username = models.CharField(max_length=150, unique=True)
     email = models.EmailField(unique=True, null=True, blank=True)
+    must_change_password = models.BooleanField(default=False, help_text=_('Require this employee to change a temporary password before using the app.'))
     allowed_branches = models.ManyToManyField('Branch', verbose_name=_('Allowed branches'), blank=True, related_name='workspace_users', help_text=_('Branches this user may access in the workspace. Superusers can access all branches.'))
     USERNAME_FIELD = 'username'
     REQUIRED_FIELDS = []
     objects = UserManager()
+
+    def set_password(self, raw_password):
+        super().set_password(raw_password)
+        if raw_password is not None and not self._state.adding and Employee.objects.filter(account_id=self.pk).exists():
+            self.must_change_password = True
 
     def clean(self):
         super().clean()
