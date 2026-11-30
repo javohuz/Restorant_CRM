@@ -85,7 +85,7 @@ TELEGRAM_MINI_APP_URL="$PUBLIC_ORIGIN/telegram/" \
 
 Then run `ngrok http 8001`. Both addresses show the same users, branches, and attendance data. The public tunnel exposes that data to anyone with a valid account, so replace weak test passwords before leaving it open.
 
-In the bot, linked employees can send `/menu` to show Clock in, Clock out, and My hours. A clock action asks them to share their current location within three minutes; the bot checks their branch radius and replies with the recorded time or a clear error. My hours sends a personal PNG report for the current month. The bot uses the same attendance records as the web app.
+In the bot, linked employees can send `/menu` to show Clock in, Clock out, and My hours. A clock action asks them to share their current location within three minutes; the bot checks their branch radius and replies with the recorded time or a clear error. The location keyboard includes **Back to menu**, which cancels the pending clock action and restores the main buttons; `/cancel` works too. My hours sends a personal PNG report for the current month. The bot uses the same attendance records as the web app.
 
 Test with an existing staff account: send `/start` to the bot, open the Mini App, link with the staff username and password, close it, then reopen and confirm it signs in without asking again. Test a workspace user separately to confirm its permitted pages and branches. Try linking the same website account from another Telegram account; it must be rejected. Use `/switch` to test changing accounts. Revoking a mistaken link in Django Admin lets an administrator reconnect it.
 

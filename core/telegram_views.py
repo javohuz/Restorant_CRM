@@ -106,7 +106,14 @@ def _clear_clock_request(telegram_id):
 
 
 def _location_keyboard():
-    return {'keyboard': [[{'text': 'Share current location', 'request_location': True}]], 'resize_keyboard': True, 'one_time_keyboard': True}
+    return {
+        'keyboard': [
+            [{'text': 'Share current location', 'request_location': True}],
+            [{'text': 'Back to menu'}],
+        ],
+        'resize_keyboard': True,
+        'is_persistent': True,
+    }
 
 
 def _request_clock_location(telegram_id, action, user):
@@ -115,7 +122,7 @@ def _request_clock_location(telegram_id, action, user):
         return
     if employee.branch.latitude is None or employee.branch.longitude is None:
         _clear_clock_request(telegram_id)
-        bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Your branch has no location set. Ask an administrator to configure it.'})
+        bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Your branch has no location set. Ask an administrator to configure it.', 'reply_markup': _quick_keyboard(user)})
         return
     TelegramIdentity.objects.filter(telegram_id=telegram_id, user=user).update(
         pending_clock_action=action, pending_clock_requested_at=timezone.now(), pending_clock_user=user,
@@ -130,7 +137,7 @@ def _request_clock_location(telegram_id, action, user):
 def _handle_clock_location(telegram_id, user, location):
     if user and user.must_change_password:
         _clear_clock_request(telegram_id)
-        bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Open the Mini App and change your temporary password first.'})
+        bot_api('sendMessage', {'chat_id': telegram_id, 'text': 'Open the Mini App and change your temporary password first.', 'reply_markup': _quick_keyboard(user)})
         return
     identity = TelegramIdentity.objects.filter(telegram_id=telegram_id, user=user).first()
     action = identity.pending_clock_action if identity else ''
@@ -151,7 +158,7 @@ def _handle_clock_location(telegram_id, user, location):
         details = {
             'config': 'Your branch has no location set. Contact your administrator.',
             'unavailable': 'Telegram could not provide a valid location. Please try again.',
-            'outside': f'You are outside {employee.branch.name}. Go to your restaurant and try again.',
+            'outside': f'You are outside {employee.branch.name}. Go to your restaurant and try again, or tap Back to menu.',
             'imprecise': 'Your location is not precise enough. Enable precise location and try again.',
         }
         bot_api('sendMessage', {'chat_id': telegram_id, 'text': details[error], 'reply_markup': _location_keyboard()})
@@ -462,7 +469,14 @@ def bot_webhook(request):
                 'text': 'Account disconnected. Tap Open and sign in with another website account.',
                 'reply_markup': _quick_keyboard(None),
             })
+        elif command in ('/cancel',) or message_text.casefold() in ('back to menu', 'cancel'):
+            _clear_clock_request(sender['id'])
+            bot_api('sendMessage', {
+                'chat_id': chat['id'], 'text': 'Clock action cancelled. Choose an action below.',
+                'reply_markup': _quick_keyboard(user),
+            })
         elif command in ('/start', '/menu', '/help') or message_text.casefold() == 'help':
+            _clear_clock_request(sender['id'])
             text = (
                 'Open the Mini App and change your temporary password to enable quick actions.'
                 if user and user.must_change_password else
