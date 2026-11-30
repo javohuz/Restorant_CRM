@@ -4,3 +4,4 @@ argon2-cffi>=23.1,<26
 django-jazzmin==3.0.5
 openpyxl>=3.1,<4
 Pillow>=11,<14
+whitenoise>=6.9,<7
